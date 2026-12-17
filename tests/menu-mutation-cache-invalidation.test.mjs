@@ -71,6 +71,9 @@ const revalidation = await import("../lib/owner/menuMutationRevalidation.ts");
 const { AppRouteRouteModule } = await import(
   "../node_modules/next/dist/server/route-modules/app-route/module.js"
 );
+const { AfterContext } = await import(
+  "../node_modules/next/dist/server/after/after-context.js"
+);
 const { RouteKind } = await import(
   "../node_modules/next/dist/server/route-kind.js"
 );
@@ -126,6 +129,7 @@ function appRouteResponseFixture() {
   );
   const actionStore = { isAppRoute: true, isAction: false };
   const workStore = {
+    afterContext: new AfterContext({ onClose() {} }),
     isStaticGeneration: false,
     pendingRevalidatedTags: [],
     pendingRevalidates: {},
