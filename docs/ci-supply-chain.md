@@ -11,17 +11,23 @@ SHA. The human-readable release comments are kept beside each reference so a
 Dependabot update can be reviewed without treating a mutable tag as an input.
 Dependabot checks the GitHub Actions ecosystem weekly (`.github/dependabot.yml`).
 
-Immutable action inventory (CodeQL and zizmor updated and checked 2026-10-05;
-other action references checked 2026-08-03):
+Action revisions used by the workflows as of 2026-12-17
 
-| Repository | Human release | Commit SHA | Update mechanism |
-| --- | --- | --- | --- |
-| `actions/checkout` | v4.4.0 | `11d5960a326750d5838078e36cf38b85af677262` | Dependabot GitHub Actions PR |
-| `actions/setup-node` | v4.4.0 | `49933ea5288caeca8642d1e84afbd3f7d6820020` | Dependabot GitHub Actions PR |
-| `actions/upload-artifact` | v4.6.0 | `65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08` | Dependabot GitHub Actions PR |
-| `actions/download-artifact` | v4.3.0 | `d3f86a106a0bac45b974a628896c90dbdf5c8093` | Dependabot GitHub Actions PR |
-| `github/codeql-action` | v4.38.2 | `2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2` | Dependabot GitHub Actions PR + CodeQL review; update init and analyze together |
-| `zizmorcore/zizmor-action` | v0.6.4 | `cc914d7f3750a2d13d75c7f184a1060aa0e9d482` | Dependabot GitHub Actions PR; scanner remains pinned to 1.21.0 |
+| Repository | Release | Commit SHA |
+| --- | --- | --- |
+| `actions/checkout` | v4.4.0 | `11d5960a326750d5838078e36cf38b85af677262` |
+| `actions/setup-node` | v7.2.0 | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` |
+| `actions/cache` | v6.1.0 | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` |
+| `actions/upload-artifact` | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+| `actions/download-artifact` | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
+| `github/codeql-action` | v4.39.5 | `915412ff23e8b7659517e607487dbeae018f2934` |
+| `devops-actions/actionlint` | v2.0.1 | `1127887bc5b38beddaafc906b5f293430ef6d255` |
+| `zizmorcore/zizmor-action` | v0.9.2 | `1b4550e929643b8b26a62303c6bd64814271a4f1` |
+
+Dependabot groups CodeQL init and analyze so they run the same revision.
+The zizmor scanner stays pinned to 1.21.0. The npm groups cover minor
+and patch upgrades. Review major upgrades and Three.js separately against
+the peer requirements of the charts, linting and model-viewer packages.
 
 On 2026-10-05, the GitHub API confirmed both releases are immutable and not
 prereleases: [CodeQL v4.38.2](https://github.com/github/codeql-action/releases/tag/v4.38.2)
@@ -60,7 +66,7 @@ contains it; the baseline now has no accepted advisories and pins the new
 canonical lockfile hash. No new exception or severity suppression was added.
 
 The `Workflow Security`
-workflow runs `npm audit --json` and
+workflow runs `npm audit --package-lock-only --json` and
 `scripts/ci/check-npm-audit-baseline.mjs` on every pull request and push to
 `main`. The checked-in baseline is
 [`ci/npm-audit-baseline.json`](../ci/npm-audit-baseline.json); every entry has an
