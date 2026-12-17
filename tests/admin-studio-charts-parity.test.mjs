@@ -2,15 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("KindUI 0.4 chart surfaces use its published tokens and selectors", async () => {
+test("KindUI 0.5 chart surfaces use its published tokens and selectors", async () => {
   const css = await readFile(
     "components/admin/studio/Studio.module.css",
     "utf8",
   );
   for (const token of [
-    "--kind-ui-chart-popover:",
-    "--kind-ui-chart-popover-foreground:",
-    "--kind-ui-chart-border:",
+    "--popover:",
+    "--popover-foreground:",
+    "--border:",
   ])
     assert.ok(css.includes(token), token);
   assert.match(css, /data-kind-ui="chart"/);
@@ -85,9 +85,9 @@ test("category sectors carry palette colors and radar uses separated percentage 
 test("application-owned chart primitives have a direct pinned Recharts dependency", async () => {
   const manifest = JSON.parse(await readFile("package.json", "utf8"));
   const lock = JSON.parse(await readFile("package-lock.json", "utf8"));
-  assert.equal(manifest.dependencies.recharts, "3.10.1");
-  assert.equal(lock.packages[""].dependencies.recharts, "3.10.1");
-  assert.equal(lock.packages["node_modules/recharts"].version, "3.10.1");
+  assert.equal(manifest.dependencies.recharts, "3.11.3");
+  assert.equal(lock.packages[""].dependencies.recharts, "3.11.3");
+  assert.equal(lock.packages["node_modules/recharts"].version, "3.11.3");
 });
 
 test("analysis temporal charts consume scoped evidence and configured timezone", async () => {

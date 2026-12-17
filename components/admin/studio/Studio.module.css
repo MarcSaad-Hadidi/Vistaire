@@ -508,12 +508,12 @@
 .chart {
   width: 100%;
   min-width: 0;
-  --kind-ui-chart-popover: var(--surface);
-  --kind-ui-chart-popover-foreground: var(--ink);
-  --kind-ui-chart-muted-foreground: var(--muted);
-  --kind-ui-chart-border: var(--line);
-  --kind-ui-chart-legend-background: var(--surface);
-  --kind-ui-chart-radius: 8px;
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --border: var(--line);
+  --radius: 8px;
 }
 .chart :global(.recharts-wrapper) { max-width: 100%; }
 .chart :global([data-kind-ui="chart"]) { width: 100%; min-width: 0; }

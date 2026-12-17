@@ -21,7 +21,7 @@ test("workflow security gates are immutable, read-only, and explicit", () => {
   assert.match(workflow, /name: Workflow Security/);
   assert.match(workflow, /permissions:\s+contents: read/);
   assert.match(workflow, /devops-actions\/actionlint@[0-9a-f]{40}/);
-  assert.match(workflow, /zizmorcore\/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b\s+# v0\.8\.0(?:\s|$)/);
+  assert.match(workflow, /zizmorcore\/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1\s+# v0\.9\.2(?:\s|$)/);
   assert.match(workflow, /version: 1\.21\.0/);
   assert.match(workflow, /online-audits: false/);
   assert.match(workflow, /advanced-security: false/);
