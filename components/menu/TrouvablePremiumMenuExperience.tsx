@@ -47,6 +47,7 @@ import {
 } from "@/lib/menu/arBrowserHandoff";
 import { arFallbackUiMode } from "@/lib/ar/arExperience";
 import { TrouvableCategoryIcon } from "./TrouvableCategoryIcon";
+import { GoogleReviewButton } from "./GoogleReviewButton";
 import { GoogleReviewCard } from "./GoogleReviewCard";
 import { PremiumDishDetailsSheet } from "./PremiumDishDetailsSheet";
 import {
@@ -2025,6 +2026,12 @@ export function TrouvablePremiumMenuExperience({
                 showArAssetHelp={showArAssetHelp}
               />
             ) : null}
+            <GoogleReviewButton
+              dishSlug={selectedDish.slug}
+              locale={selectedLocale}
+              menu={menu}
+              variant="dish"
+            />
           </TrouvableDishDetailSurface>
         </article>
       </div>
@@ -2172,6 +2179,13 @@ export function TrouvablePremiumMenuExperience({
           >
             {selectedTheme === "dark" ? "◐" : "☀"}
           </button>
+          <GoogleReviewButton
+            className={styles.reviewEntry}
+            locale={selectedLocale}
+            menu={menu}
+            prompt={displayMode === "public"}
+            variant="bar"
+          />
           <button
             ref={selectionButtonRef}
             type="button"

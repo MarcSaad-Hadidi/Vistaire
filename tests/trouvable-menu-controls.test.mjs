@@ -241,12 +241,12 @@ test("Trouvable copy supports Spanish, Italian, and Arabic without falling back 
   );
   assert.equal(
     getTrouvableCopy("fr-CA").googleReview.text,
-    "Partagez votre avis directement sur Google. Cela ne prend qu'une minute."
+    "30 secondes · s'ouvre directement sur la page d'avis Google."
   );
   assert.equal(getTrouvableCopy("en-CA").googleReview.action, "Leave a Google review");
   assert.equal(
     getTrouvableCopy("en-CA").googleReview.text,
-    "Share your experience directly on Google. It only takes a minute."
+    "30 seconds · opens straight to the Google review page."
   );
   assert.equal(
     getTrouvableCopy("fr-CA").googleReview.opensInNewTab,

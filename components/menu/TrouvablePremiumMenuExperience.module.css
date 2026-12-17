@@ -4735,3 +4735,22 @@
 .comparisonPreview .stackedOverlay {
   display: none;
 }
+
+/* Google review entries stay visible where the mobile layout hides other header/hero controls. */
+.topActions .reviewEntry[data-google-review-entry] {
+  display: inline-flex;
+}
+
+.topActions .reviewEntry[data-google-review-entry] {
+  justify-content: center;
+  padding: 0;
+}
+
+.topActions .reviewEntry > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

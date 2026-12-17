@@ -40,6 +40,7 @@ import { SaugeNoirePageFlipExperiment } from "./SaugeNoirePageFlipExperiment";
 import type { SingleFlipJumpRequest } from "./SaugeNoirePageFlipExperiment";
 import { useSaugeNoireTransition } from "./SaugeNoireTransitionCoordinator";
 import styles from "./SaugeNoireBookMenu.module.css";
+import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
 
 type BookProps = UniqueMenuRendererModuleProps;
 
@@ -578,6 +579,16 @@ export function SaugeNoireBookMenu({
           contentsLabel={copy.contents}
           onContents={openContentsWithSingleFlip}
           isPreview={isPreview}
+          reviewSlot={
+            <GoogleReviewButton
+              className={`${styles.preferenceTrigger} ${styles.reviewTrigger}`}
+              demo
+              locale={activeLocaleValue}
+              menu={menu}
+              prompt={mode === "public" && !isPreview}
+              variant="bar"
+            />
+          }
         />
         {page.kind === "cover" ? <CoverPage copy={copy} onOpen={() => goToPage(1)} /> : null}
         {page.kind === "contents" ? (
@@ -620,6 +631,8 @@ export function SaugeNoireBookMenu({
           <EndingPage
             copy={copy}
             onRestart={() => goToPage(0)}
+            reviewLocale={activeLocaleValue}
+            reviewMenu={menu}
             showGoogleReview={!isPhonePreview}
           />
         ) : null}
@@ -634,6 +647,7 @@ export function SaugeNoireBookMenu({
     }, [
     activeLocale,
     activeLocaleValue,
+    mode,
     availableCurrencies,
     availableLocales,
     copy,
@@ -889,8 +903,10 @@ export function SaugeNoireBookHeader({
   showContentsLink,
   contentsLabel,
   onContents,
-  isPreview = false
+  isPreview = false,
+  reviewSlot
 }: {
+  reviewSlot?: React.ReactNode;
   locales: string[];
   currencies: string[];
   activeLocale: string;
@@ -925,6 +941,7 @@ export function SaugeNoireBookHeader({
         className={styles.preferenceControls}
         data-sauge-swipe-block="preferences"
       >
+        {reviewSlot}
         <PreferenceMenu
           ariaLabel="Langue"
           values={locales}
