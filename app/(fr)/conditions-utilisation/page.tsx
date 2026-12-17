@@ -22,6 +22,7 @@ export default function ConditionsUtilisationPage() {
     <VistaireLegalPage
       intro="Ces conditions encadrent l’utilisation du site public Vistaire. Elles ne remplacent pas le contrat de services conclu séparément avec un restaurant client."
       languageHref="/en/terms-of-use"
+      path={canonicalPath}
       languageLabel="EN"
       locale="fr"
       title="Conditions d’utilisation"

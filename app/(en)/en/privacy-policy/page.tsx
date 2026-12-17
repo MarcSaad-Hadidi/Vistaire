@@ -23,6 +23,7 @@ export default function PrivacyPolicyPage() {
     <VistaireLegalPage
       intro="This policy explains how Vistaire handles personal information when you use its website, forms and optional analytics features."
       languageHref="/politique-de-confidentialite"
+      path={canonicalPath}
       languageLabel="FR"
       locale="en"
       title="Privacy policy"
@@ -68,7 +69,7 @@ export default function PrivacyPolicyPage() {
           With your permission, Vistaire also uses <strong>Vercel Web Analytics</strong> to measure viewed pages, the referring page, browser, device type and country. This tool does not set cookies. Without your permission, it is not loaded.
         </p>
         <p>
-          You may change or withdraw your choice at any time through “Privacy settings” at the bottom of public pages. Withdrawal disables optional analytics, clears Vistaire’s internal analytics session identifier signals withdrawal to Clarity and stops sending data to Vercel Web Analytics.
+          You may change or withdraw your choice at any time through “Privacy settings” at the bottom of the Vistaire website pages, including this one. The choice also applies to restaurant menus viewed on vistaire.ca. Withdrawal disables optional analytics, clears Vistaire’s internal analytics session identifier signals withdrawal to Clarity and stops sending data to Vercel Web Analytics.
         </p>
       </section>
 
