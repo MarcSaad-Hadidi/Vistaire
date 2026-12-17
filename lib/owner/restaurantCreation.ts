@@ -39,6 +39,7 @@ import {
   validateAllergenDeclarations,
   type DishAllergenDeclaration
 } from "../menu/allergens.ts";
+import { slugifyRestaurantSlug } from "./menuUrlCore.ts";
 import { isCanonicalUuid } from "./storageSafeIdentifier.ts";
 import type { RestaurantLifecyclePublicCommitCallback } from "./restaurantStatus.ts";
 
@@ -210,16 +211,6 @@ const MEDIA_BASE_PATH_UNSAVED_WARNING =
   "Chemin media calcule mais non sauvegarde dans restaurants : aucune colonne compatible detectee.";
 const MEDIA_BASE_PATH_UPDATE_WARNING =
   "Chemin media calcule mais non sauvegarde dans restaurants : erreur Supabase pendant la mise a jour.";
-
-function slugifyRestaurantSlug(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-}
 
 function buildPublicMenuPath(slugOrName: string): string {
   const slug = slugifyRestaurantSlug(slugOrName);

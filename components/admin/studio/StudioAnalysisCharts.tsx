@@ -1,12 +1,10 @@
 "use client";
-import { Symbols, Tooltip as NativeTooltip } from "recharts";
+import { Symbols } from "recharts";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { selectStudioTemporalMetrics } from "../../../lib/admin/studioTemporalData";
 import {
-  Root,
   PieChart,
   PieSeries,
-  Legend,
   Tooltip,
   ScatterChart,
   ScatterSeries,
@@ -24,9 +22,7 @@ import {
   SankeyLink,
   SankeyNode,
   SankeyNodeLabel,
-  ResponsiveContainer,
 } from "@kind-ui/charts";
-import "@kind-ui/charts/styles.css";
 import type { AdminDashboardData } from "@/lib/admin/dashboardData";
 import type { AdminMenuDish } from "@/lib/admin/menuReadiness";
 import { useStudioLocale } from "./studioLocale";
@@ -218,8 +214,8 @@ export function StudioAnalysisCharts({
   );
   const composition = (
     <div className={styles.chart} data-studio-chart="composition">
-      <Root
-        className={visual.compositionRoot}
+      <PieChart
+        frameProps={{ className: visual.compositionRoot }}
         config={config}
         interaction={{
           kind: "category",
@@ -232,62 +228,59 @@ export function StudioAnalysisCharts({
           },
           markActivation: "matching-legend",
         }}
+        className={visual.pieStage}
+        responsive
+        style={{ width: "100%", height: 290 }}
+        animate={{ revealDurationMs: 550 }}
+        accessibilityLayer
+        aria-label={`${label} · ${t("Répartition par catégorie")}`}
       >
-        <div className={visual.pieStage}>
-          <PieChart
-            responsive
-            style={{ width: "100%", height: 290 }}
-            animate={{ revealDurationMs: 550 }}
-            accessibilityLayer
-            aria-label={`${label} · ${t("Répartition par catégorie")}`}
-          >
-            <PieSeries
-              data={categories}
-              dataKey="value"
-              nameKey="name"
-              categoryKey="key"
-              interactionBinding="root"
-              innerRadius="63%"
-              outerRadius="88%"
-              paddingAngle={categories.length > 1 ? 2 : 0}
-              stroke="var(--surface)"
-              strokeWidth={3}
-              onMouseEnter={(row) =>
-                setInspected(row.key == null ? null : String(row.key))
-              }
-              onMouseLeave={() => setInspected(null)}
-            />
-            <Tooltip
-              cursor={false}
-              content={({ active, payload }) => {
-                const row = payload?.[0]?.payload as
-                  (typeof categories)[number] | undefined;
-                return active && row ? (
-                  <div className={visual.tooltip}>
-                    <strong>{row.name}</strong>
-                    <div>
-                      <span>{label}</span>
-                      <b>{fmt(row.value)}</b>
-                    </div>
-                    <small>
-                      {total
-                        ? ((100 * row.value) / total).toLocaleString(locale, {
-                            maximumFractionDigits: 1,
-                          })
-                        : 0}{" "}
-                      %
-                    </small>
-                  </div>
-                ) : null;
-              }}
-            />
-          </PieChart>
+        <PieSeries
+          data={categories}
+          dataKey="value"
+          nameKey="name"
+          categoryKey="key"
+          innerRadius="63%"
+          outerRadius="88%"
+          paddingAngle={categories.length > 1 ? 2 : 0}
+          stroke="var(--surface)"
+          strokeWidth={3}
+          onMouseEnter={(row) =>
+            setInspected(row.key == null ? null : String(row.key))
+          }
+          onMouseLeave={() => setInspected(null)}
+        />
+        <Tooltip
+          cursor={false}
+          content={({ active, payload }) => {
+            const row = payload?.[0]?.payload as
+              (typeof categories)[number] | undefined;
+            return active && row ? (
+              <div className={visual.tooltip}>
+                <strong>{row.name}</strong>
+                <div>
+                  <span>{label}</span>
+                  <b>{fmt(row.value)}</b>
+                </div>
+                <small>
+                  {total
+                    ? ((100 * row.value) / total).toLocaleString(locale, {
+                        maximumFractionDigits: 1,
+                      })
+                    : 0}{" "}
+                  %
+                </small>
+              </div>
+            ) : null;
+          }}
+        />
+        <PieChart.Content>
           <div className={visual.pieCenter} aria-hidden="true">
             <strong>{fmt(hovered?.value ?? total)}</strong>
             <span>{hovered?.name ?? label}</span>
           </div>
-        </div>
-        <Legend className={visual.pieLegend}>
+        </PieChart.Content>
+        <PieChart.Legend className={visual.pieLegend}>
           {({ key, label: name, marker }) => {
             const row = categories.find((item) => item.key === key)!;
             return (
@@ -306,8 +299,8 @@ export function StudioAnalysisCharts({
               </>
             );
           }}
-        </Legend>
-      </Root>
+        </PieChart.Legend>
+      </PieChart>
       {category !== "all" && onCategoryChange && (
         <button
           type="button"
@@ -331,95 +324,94 @@ export function StudioAnalysisCharts({
   const selectedScatterGroup = scatterPoints.find((point) => point.key === scatterGroup && point.members.length > 1);
   const scatter = (
     <div className={styles.chart}>
-      <Root config={config}>
-        <ScatterChart
-          responsive
-          style={{ width: "100%", height: 310 }}
-          accessibilityLayer
-          aria-label={
-            locale === "en"
-              ? "Dish views and 3D clicks"
-              : "Consultations et clics 3D par plat"
-          }
-          margin={{ top: 20, right: 24, bottom: 18, left: 4 }}
-        >
-          <CartesianGrid
-            stroke="var(--line)"
-            strokeDasharray="2 5"
-            vertical={false}
-          />
-          <XAxis
-            type="number"
-            dataKey="views"
-            padding={{ left: 12, right: 12 }}
-            name={t("Consultations")}
-            domain={[0, "auto"]}
-            tick={{ fill: "var(--muted)", fontSize: 11 }}
-            allowDecimals={false}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            type="number"
-            dataKey="three"
-            padding={{ top: 12, bottom: 12 }}
-            name={t("Clics 3D")}
-            domain={[0, "auto"]}
-            tick={{ fill: "var(--muted)", fontSize: 11 }}
-            allowDecimals={false}
-            width={46}
-            axisLine={false}
-            tickLine={false}
-          />
-          <ScatterTooltip<(typeof scatterPoints)[number]>
-            pointLabel={(point) => point.members.length > 1 ? scatterGroupLabel(point) : point.members[0].name}
-            content={({ active, payload }) => {
-              const point = payload?.[0]?.payload as (typeof scatterPoints)[number] | undefined;
-              return active && point ? (
-                <div className={visual.tooltip} data-kind-ui="chart-tooltip">
-                  {point.members.length > 1 && <strong>{scatterGroupLabel(point)}{point.category === null ? (locale === "en" ? " · Mixed categories" : " · Catégories mixtes") : ""}</strong>}
-                  {point.members.slice(0, 3).map((member) => (
-                    <section key={member.id}>
-                      <strong>{member.name}</strong>
-                      <p>{member.category}</p>
-                      <div><span>{t("Consultations")}</span> <b>{fmt(member.views)}</b></div>
-                      <div><span>{t("Clics 3D")}</span> <b>{fmt(member.three)}</b></div>
-                    </section>
-                  ))}
-                  {point.members.length > 3 && <p>{locale === "en" ? `+${point.members.length - 3} other dishes · Select this group to see all` : `+${point.members.length - 3} autres plats · Sélectionnez ce groupe pour tout voir`}</p>}
-                </div>
-              ) : null;
+      <ScatterChart
+        config={config}
+        responsive
+        style={{ width: "100%", height: 310 }}
+        accessibilityLayer
+        aria-label={
+          locale === "en"
+            ? "Dish views and 3D clicks"
+            : "Consultations et clics 3D par plat"
+        }
+        margin={{ top: 20, right: 24, bottom: 18, left: 4 }}
+      >
+        <CartesianGrid
+          stroke="var(--line)"
+          strokeDasharray="2 5"
+          vertical={false}
+        />
+        <XAxis
+          type="number"
+          dataKey="views"
+          padding={{ left: 12, right: 12 }}
+          name={t("Consultations")}
+          domain={[0, "auto"]}
+          tick={{ fill: "var(--muted)", fontSize: 11 }}
+          allowDecimals={false}
+          axisLine={false}
+          tickLine={false}
+        />
+        <YAxis
+          type="number"
+          dataKey="three"
+          padding={{ top: 12, bottom: 12 }}
+          name={t("Clics 3D")}
+          domain={[0, "auto"]}
+          tick={{ fill: "var(--muted)", fontSize: 11 }}
+          allowDecimals={false}
+          width={46}
+          axisLine={false}
+          tickLine={false}
+        />
+        <ScatterTooltip<(typeof scatterPoints)[number]>
+          pointLabel={(point) => point.members.length > 1 ? scatterGroupLabel(point) : point.members[0].name}
+          content={({ active, payload }) => {
+            const point = payload?.[0]?.payload as (typeof scatterPoints)[number] | undefined;
+            return active && point ? (
+              <div className={visual.tooltip} data-kind-ui="chart-tooltip">
+                {point.members.length > 1 && <strong>{scatterGroupLabel(point)}{point.category === null ? (locale === "en" ? " · Mixed categories" : " · Catégories mixtes") : ""}</strong>}
+                {point.members.slice(0, 3).map((member) => (
+                  <section key={member.id}>
+                    <strong>{member.name}</strong>
+                    <p>{member.category}</p>
+                    <div><span>{t("Consultations")}</span> <b>{fmt(member.views)}</b></div>
+                    <div><span>{t("Clics 3D")}</span> <b>{fmt(member.three)}</b></div>
+                  </section>
+                ))}
+                {point.members.length > 3 && <p>{locale === "en" ? `+${point.members.length - 3} other dishes · Select this group to see all` : `+${point.members.length - 3} autres plats · Sélectionnez ce groupe pour tout voir`}</p>}
+              </div>
+            ) : null;
+          }}
+        />
+        {scatterPoints.map((point) => (
+          <ScatterSeries
+            key={point.key}
+            seriesKey={point.category === null ? "mixed-group" : categoryKey(point.category)}
+            data={[point]}
+            name={point.members.length > 1 ? scatterGroupLabel(point) : point.members[0].name}
+            fill={point.category === null ? "var(--muted)" : color(point.category)}
+            shape={StudioScatterPoint}
+            activeShape={StudioScatterPoint}
+            material="plain"
+            stroke="var(--surface)"
+            strokeWidth={2}
+            onClick={(point) => {
+              if (!point.payload) return;
+              if (point.payload.members.length > 1) setScatterGroup(point.payload.key);
+              else onDishOpen?.(point.payload.members[0]);
             }}
-          />
-          {scatterPoints.map((point) => (
-            <ScatterSeries
-              key={point.key}
-              seriesKey={point.category === null ? "mixed-group" : categoryKey(point.category)}
-              data={[point]}
-              name={point.members.length > 1 ? scatterGroupLabel(point) : point.members[0].name}
-              fill={point.category === null ? "var(--muted)" : color(point.category)}
-              shape={StudioScatterPoint}
-              activeShape={StudioScatterPoint}
-              material="plain"
-              stroke="var(--surface)"
-              strokeWidth={2}
-              onClick={(point) => {
-                if (!point.payload) return;
-                if (point.payload.members.length > 1) setScatterGroup(point.payload.key);
-                else onDishOpen?.(point.payload.members[0]);
-              }}
-            >
-              <LabelList
-                dataKey="pointNumber"
-                position="inside"
-                fontSize={10}
-                fontWeight={700}
-                fill={point.category === null ? "var(--surface)" : `var(--chart-category-${Math.max(0, allCategories.indexOf(point.category)) % 6}-ink)`}
-              />
-            </ScatterSeries>
-          ))}
-        </ScatterChart>
-      </Root>
+          >
+            <LabelList
+              dataKey="pointNumber"
+              position="inside"
+              fontSize={10}
+              fontWeight={700}
+              fill={point.category === null ? "var(--surface)" : `var(--chart-category-${Math.max(0, allCategories.indexOf(point.category)) % 6}-ink)`}
+            />
+          </ScatterSeries>
+        ))}
+      </ScatterChart>
       <p className={visual.axisCaption}>
         {t("Consultations")} → · {t("Clics 3D")} ↑
       </p>
@@ -535,7 +527,7 @@ export function StudioAnalysisCharts({
           {locale === "en" ? "total recorded events" : "événements au total"}
         </span>
       </div>
-      <Root
+      <SankeyChart
         config={flowConfig}
         interaction={{
           kind: "node",
@@ -544,165 +536,161 @@ export function StudioAnalysisCharts({
           selected: effectiveFlowNode,
           onSelectionChange: setFlowNode,
         }}
+        width="100%"
+        height={330}
+        aria-label={locale === "en" ? "Events by category" : "Événements par catégorie"}
+        data={{ nodes, links }}
+        animate={{ revealDurationMs: 550 }}
+        nodeWidth={10}
+        nodePadding={18}
+        margin={{ top: 24, bottom: 24, left: 85, right: 85 }}
+        onMouseEnter={(item, kind) =>
+          setFlowInspection({ id: item.payload.id, kind })
+        }
+        onClick={(item, kind) =>
+          setFlowInspection({ id: item.payload.id, kind })
+        }
       >
-        <ResponsiveContainer width="100%" height={330}>
-          <SankeyChart
-            data={{ nodes, links }}
-            nodeConfig={flowConfig}
-            interactionBinding="root"
-            animate={{ revealDurationMs: 550 }}
-            nodeWidth={10}
-            nodePadding={18}
-            margin={{ top: 24, bottom: 24, left: 85, right: 85 }}
-            onMouseEnter={(item, kind) =>
-              setFlowInspection({ id: item.payload.id, kind })
+        <SankeyChart.Links render={(props) => (
+          <SankeyLink
+            {...props}
+            opacity={
+              !effectiveFlowNode ||
+              props.payload.source.id === effectiveFlowNode ||
+              props.payload.target.id === effectiveFlowNode
+                ? 0.55
+                : 0.12
             }
-            onClick={(item, kind) =>
-              setFlowInspection({ id: item.payload.id, kind })
-            }
-            link={(props) => (
-              <SankeyLink
-                {...props}
-                opacity={
-                  !effectiveFlowNode ||
-                  props.payload.source.id === effectiveFlowNode ||
-                  props.payload.target.id === effectiveFlowNode
-                    ? 0.55
-                    : 0.12
-                }
-              />
-            )}
-            node={(props) => (
-              <>
-                <SankeyNode
-                  {...props}
-                  opacity={
-                    !effectiveFlowNode ||
-                    props.payload.id === effectiveFlowNode ||
-                    links.some(
-                      (link) =>
-                        (link.source === effectiveFlowNode &&
-                          link.target === props.payload.id) ||
-                        (link.target === effectiveFlowNode &&
-                          link.source === props.payload.id),
-                    )
-                      ? 1
-                      : 0.3
-                  }
-                  rectProps={{
-                    tabIndex: 0,
-                    role: "button",
-                    "aria-label": describeFlow(props.payload.id, "node"),
-                    "aria-pressed": effectiveFlowNode === props.payload.id,
-                    onFocus: () =>
-                      setFlowInspection({ id: props.payload.id, kind: "node" }),
-                    onKeyDown: (event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setFlowNode((current) =>
-                          current === props.payload.id
-                            ? null
-                            : props.payload.id,
-                        );
-                        setFlowInspection({
-                          id: props.payload.id,
-                          kind: "node",
-                        });
-                      }
-                    },
-                  }}
-                />
-                <SankeyNodeLabel
-                  node={props}
-                  data={{ nodes, links }}
-                  nodeConfig={flowConfig}
-                  side={
-                    String(props.payload.id).startsWith("category-")
-                      ? "left"
-                      : "right"
-                  }
-                  fontSize={10}
-                  fill="var(--ink)"
-                />
-              </>
-            )}
-          >
-            <NativeTooltip
-              content={({ active }) =>
-                active && flowReadout ? (
-                  <div className={visual.tooltip}>{flowReadout}</div>
-                ) : null
+          />
+        )} />
+        <SankeyChart.Nodes render={(props) => (
+          <>
+            <SankeyNode
+              {...props}
+              opacity={
+                !effectiveFlowNode ||
+                props.payload.id === effectiveFlowNode ||
+                links.some(
+                  (link) =>
+                    (link.source === effectiveFlowNode &&
+                      link.target === props.payload.id) ||
+                    (link.target === effectiveFlowNode &&
+                      link.source === props.payload.id),
+                )
+                  ? 1
+                  : 0.3
               }
+              rectProps={{
+                tabIndex: 0,
+                role: "button",
+                "aria-label": describeFlow(props.payload.id, "node"),
+                "aria-pressed": effectiveFlowNode === props.payload.id,
+                onFocus: () =>
+                  setFlowInspection({ id: props.payload.id, kind: "node" }),
+                onKeyDown: (event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setFlowNode((current) =>
+                      current === props.payload.id
+                        ? null
+                        : props.payload.id,
+                    );
+                    setFlowInspection({
+                      id: props.payload.id,
+                      kind: "node",
+                    });
+                  }
+                },
+              }}
             />
-          </SankeyChart>
-        </ResponsiveContainer>
-        <p className={visual.axisCaption} role="status" aria-live="polite">
-          {flowReadout ||
-            (locale === "en"
-              ? "Hover or touch a connection to inspect its source, destination and count"
-              : "Survolez ou touchez un lien pour lire sa source, sa destination et son volume")}
-        </p>
-        <details className={styles.dataDisclosure}>
-          <summary>
-            {locale === "en" ? "Explore connections" : "Explorer les liens"}
-          </summary>
-          <div className={styles.tableScroll}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>{t("Catégorie")}</th>
-                  <th>{locale === "en" ? "Event" : "Événement"}</th>
-                  <th>{locale === "en" ? "Count" : "Nombre"}</th>
+            <SankeyNodeLabel
+              node={props}
+              data={{ nodes, links }}
+              nodeConfig={flowConfig}
+              side={
+                String(props.payload.id).startsWith("category-")
+                  ? "left"
+                  : "right"
+              }
+              fontSize={10}
+              fill="var(--ink)"
+            />
+          </>
+        )} />
+        <SankeyChart.Tooltip
+          content={({ active }) =>
+            active && flowReadout ? (
+              <div className={visual.tooltip}>{flowReadout}</div>
+            ) : null
+          }
+        />
+      </SankeyChart>
+      <p className={visual.axisCaption} role="status" aria-live="polite">
+        {flowReadout ||
+          (locale === "en"
+            ? "Hover or touch a connection to inspect its source, destination and count"
+            : "Survolez ou touchez un lien pour lire sa source, sa destination et son volume")}
+      </p>
+      <details className={styles.dataDisclosure}>
+        <summary>
+          {locale === "en" ? "Explore connections" : "Explorer les liens"}
+        </summary>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>{t("Catégorie")}</th>
+                <th>{locale === "en" ? "Event" : "Événement"}</th>
+                <th>{locale === "en" ? "Count" : "Nombre"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {links.map((link) => (
+                <tr key={link.id}>
+                  <td>
+                    <button
+                      type="button"
+                      aria-pressed={effectiveFlowNode === link.source}
+                      onClick={() => {
+                        setFlowNode(String(link.source));
+                        setFlowInspection({ id: link.id, kind: "link" });
+                      }}
+                    >
+                      {nodes.find((node) => node.id === link.source)?.name}
+                    </button>
+                  </td>
+                  <td>
+                    {nodes.find((node) => node.id === link.target)?.name}
+                  </td>
+                  <td>{fmt(link.value)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {links.map((link) => (
-                  <tr key={link.id}>
-                    <td>
-                      <button
-                        type="button"
-                        aria-pressed={effectiveFlowNode === link.source}
-                        onClick={() => {
-                          setFlowNode(String(link.source));
-                          setFlowInspection({ id: link.id, kind: "link" });
-                        }}
-                      >
-                        {nodes.find((node) => node.id === link.source)?.name}
-                      </button>
-                    </td>
-                    <td>
-                      {nodes.find((node) => node.id === link.target)?.name}
-                    </td>
-                    <td>{fmt(link.value)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className={visual.flowActions}>
-            {onCategoryChange &&
-              categories.map((row) => (
-                <button
-                  key={row.key}
-                  type="button"
-                  onClick={() => onCategoryChange(row.name)}
-                >
-                  {locale === "en" ? "Filter" : "Filtrer"} · {row.name}
-                </button>
               ))}
-            {onMetricChange &&
-              (["views", "three", "ar"] as const).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onMetricChange(key)}
-                >
-                  {flowConfig[key].label} ↗
-                </button>
-              ))}
-          </div>
-        </details>
-      </Root>
+            </tbody>
+          </table>
+        </div>
+        <div className={visual.flowActions}>
+          {onCategoryChange &&
+            categories.map((row) => (
+              <button
+                key={row.key}
+                type="button"
+                onClick={() => onCategoryChange(row.name)}
+              >
+                {locale === "en" ? "Filter" : "Filtrer"} · {row.name}
+              </button>
+            ))}
+          {onMetricChange &&
+            (["views", "three", "ar"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onMetricChange(key)}
+              >
+                {flowConfig[key].label} ↗
+              </button>
+            ))}
+        </div>
+      </details>
       <p className={visual.axisCaption}>
         {locale === "en"
           ? "Event volumes, not a customer journey or conversion funnel"
@@ -740,7 +728,7 @@ export function StudioAnalysisCharts({
       data-studio-chart="profile"
     >
       {categories.length >= 3 && total > 0 ? (
-        <Root
+        <RadarChart
           interaction={{
             kind: "series",
             mode: "visibility",
@@ -770,124 +758,121 @@ export function StudioAnalysisCharts({
                 }
               : {}),
           }}
+          responsive
+          style={{ width: "100%", height: 380 }}
+          data={radar}
+          outerRadius="82%"
+          cx="50%"
+          cy="49%"
+          margin={{ top: 28, right: 50, bottom: 28, left: 50 }}
+          accessibilityLayer
+          aria-label={
+            locale === "en" ? "Category shares" : "Part des catégories"
+          }
+          animate={{ revealDurationMs: 550 }}
         >
-          <RadarChart
-            responsive
-            style={{ width: "100%", height: 380 }}
-            data={radar}
-            outerRadius="82%"
-            cx="50%"
-            cy="49%"
-            margin={{ top: 28, right: 50, bottom: 28, left: 50 }}
-            accessibilityLayer
-            aria-label={
-              locale === "en" ? "Category shares" : "Part des catégories"
-            }
-            animate={{ revealDurationMs: 550 }}
-          >
-            <PolarGrid stroke="var(--line)" />
-            <PolarAngleAxis
-              dataKey="name"
-              tick={({ x, y, payload, textAnchor }) => {
-                const words = String(payload.value).split(" ");
-                const lines = words.reduce<string[]>((result, word) => {
-                  const last = result.length - 1;
-                  if (last < 0 || result[last].length + word.length + 1 > 12)
-                    result.push(word);
-                  else result[last] += ` ${word}`;
-                  return result;
-                }, []);
-                return (
-                  <text
-                    x={x}
-                    y={y}
-                    textAnchor={textAnchor}
-                    fill="var(--muted)"
-                    fontSize={11}
-                  >
-                    <title>{payload.value}</title>
-                    {lines.map((line, index) => (
-                      <tspan
-                        key={index}
-                        x={x}
-                        dy={index === 0 ? -(lines.length - 1) * 6 : 12}
-                      >
-                        {line}
-                      </tspan>
-                    ))}
-                  </text>
-                );
-              }}
-              tickSize={14}
-              tickLine={false}
-            />
-            <PolarRadiusAxis
-              angle={30}
-              domain={[0, profileMaximum]}
-              ticks={profileTicks}
-              tickFormatter={(value) => (value === 0 ? "" : `${fmt(value)} %`)}
-              axisLine={false}
-              tick={{ fill: "var(--muted)", fontSize: 10 }}
-            />
+          <PolarGrid stroke="var(--line)" />
+          <PolarAngleAxis
+            dataKey="name"
+            tick={({ x, y, payload, textAnchor }) => {
+              const words = String(payload.value).split(" ");
+              const lines = words.reduce<string[]>((result, word) => {
+                const last = result.length - 1;
+                if (last < 0 || result[last].length + word.length + 1 > 12)
+                  result.push(word);
+                else result[last] += ` ${word}`;
+                return result;
+              }, []);
+              return (
+                <text
+                  x={x}
+                  y={y}
+                  textAnchor={textAnchor}
+                  fill="var(--muted)"
+                  fontSize={11}
+                >
+                  <title>{payload.value}</title>
+                  {lines.map((line, index) => (
+                    <tspan
+                      key={index}
+                      x={x}
+                      dy={index === 0 ? -(lines.length - 1) * 6 : 12}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+              );
+            }}
+            tickSize={14}
+            tickLine={false}
+          />
+          <PolarRadiusAxis
+            angle={30}
+            domain={[0, profileMaximum]}
+            ticks={profileTicks}
+            tickFormatter={(value) => (value === 0 ? "" : `${fmt(value)} %`)}
+            axisLine={false}
+            tick={{ fill: "var(--muted)", fontSize: 10 }}
+          />
+          <RadarSeries
+            seriesKey="current"
+            dataKey="current"
+            fill="var(--chart-current)"
+            stroke="var(--chart-current)"
+            material="plain"
+            activeDot={false}
+            strokeWidth={2.4}
+            dot={{ r: 4 }}
+            fillOpacity={0.19}
+          />
+          {comparable && (
             <RadarSeries
-              seriesKey="current"
-              dataKey="current"
-              fill="var(--chart-current)"
-              stroke="var(--chart-current)"
+              seriesKey="previous"
+              dataKey="previous"
+              fill="var(--chart-previous)"
+              stroke="var(--chart-previous)"
               material="plain"
               activeDot={false}
               strokeWidth={2.4}
               dot={{ r: 4 }}
-              fillOpacity={0.19}
+              fillOpacity={0.035}
+              strokeDasharray="5 5"
             />
-            {comparable && (
-              <RadarSeries
-                seriesKey="previous"
-                dataKey="previous"
-                fill="var(--chart-previous)"
-                stroke="var(--chart-previous)"
-                material="plain"
-                activeDot={false}
-                strokeWidth={2.4}
-                dot={{ r: 4 }}
-                fillOpacity={0.035}
-                strokeDasharray="5 5"
-              />
-            )}
-            <Tooltip
-              maxWidth={300}
-              wrapperStyle={{ outline: "none" }}
-              content={({ active, payload }) => {
-                const row = payload?.[0]?.payload as
-                  (typeof radar)[number] | undefined;
-                const percent = (value: number | null) =>
-                  value === null
-                    ? "N/A"
-                    : `${value.toLocaleString(locale, { maximumFractionDigits: 1 })} %`;
-                return active && row ? (
-                  <div className={visual.tooltip} data-kind-ui="chart-tooltip">
-                    <strong>{row.name}</strong>
-                    <div>
-                      <span>{t("Actuel")}</span>
-                      <b>{percent(row.current)}</b>
-                    </div>
-                    <div>
-                      <span>{t("Précédent")}</span>
-                      <b>{percent(row.previous)}</b>
-                    </div>
+          )}
+          <Tooltip
+            maxWidth={300}
+            wrapperStyle={{ outline: "none" }}
+            content={({ active, payload }) => {
+              const row = payload?.[0]?.payload as
+                (typeof radar)[number] | undefined;
+              const percent = (value: number | null) =>
+                value === null
+                  ? "N/A"
+                  : `${value.toLocaleString(locale, { maximumFractionDigits: 1 })} %`;
+              return active && row ? (
+                <div className={visual.tooltip} data-kind-ui="chart-tooltip">
+                  <strong>{row.name}</strong>
+                  <div>
+                    <span>{t("Actuel")}</span>
+                    <b>{percent(row.current)}</b>
                   </div>
-                ) : null;
-              }}
-            />
-          </RadarChart>
-          <Legend
+                  <div>
+                    <span>{t("Précédent")}</span>
+                    <b>{percent(row.previous)}</b>
+                  </div>
+                </div>
+              ) : null;
+            }}
+          />
+          <RadarChart.Legend
             aria-label={
               locale === "en"
                 ? "Show or hide a period"
                 : "Afficher ou masquer une période"
             }
           />
-        </Root>
+        </RadarChart>
       ) : (
         <p className={visual.axisCaption}>
           {locale === "en"

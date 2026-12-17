@@ -3,6 +3,7 @@
 @import "tailwindcss/preflight.css";
 @import "tailwindcss/utilities.css" source(none);
 @config "../tailwind.config.ts";
+@source "../node_modules/@kind-ui/charts/dist";
 
 @source not inline("supports-[backdrop-filter]:bg-[#080706]/88");
 

@@ -325,7 +325,6 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
 }) => {
   await preview(page);
   const trend = page.locator('[data-studio-chart="trend"]').first();
-  await trend.locator("summary").click();
   const total = async (column: number) =>
     (
       await trend.locator(`tbody td:nth-child(${column})`).allTextContents()
@@ -355,9 +354,10 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
         exact: true,
       })
       .click();
-    await expect(trend.locator("tbody tr")).toHaveCount(7);
+    // The fixture ends at 08:00 in Toronto, so the rolling window includes two partial days.
+    await expect(trend.locator("tbody tr")).toHaveCount(8);
     await expect.poll(() => total(2)).toBe(current);
-    await expect.poll(() => total(3)).toBe(previous);
+    await expect.poll(() => total(4)).toBe(previous);
   }
   await metric.click();
   await page
@@ -370,6 +370,8 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
   await expect(legend).toHaveAttribute("aria-pressed", "false");
   await legend.press("Space");
   await expect(legend).toHaveAttribute("aria-pressed", "true");
+  await trend.locator("summary").click();
+  await expect(trend.getByRole("table")).toBeVisible();
   const surface = trend.locator("svg.recharts-surface").first();
   await surface.focus();
   await surface.press("ArrowRight");
@@ -391,7 +393,7 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
     .allTextContents();
   expect(values.map(numeric)).toEqual([
     numeric(await row.locator("td").nth(1).innerText()),
-    numeric(await row.locator("td").nth(2).innerText()),
+    numeric(await row.locator("td").nth(3).innerText()),
   ]);
   await surface.press("Escape");
   await expect(tooltip).toBeHidden();
@@ -401,19 +403,8 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
   await page.getByRole("button", { name: "30 jours", exact: true }).click();
   await page.getByRole("button", { name: "Appliquer", exact: true }).click();
   await expect(page).toHaveURL(/range=30d/);
-  await expect(trend.locator("tbody tr")).toHaveCount(30);
+  await expect(trend.locator("tbody tr")).toHaveCount(31);
   await expect.poll(() => total(2)).toBe(6760);
-  await page.goto("/admin/insights?range=7d");
-  const searches = page.locator("section").filter({
-    has: page.getByRole("heading", {
-      name: "Recherches fréquentes",
-      exact: true,
-    }),
-  });
-  await expect(
-    searches.getByText("menu végétarien", { exact: true }),
-  ).toBeVisible();
-  await expect(searches.getByText("37", { exact: true })).toBeVisible();
 });
 
 test("studio reduced motion retains chart geometry and touch exposes exact values without overflow", async ({
@@ -667,6 +658,16 @@ test(
   { tag: "@critical" },
   async ({ page }, testInfo) => {
     await preview(page, "/admin/insights?range=7d");
+    const searches = page.locator("section").filter({
+      has: page.getByRole("heading", {
+        name: "Recherches fréquentes",
+        exact: true,
+      }),
+    });
+    await expect(
+      searches.getByText("menu végétarien", { exact: true }),
+    ).toBeVisible();
+    await expect(searches.getByText("37", { exact: true })).toBeVisible();
     for (const theme of ["light", "dark"] as const) {
       if (theme === "dark")
         await page
