@@ -4,12 +4,10 @@ import { Cell } from "recharts";
 import {
   BarChart,
   BarSeries,
-  Root,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   type SeriesConfig,
 } from "@kind-ui/charts";
 import { ArrowUpRight, ChartNoAxesCombined, Table2 } from "lucide-react";
@@ -73,7 +71,7 @@ function AnalysisBars({
   const act = (row: BarRow) => onSelect?.(row.id);
   return (
     <div className={styles.chart}>
-      <Root
+      <BarChart
         config={config}
         interaction={{
           kind: "series",
@@ -84,9 +82,18 @@ function AnalysisBars({
         onVisibleSeriesChange={(next) => {
           if (next.length && immersive) setVisible(next);
         }}
+        legendPosition="top"
+        data={rows}
+        responsive
+        height={horizontal ? Math.max(240, rows.length * rowHeight) : 270}
+        layout={horizontal ? "vertical" : "horizontal"}
+        animate={{ revealDurationMs: 550 }}
+        accessibilityLayer
+        aria-label={label}
+        margin={{ top: 16, right: 16, left: 0, bottom: 8 }}
       >
         {immersive && (
-          <Legend
+          <BarChart.Legend
             className={css.immersionLegend}
             aria-label={t("Afficher ou masquer une période")}
           >
@@ -106,145 +113,134 @@ function AnalysisBars({
                 </strong>
               </>
             )}
-          </Legend>
+          </BarChart.Legend>
         )}
-        <BarChart
-          data={rows}
-          responsive
-          height={horizontal ? Math.max(240, rows.length * rowHeight) : 270}
-          layout={horizontal ? "vertical" : "horizontal"}
-          animate={{ revealDurationMs: 550 }}
-          accessibilityLayer
-          aria-label={label}
-          margin={{ top: 16, right: 16, left: 0, bottom: 8 }}
-        >
-          <CartesianGrid
-            horizontal={!horizontal}
-            vertical={horizontal}
-            stroke="var(--line)"
-            strokeDasharray="2 5"
-          />
-          <XAxis
-            type={horizontal ? "number" : "category"}
-            {...(horizontal
-              ? { domain: [0, "auto"] as [number, "auto"] }
-              : { dataKey: "name" })}
-            allowDecimals={false}
-            tick={{ fontSize: 10, fill: "var(--muted)" }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            type={horizontal ? "category" : "number"}
-            {...(horizontal
-              ? {
-                  dataKey: "name",
-                  width: 148,
-                  interval: 0,
+        <CartesianGrid
+          horizontal={!horizontal}
+          vertical={horizontal}
+          stroke="var(--line)"
+          strokeDasharray="2 5"
+        />
+        <XAxis
+          type={horizontal ? "number" : "category"}
+          {...(horizontal
+            ? { domain: [0, "auto"] as [number, "auto"] }
+            : { dataKey: "name" })}
+          allowDecimals={false}
+          tick={{ fontSize: 10, fill: "var(--muted)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <YAxis
+          type={horizontal ? "category" : "number"}
+          {...(horizontal
+            ? {
+                dataKey: "name",
+                width: 148,
+                interval: 0,
+              }
+            : { width: 40 })}
+          allowDecimals={false}
+          tick={
+            horizontal
+              ? ({ x, y, payload }) => {
+                  const lines = wrapChartLabel(String(payload.value));
+                  return (
+                    <text
+                      x={Number(x) - 5}
+                      y={Number(y)}
+                      textAnchor="end"
+                      fill="var(--muted)"
+                      fontSize={11}
+                      data-studio-bar-label={payload.value}
+                    >
+                      <title>{payload.value}</title>
+                      {lines.map((line, index) => (
+                        <tspan
+                          key={index}
+                          x={Number(x) - 5}
+                          dy={
+                            index === 0
+                              ? -((lines.length - 1) * 13) / 2 + 4
+                              : 13
+                          }
+                        >
+                          {line}
+                        </tspan>
+                      ))}
+                    </text>
+                  );
                 }
-              : { width: 40 })}
-            allowDecimals={false}
-            tick={
-              horizontal
-                ? ({ x, y, payload }) => {
-                    const lines = wrapChartLabel(String(payload.value));
-                    return (
-                      <text
-                        x={Number(x) - 5}
-                        y={Number(y)}
-                        textAnchor="end"
-                        fill="var(--muted)"
-                        fontSize={11}
-                        data-studio-bar-label={payload.value}
-                      >
-                        <title>{payload.value}</title>
-                        {lines.map((line, index) => (
-                          <tspan
-                            key={index}
-                            x={Number(x) - 5}
-                            dy={
-                              index === 0
-                                ? -((lines.length - 1) * 13) / 2 + 4
-                                : 13
-                            }
-                          >
-                            {line}
-                          </tspan>
-                        ))}
-                      </text>
-                    );
-                  }
-                : { fontSize: 10, fill: "var(--muted)" }
-            }
-            axisLine={false}
-            tickLine={false}
-          />
-          <Tooltip
-            content={({ active, payload }) => {
-              const row = payload?.[0]?.payload as BarRow | undefined;
-              return active && row ? (
-                <div className={css.tooltip}>
-                  <strong>{row.name}</strong>
-                  {immersive ? (
-                    <>
-                      <div>
-                        <span>{t("Clics 3D")}</span>
-                        <b>{number(row.three)}</b>
-                      </div>
-                      <div>
-                        <span>{t("Clics AR")}</span>
-                        <b>{number(row.ar)}</b>
-                      </div>
-                    </>
-                  ) : (
+              : { fontSize: 10, fill: "var(--muted)" }
+          }
+          axisLine={false}
+          tickLine={false}
+        />
+        <Tooltip
+          content={({ active, payload }) => {
+            const row = payload?.[0]?.payload as BarRow | undefined;
+            return active && row ? (
+              <div className={css.tooltip}>
+                <strong>{row.name}</strong>
+                {immersive ? (
+                  <>
                     <div>
-                      <span>{label}</span>
-                      <b>{number(row.value)}</b>
+                      <span>{t("Clics 3D")}</span>
+                      <b>{number(row.three)}</b>
                     </div>
-                  )}
-                </div>
-              ) : null;
-            }}
-          />
-          {immersive ? (
-            <>
-              <BarSeries
-                dataKey="three"
-                stackId="immersive"
-                maxBarSize={20}
-                onClick={(row) => {
-                  const source = row.payload as BarRow | undefined;
-                  if (source) act(source);
-                }}
-              />
-              <BarSeries
-                dataKey="ar"
-                stackId="immersive"
-                radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
-                maxBarSize={20}
-                onClick={(row) => {
-                  const source = row.payload as BarRow | undefined;
-                  if (source) act(source);
-                }}
-              />
-            </>
-          ) : (
+                    <div>
+                      <span>{t("Clics AR")}</span>
+                      <b>{number(row.ar)}</b>
+                    </div>
+                  </>
+                ) : (
+                  <div>
+                    <span>{label}</span>
+                    <b>{number(row.value)}</b>
+                  </div>
+                )}
+              </div>
+            ) : null;
+          }}
+        />
+        {immersive ? (
+          <>
             <BarSeries
-              dataKey="value"
-              radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
-              maxBarSize={28}
+              dataKey="three"
+              stackId="immersive"
+              maxBarSize={20}
               onClick={(row) => {
                 const source = row.payload as BarRow | undefined;
                 if (source) act(source);
               }}
-            >
-              {rows.map((row) => (
-                <Cell key={row.id} fill={row.fill ?? "var(--chart-current)"} />
-              ))}
-            </BarSeries>
-          )}
-        </BarChart>
-      </Root>
+            />
+            <BarSeries
+              dataKey="ar"
+              stackId="immersive"
+              radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
+              maxBarSize={20}
+              onClick={(row) => {
+                const source = row.payload as BarRow | undefined;
+                if (source) act(source);
+              }}
+            />
+          </>
+        ) : (
+          <BarSeries
+            dataKey="value"
+            radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
+            maxBarSize={28}
+            onClick={(row) => {
+              const source = row.payload as BarRow | undefined;
+              if (source) act(source);
+            }}
+          >
+            {rows.map((row) => (
+              <Cell key={row.id} fill={row.fill ?? "var(--chart-current)"} />
+            ))}
+          </BarSeries>
+        )}
+      </BarChart>
       <details className={styles.dataDisclosure}>
         <summary>{t("Voir les chiffres")}</summary>
         <div className={styles.tableScroll}>

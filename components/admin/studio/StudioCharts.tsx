@@ -11,7 +11,6 @@ import {
   HeatmapLegend,
   HeatmapCellContent,
   type HeatmapCellContentProps,
-  Root,
   BarChart,
   BarSeries,
   XAxis,
@@ -20,7 +19,6 @@ import {
   Tooltip,
   createHeatmapScale,
 } from "@kind-ui/charts";
-import "@kind-ui/charts/styles.css";
 import type { AdminMetricSeries } from "@/lib/admin/analyticsState";
 import styles from "./Studio.module.css";
 
@@ -74,10 +72,8 @@ export function StudioTrend({
       <LineChart
         data={data}
         config={config}
-        xDataKey="date"
         responsive
         height={large ? 430 : 320}
-        curve="linear"
         animate={{ revealDurationMs: 550 }}
         accessibilityLayer
         aria-label={
@@ -85,75 +81,59 @@ export function StudioTrend({
             ? `${label} by day. Use left and right arrows to explore.`
             : `${label} par jour. Flèches gauche et droite pour explorer.`
         }
-        rootProps={{
-          interaction: {
-            kind: "series",
-            mode: "visibility",
-            eligibleKeys: comparison ? ["current", "previous"] : ["current"],
-          },
+        interaction={{
+          kind: "series",
+          mode: "visibility",
+          eligibleKeys: comparison ? ["current", "previous"] : ["current"],
         }}
         visibleSeries={visible}
         onVisibleSeriesChange={setVisible}
-        xAxis={{
-          tickFormatter: day,
-          minTickGap: 30,
-          interval: "preserveStartEnd",
-          height: 34,
-          padding: { left: 10, right: 10 },
-          tick: { fontSize: 11, fill: "var(--muted)" },
-          axisLine: false,
-          tickLine: false,
-        }}
-        yAxis={{
-          allowDecimals: false,
-          width: 56,
-          tickCount: 5,
-          domain: [0, "auto"],
-          tick: { fontSize: 11, fill: "var(--muted)" },
-          axisLine: false,
-          tickLine: false,
-        }}
-        grid={{
-          vertical: false,
-          stroke: "var(--line)",
-          strokeDasharray: "2 5",
-        }}
         margin={{ top: 16, right: 18, bottom: 12, left: 0 }}
-        series={[
-          {
-            seriesKey: "current",
-            dataKey: "current",
-            strokeWidth: 2.7,
-            dot: data.length === 1,
-            activeDot: {
-              r: 5,
-              fill: "var(--surface)",
-              stroke: "var(--chart-current)",
-              strokeWidth: 2.5,
-            },
-          },
-          ...(comparison
-            ? [
-                {
-                  seriesKey: "previous",
-                  dataKey: "previous" as const,
-                  strokeWidth: 2,
-                  strokeDasharray: "6 5",
-                  dot: data.length === 1,
-                  activeDot: {
-                    r: 4,
-                    fill: "var(--surface)",
-                    stroke: "var(--chart-previous)",
-                    strokeWidth: 2,
-                  },
-                },
-              ]
-            : []),
-        ]}
-        tooltip={{
-          cursor: { stroke: "var(--muted)", strokeDasharray: "4 4" },
-          maxWidth: 310,
-          content: ({ active, payload }) => {
+      >
+        <LineChart.XAxis
+          dataKey="date"
+          tickFormatter={day}
+          minTickGap={30}
+          interval="preserveStartEnd"
+          height={34}
+          padding={{ left: 10, right: 10 }}
+          tick={{ fontSize: 11, fill: "var(--muted)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <LineChart.YAxis
+          allowDecimals={false}
+          width={56}
+          tickCount={5}
+          domain={[0, "auto"]}
+          tick={{ fontSize: 11, fill: "var(--muted)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <LineChart.Grid vertical={false} stroke="var(--line)" strokeDasharray="2 5" />
+        <LineChart.Series
+          seriesKey="current"
+          dataKey="current"
+          type="linear"
+          strokeWidth={2.7}
+          dot={data.length === 1}
+          activeDot={{ r: 5, fill: "var(--surface)", stroke: "var(--chart-current)", strokeWidth: 2.5 }}
+        />
+        {comparison && (
+          <LineChart.Series
+            seriesKey="previous"
+            dataKey="previous"
+            type="linear"
+            strokeWidth={2}
+            strokeDasharray="6 5"
+            dot={data.length === 1}
+            activeDot={{ r: 4, fill: "var(--surface)", stroke: "var(--chart-previous)", strokeWidth: 2 }}
+          />
+        )}
+        <LineChart.Tooltip
+          cursor={{ stroke: "var(--muted)", strokeDasharray: "4 4" }}
+          maxWidth={310}
+          content={({ active, payload }) => {
             const row = payload?.[0]?.payload as
               (typeof data)[number] | undefined;
             if (!active || !row) return null;
@@ -193,12 +173,10 @@ export function StudioTrend({
                 )}
               </div>
             );
-          },
-        }}
-        legend={{
-          "aria-label": t("Afficher ou masquer une période"),
-          emphasis: "none",
-          children: ({ key, label: name, visible: shown, marker }) => (
+          }}
+        />
+        <LineChart.Legend aria-label={t("Afficher ou masquer une période")} emphasis="none">
+          {({ key, label: name, visible: shown, marker }) => (
             <>
               {marker}
               <span>{name}</span>
@@ -213,9 +191,9 @@ export function StudioTrend({
                     : "Masqué"}
               </small>
             </>
-          ),
-        }}
-      />
+          )}
+        </LineChart.Legend>
+      </LineChart>
     </div>
   );
   const inspector = (large = false) => (
@@ -379,40 +357,40 @@ export function StudioBars({
   const { t, number } = useStudioLocale();
   return (
     <div className={styles.chart}>
-      <Root config={{ count: { label, color: "var(--chart-current)" } }}>
-        <BarChart
-          data={rows}
-          responsive
-          height={260}
-          accessibilityLayer
-          margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
-        >
-          <CartesianGrid
-            vertical={false}
-            stroke="var(--line)"
-            strokeDasharray="2 5"
-          />
-          <XAxis
-            dataKey="label"
-            tick={{ fontSize: 11, fill: "var(--muted)" }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            allowDecimals={false}
-            width={42}
-            tick={{ fontSize: 11, fill: "var(--muted)" }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <Tooltip />
-          <BarSeries
-            dataKey="count"
-            fill="var(--chart-current)"
-            radius={[4, 4, 0, 0]}
-          />
-        </BarChart>
-      </Root>
+      <BarChart
+        config={{ count: { label, color: "var(--chart-current)" } }}
+        aria-label={label}
+        data={rows}
+        responsive
+        height={260}
+        accessibilityLayer
+        margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
+      >
+        <CartesianGrid
+          vertical={false}
+          stroke="var(--line)"
+          strokeDasharray="2 5"
+        />
+        <XAxis
+          dataKey="label"
+          tick={{ fontSize: 11, fill: "var(--muted)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <YAxis
+          allowDecimals={false}
+          width={42}
+          tick={{ fontSize: 11, fill: "var(--muted)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <Tooltip />
+        <BarSeries
+          dataKey="count"
+          fill="var(--chart-current)"
+          radius={[4, 4, 0, 0]}
+        />
+      </BarChart>
       <details className={styles.dataDisclosure}>
         <summary>{t("Voir les chiffres")}</summary>
         <table className={styles.table}>
@@ -575,6 +553,7 @@ export function StudioHeatmap({
   return (
     <div ref={root} className={`${styles.chart} ${styles.heatmap}`}>
       <HeatmapChart
+        config={{ value: { label: intervalLabel, color: "var(--chart-current)" } }}
         rows={rows}
         columns={columns}
         data={data}
