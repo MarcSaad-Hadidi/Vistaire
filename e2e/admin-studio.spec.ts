@@ -325,7 +325,6 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
 }) => {
   await preview(page);
   const trend = page.locator('[data-studio-chart="trend"]').first();
-  await trend.locator("summary").click();
   const total = async (column: number) =>
     (
       await trend.locator(`tbody td:nth-child(${column})`).allTextContents()
@@ -371,6 +370,8 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
   await expect(legend).toHaveAttribute("aria-pressed", "false");
   await legend.press("Space");
   await expect(legend).toHaveAttribute("aria-pressed", "true");
+  await trend.locator("summary").click();
+  await expect(trend.getByRole("table")).toBeVisible();
   const surface = trend.locator("svg.recharts-surface").first();
   await surface.focus();
   await surface.press("ArrowRight");
@@ -404,17 +405,6 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
   await expect(page).toHaveURL(/range=30d/);
   await expect(trend.locator("tbody tr")).toHaveCount(31);
   await expect.poll(() => total(2)).toBe(6760);
-  await page.goto("/admin/insights?range=7d");
-  const searches = page.locator("section").filter({
-    has: page.getByRole("heading", {
-      name: "Recherches fréquentes",
-      exact: true,
-    }),
-  });
-  await expect(
-    searches.getByText("menu végétarien", { exact: true }),
-  ).toBeVisible();
-  await expect(searches.getByText("37", { exact: true })).toBeVisible();
 });
 
 test("studio reduced motion retains chart geometry and touch exposes exact values without overflow", async ({
@@ -668,6 +658,16 @@ test(
   { tag: "@critical" },
   async ({ page }, testInfo) => {
     await preview(page, "/admin/insights?range=7d");
+    const searches = page.locator("section").filter({
+      has: page.getByRole("heading", {
+        name: "Recherches fréquentes",
+        exact: true,
+      }),
+    });
+    await expect(
+      searches.getByText("menu végétarien", { exact: true }),
+    ).toBeVisible();
+    await expect(searches.getByText("37", { exact: true })).toBeVisible();
     for (const theme of ["light", "dark"] as const) {
       if (theme === "dark")
         await page
