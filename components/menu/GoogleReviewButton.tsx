@@ -36,16 +36,15 @@ type Variant = "bar" | "dish" | "custom";
 const EXTRA_COPY = {
   fr: {
     bar: "Avis Google",
-    dishTitles: [
-      "{dish} en quelques mots ?",
-      "Un coup de cœur, une surprise, une remarque ?",
-      "Cette première bouchée, on veut la connaître",
-      "Ce plat mérite ses étoiles ?",
-      "{dish} : votre verdict ?",
-      "Aidez les prochains gourmands à choisir",
-      "Votre palais a le dernier mot",
-      "Et si votre avis guidait la prochaine table ?",
-    ],
+    dishTitles: {
+      signature: "{dish}, la signature de la maison : à la hauteur ?",
+      recommended: "{dish}, le choix du chef : d'accord avec lui ?",
+      pair: "{a} et {b} dans {dish} : votre verdict ?",
+      single: "{a} à l'honneur dans {dish} : votre verdict ?",
+      spice: "{dish} : le piquant était bien dosé ?",
+      plant: "{dish}, tout en végétal : votre avis ?",
+      name: "{dish} en quelques mots ?",
+    },
     dishTexts: [
       "Laissez un mot sur Google",
       "Votre avis Google en quelques secondes",
@@ -59,16 +58,15 @@ const EXTRA_COPY = {
   },
   en: {
     bar: "Google review",
-    dishTitles: [
-      "Describe {dish} in a few words",
-      "A favourite, a surprise, a thought?",
-      "How was that first bite?",
-      "Does this dish earn its stars?",
-      "{dish}: your verdict?",
-      "Help the next guests choose",
-      "Your palate gets the last word",
-      "Could your review guide the next table?",
-    ],
+    dishTitles: {
+      signature: "{dish}, the house signature: does it live up to it?",
+      recommended: "{dish}, the chef's pick: do you agree?",
+      pair: "{a} and {b} in {dish}: your verdict?",
+      single: "{a} in the spotlight in {dish}: your verdict?",
+      spice: "{dish}: was the heat just right?",
+      plant: "{dish}, all plant based: your take?",
+      name: "{dish} in a few words?",
+    },
     dishTexts: [
       "Leave a note on Google",
       "Your Google review in seconds",
@@ -82,16 +80,15 @@ const EXTRA_COPY = {
   },
   es: {
     bar: "Reseña Google",
-    dishTitles: [
-      "Describe {dish} en pocas palabras",
-      "¿Un favorito, una sorpresa, un comentario?",
-      "¿Qué tal ese primer bocado?",
-      "¿Merece este plato sus estrellas?",
-      "{dish}: ¿tu veredicto?",
-      "Ayuda a los próximos comensales a elegir",
-      "Tu paladar tiene la última palabra",
-      "¿Y si tu opinión guiara a la próxima mesa?",
-    ],
+    dishTitles: {
+      signature: "{dish}, la firma de la casa: ¿está a la altura?",
+      recommended: "{dish}, la elección del chef: ¿estás de acuerdo?",
+      pair: "{a} y {b} en {dish}: ¿tu veredicto?",
+      single: "{a} como protagonista en {dish}: ¿tu veredicto?",
+      spice: "{dish}: ¿el picante estaba en su punto?",
+      plant: "{dish}, cien por cien vegetal: ¿tu opinión?",
+      name: "¿{dish} en pocas palabras?",
+    },
     dishTexts: [
       "Deja unas palabras en Google",
       "Tu reseña en Google en segundos",
@@ -105,16 +102,15 @@ const EXTRA_COPY = {
   },
   it: {
     bar: "Recensione Google",
-    dishTitles: [
-      "Descrivi {dish} in poche parole",
-      "Un preferito, una sorpresa, un pensiero?",
-      "Com'era il primo assaggio?",
-      "Questo piatto merita le sue stelle?",
-      "{dish}: il tuo verdetto?",
-      "Aiuta i prossimi ospiti a scegliere",
-      "L'ultima parola spetta al tuo palato",
-      "E se la tua opinione guidasse il prossimo tavolo?",
-    ],
+    dishTitles: {
+      signature: "{dish}, la firma della casa: all'altezza?",
+      recommended: "{dish}, la scelta dello chef: sei d'accordo?",
+      pair: "{a} e {b} in {dish}: il tuo verdetto?",
+      single: "{a} protagonista in {dish}: il tuo verdetto?",
+      spice: "{dish}: il piccante era giusto?",
+      plant: "{dish}, tutto vegetale: la tua opinione?",
+      name: "{dish} in poche parole?",
+    },
     dishTexts: [
       "Lascia due parole su Google",
       "La tua recensione Google in pochi secondi",
@@ -128,16 +124,15 @@ const EXTRA_COPY = {
   },
   de: {
     bar: "Google-Bewertung",
-    dishTitles: [
-      "Beschreiben Sie {dish} in wenigen Worten",
-      "Ein Favorit, eine Überraschung, ein Gedanke?",
-      "Wie war der erste Bissen?",
-      "Verdient dieses Gericht seine Sterne?",
-      "{dish}: Ihr Urteil?",
-      "Helfen Sie den nächsten Gästen bei der Wahl",
-      "Ihr Gaumen hat das letzte Wort",
-      "Und wenn Ihre Meinung den nächsten Tisch leitet?",
-    ],
+    dishTitles: {
+      signature: "{dish}, die Signatur des Hauses: hält es, was es verspricht?",
+      recommended: "{dish}, die Wahl des Küchenchefs: Sind Sie einverstanden?",
+      pair: "{a} und {b} in {dish}: Ihr Urteil?",
+      single: "{a} im Mittelpunkt von {dish}: Ihr Urteil?",
+      spice: "{dish}: War die Schärfe genau richtig?",
+      plant: "{dish}, rein pflanzlich: Ihre Meinung?",
+      name: "{dish} in wenigen Worten?",
+    },
     dishTexts: [
       "Ein paar Worte auf Google",
       "Ihre Bewertung auf Google in Sekunden",
@@ -151,16 +146,15 @@ const EXTRA_COPY = {
   },
   el: {
     bar: "Αξιολόγηση Google",
-    dishTitles: [
-      "Περιγράψτε {dish} με λίγες λέξεις",
-      "Αγαπημένο, έκπληξη ή μια σκέψη;",
-      "Πώς ήταν η πρώτη μπουκιά;",
-      "Αξίζει αυτό το πιάτο τα αστέρια του;",
-      "{dish}: η ετυμηγορία σας;",
-      "Βοηθήστε τους επόμενους να διαλέξουν",
-      "Ο ουρανίσκος σας έχει τον τελευταίο λόγο",
-      "Κι αν η γνώμη σας οδηγούσε το επόμενο τραπέζι;",
-    ],
+    dishTitles: {
+      signature: "{dish}, η υπογραφή του σπιτιού: αξίζει τη φήμη του;",
+      recommended: "{dish}, η επιλογή του σεφ: συμφωνείτε;",
+      pair: "{a} και {b} στο {dish}: η ετυμηγορία σας;",
+      single: "{a} στο επίκεντρο στο {dish}: η ετυμηγορία σας;",
+      spice: "{dish}: ήταν σωστό το πικάντικο;",
+      plant: "{dish}, εντελώς φυτικό: η γνώμη σας;",
+      name: "{dish} με λίγες λέξεις;",
+    },
     dishTexts: [
       "Αφήστε λίγα λόγια στο Google",
       "Η αξιολόγησή σας στο Google σε δευτερόλεπτα",
@@ -174,16 +168,15 @@ const EXTRA_COPY = {
   },
   ar: {
     bar: "تقييم Google",
-    dishTitles: [
-      "صِف {dish} بكلمات قليلة",
-      "طبق مفضل، مفاجأة، أم ملاحظة؟",
-      "كيف كانت اللقمة الأولى؟",
-      "هل يستحق هذا الطبق نجومه؟",
-      "{dish}: ما حكمك؟",
-      "ساعد الضيوف القادمين على الاختيار",
-      "لذوقك الكلمة الأخيرة",
-      "ماذا لو أرشد رأيك الطاولة التالية؟",
-    ],
+    dishTitles: {
+      signature: "{dish}، طبق المطعم المميز: هل كان على المستوى؟",
+      recommended: "{dish}، اختيار الشيف: هل توافقه؟",
+      pair: "{a} و{b} في {dish}: ما حكمك؟",
+      single: "{a} في قلب {dish}: ما حكمك؟",
+      spice: "{dish}: هل كانت الحرارة مضبوطة؟",
+      plant: "{dish}، نباتي بالكامل: ما رأيك؟",
+      name: "{dish} بكلمات قليلة؟",
+    },
     dishTexts: [
       "اترك كلمة على Google",
       "تقييمك على Google في ثوانٍ",
@@ -282,6 +275,43 @@ function GoogleMark() {
   );
 }
 
+type DishTitles = Record<
+  "signature" | "recommended" | "pair" | "single" | "spice" | "plant" | "name",
+  string
+>;
+
+/**
+ * Builds the dish card headline from the dish's own data (ingredients, signature, heat, plant
+ * based), so each dish reads differently. Wording stays neutral: Google forbids asking only
+ * happy guests. The dish position picks among the angles that apply, so neighbours differ.
+ */
+export function personalDishTitle(
+  titles: DishTitles,
+  dish: { ingredients?: string[]; isSignature?: boolean; isRecommended?: boolean; spiceLevel?: number; dietaryType?: string } | undefined,
+  dishName: string,
+  position: number,
+  lowercaseSecond = true,
+): string {
+  // Skip ingredients already in the dish name ("Betterave" in "Betterave sous la cendre").
+  const name = dishName.toLowerCase();
+  const ingredients = (dish?.ingredients ?? [])
+    .map((item) => item.trim())
+    .filter((item) => item && !name.includes(item.toLowerCase()));
+  const second = ingredients[1] ?? "";
+  const angles: string[] = [];
+  if (dish?.isSignature) angles.push(titles.signature);
+  if (dish?.isRecommended) angles.push(titles.recommended);
+  if (ingredients.length > 1) angles.push(titles.pair);
+  else if (ingredients.length === 1) angles.push(titles.single);
+  if ((dish?.spiceLevel ?? 0) > 0) angles.push(titles.spice);
+  if (/veg/i.test(dish?.dietaryType ?? "")) angles.push(titles.plant);
+  if (!angles.length) angles.push(titles.name);
+  return angles[position % angles.length]
+    .replace("{dish}", dishName)
+    .replace("{a}", ingredients[0] ?? "")
+    .replace("{b}", lowercaseSecond ? second.charAt(0).toLowerCase() + second.slice(1) : second);
+}
+
 /**
  * Google review entry point. Links straight to the restaurant's Google review form when one is
  * configured; demo menus without a link open a short explanation instead; real menus without a
@@ -369,15 +399,17 @@ export function GoogleReviewButton({
 
   if (!visible) return null;
 
-  // Each dish gets its own title and subtitle pairing: consecutive dishes never share a title,
-  // and pairings only repeat after titles × subtitles dishes.
   const dishPosition = Math.max(
     0,
     menu.dishes?.findIndex((dish) => dish.slug === dishSlug) ?? 0,
   );
-  const dishTitleIndex = dishPosition % extra.dishTitles.length;
-  const dishTextIndex =
-    Math.floor(dishPosition / extra.dishTitles.length) % extra.dishTexts.length;
+  const dishTitle = personalDishTitle(
+    extra.dishTitles,
+    menu.dishes?.[dishPosition],
+    dishName,
+    dishPosition,
+    language !== "de",
+  );
 
   const label =
     children ??
@@ -392,8 +424,8 @@ export function GoogleReviewButton({
           <GoogleMark />
         </span>
         <span className={styles.dishCopy}>
-          <strong>{extra.dishTitles[dishTitleIndex].replace("{dish}", dishName)}</strong>
-          <small>{extra.dishTexts[dishTextIndex]}</small>
+          <strong>{dishTitle}</strong>
+          <small>{extra.dishTexts[dishPosition % extra.dishTexts.length]}</small>
         </span>
         <ArrowUpRight aria-hidden="true" className={styles.dishArrow} size={20} strokeWidth={2.2} />
       </>

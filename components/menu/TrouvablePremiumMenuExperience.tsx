@@ -48,7 +48,7 @@ import {
 import { arFallbackUiMode } from "@/lib/ar/arExperience";
 import { TrouvableCategoryIcon } from "./TrouvableCategoryIcon";
 import { GoogleReviewButton } from "./GoogleReviewButton";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeftRight, ChevronLeft, ChevronRight, Sun } from "lucide-react";
 import { GoogleReviewCard } from "./GoogleReviewCard";
 import { PremiumDishDetailsSheet } from "./PremiumDishDetailsSheet";
 import {
@@ -2179,7 +2179,7 @@ export function TrouvablePremiumMenuExperience({
             disabled={!canChangeTheme}
             onClick={toggleTheme}
           >
-            {selectedTheme === "dark" ? "◐" : "☀"}
+            {selectedTheme === "dark" ? "◐" : <Sun aria-hidden="true" size="1em" strokeWidth={2.2} />}
           </button>
           <GoogleReviewButton
             className={styles.reviewEntry}
@@ -2231,7 +2231,7 @@ export function TrouvablePremiumMenuExperience({
           <span>{copy.categories}</span>
           <span className={styles.swipeHint} aria-label={copy.swipeAria}>
             <span>{copy.swipeLabel}</span>
-            <span aria-hidden="true">↔</span>
+            <ArrowLeftRight aria-hidden="true" size="1em" strokeWidth={2.2} />
           </span>
         </div>
         <nav
