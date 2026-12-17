@@ -40,6 +40,8 @@ import { SaugeNoirePageFlipExperiment } from "./SaugeNoirePageFlipExperiment";
 import type { SingleFlipJumpRequest } from "./SaugeNoirePageFlipExperiment";
 import { useSaugeNoireTransition } from "./SaugeNoireTransitionCoordinator";
 import styles from "./SaugeNoireBookMenu.module.css";
+import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
+import { SaugeNoireBackToTop } from "./SaugeNoireBackToTop";
 
 type BookProps = UniqueMenuRendererModuleProps;
 
@@ -66,7 +68,6 @@ type Copy = {
   soon: string;
   googleReview: string;
   googleReviewAria: string;
-  backToTop: string;
   backToMenu: string;
   ingredients: string;
   allergens: string;
@@ -91,7 +92,6 @@ const COPY: Record<SaugeCopyLocale, Copy> = {
     soon: "Au plaisir de vous retrouver autour d’une prochaine assiette.",
     googleReview: "Laisser un avis Google",
     googleReviewAria: "Exemple de bouton pour laisser un avis Google",
-    backToTop: "Retour en haut",
     backToMenu: "Retour à la carte",
     ingredients: "Ingrédients",
     allergens: "Allergènes",
@@ -114,7 +114,6 @@ const COPY: Record<SaugeCopyLocale, Copy> = {
     soon: "We look forward to welcoming you around the table again.",
     googleReview: "Leave a Google review",
     googleReviewAria: "Example button to leave a Google review",
-    backToTop: "Back to top",
     backToMenu: "Back to the menu",
     ingredients: "Ingredients",
     allergens: "Allergens",
@@ -137,7 +136,6 @@ const COPY: Record<SaugeCopyLocale, Copy> = {
     soon: "Esperamos recibirte de nuevo alrededor de la mesa.",
     googleReview: "Dejar una reseña en Google",
     googleReviewAria: "Ejemplo de botón para dejar una reseña en Google",
-    backToTop: "Volver arriba",
     backToMenu: "Volver al menú",
     ingredients: "Ingredientes",
     allergens: "Alérgenos",
@@ -160,7 +158,6 @@ const COPY: Record<SaugeCopyLocale, Copy> = {
     soon: "Speriamo di accoglierti di nuovo intorno al tavolo.",
     googleReview: "Lascia una recensione su Google",
     googleReviewAria: "Esempio di pulsante per lasciare una recensione su Google",
-    backToTop: "Torna in alto",
     backToMenu: "Torna al menu",
     ingredients: "Ingredienti",
     allergens: "Allergeni",
@@ -183,7 +180,6 @@ const COPY: Record<SaugeCopyLocale, Copy> = {
     soon: "نتطلع إلى استقبالكم من جديد حول المائدة.",
     googleReview: "اترك مراجعة على Google",
     googleReviewAria: "مثال على زر لترك مراجعة على Google",
-    backToTop: "العودة إلى الأعلى",
     backToMenu: "العودة إلى القائمة",
     ingredients: "المكونات",
     allergens: "مسببات الحساسية",
@@ -316,7 +312,6 @@ export function SaugeNoireBookMenu({
   });
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const paperRef = useRef<HTMLDivElement>(null);
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const currency = activeCurrency;
   const searchParamsString = searchParams.toString();
   const analyticsRef = useVisibleMenuAnalytics(menu, mode === "public");
@@ -471,23 +466,6 @@ export function SaugeNoireBookMenu({
     }
   }, [isPhonePreview, pageIndex, pathname, searchParamsString]);
 
-  useEffect(() => {
-    if (isPhonePreview) return;
-    const paper = paperRef.current;
-    const onScroll = (event?: Event) => {
-      const targetScrollTop = event?.target instanceof HTMLElement ? event.target.scrollTop : 0;
-      const paperScrollTop = Math.max(paper?.scrollTop ?? 0, targetScrollTop);
-      setShowBackToTop(Math.max(window.scrollY, paperScrollTop) > 180);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    paper?.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      paper?.removeEventListener("scroll", onScroll, { capture: true });
-    };
-  }, [isPhonePreview]);
-
   const updatePreference = useCallback((next: { locale?: string; currency?: string }) => {
     if (isPhonePreview) {
       contextQueryRef.current = {
@@ -578,6 +556,16 @@ export function SaugeNoireBookMenu({
           contentsLabel={copy.contents}
           onContents={openContentsWithSingleFlip}
           isPreview={isPreview}
+          reviewSlot={
+            <GoogleReviewButton
+              className={`${styles.preferenceTrigger} ${styles.reviewTrigger}`}
+              demo
+              locale={activeLocaleValue}
+              menu={menu}
+              prompt={mode === "public" && !isPreview}
+              variant="bar"
+            />
+          }
         />
         {page.kind === "cover" ? <CoverPage copy={copy} onOpen={() => goToPage(1)} /> : null}
         {page.kind === "contents" ? (
@@ -620,6 +608,8 @@ export function SaugeNoireBookMenu({
           <EndingPage
             copy={copy}
             onRestart={() => goToPage(0)}
+            reviewLocale={activeLocaleValue}
+            reviewMenu={menu}
             showGoogleReview={!isPhonePreview}
           />
         ) : null}
@@ -634,6 +624,7 @@ export function SaugeNoireBookMenu({
     }, [
     activeLocale,
     activeLocaleValue,
+    mode,
     availableCurrencies,
     availableLocales,
     copy,
@@ -842,22 +833,9 @@ export function SaugeNoireBookMenu({
             renderPage(currentPage, pageIndex, false, handleDishLinkClick)
           )}
         </div>
-        {showBackToTop ? (
-          <button
-            type="button"
-            className={styles.backToTop}
-            onClick={() => {
-              const activePage = paperRef.current?.querySelector<HTMLElement>(
-                '[data-sauge-reading-surface="true"][data-sauge-scroll-owner="true"]'
-              );
-              activePage?.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            aria-label={copy.backToTop}
-          >
-            <span aria-hidden="true">↑</span>
-            {copy.backToTop}
-          </button>
-        ) : null}
+        {isPhonePreview ? null : (
+          <SaugeNoireBackToTop locale={activeLocaleValue} rootRef={paperRef} />
+        )}
       </div>
     </main>
   );
@@ -889,8 +867,10 @@ export function SaugeNoireBookHeader({
   showContentsLink,
   contentsLabel,
   onContents,
-  isPreview = false
+  isPreview = false,
+  reviewSlot
 }: {
+  reviewSlot?: React.ReactNode;
   locales: string[];
   currencies: string[];
   activeLocale: string;
@@ -925,6 +905,7 @@ export function SaugeNoireBookHeader({
         className={styles.preferenceControls}
         data-sauge-swipe-block="preferences"
       >
+        {reviewSlot}
         <PreferenceMenu
           ariaLabel="Langue"
           values={locales}

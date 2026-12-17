@@ -539,7 +539,7 @@
   left: max(12px, env(safe-area-inset-left));
   display: grid;
   max-width: 420px;
-  grid-template-columns: auto auto;
+  grid-auto-flow: column;
   gap: 12px;
   align-items: center;
   justify-content: space-between;
@@ -566,6 +566,7 @@
   transform: none;
 }
 
+.bottomBar a,
 .bottomBar button {
   min-height: 38px;
   border: 1px solid rgba(201, 164, 92, 0.18);

@@ -2541,3 +2541,24 @@
     grid-row: 5;
   }
 }
+
+/* Google review entry: icon only, so it fits beside "Table des matières" on phones. */
+.reviewTrigger {
+  min-width: 38px;
+  padding: 0;
+}
+
+.reviewTrigger > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .reviewTrigger {
+    min-width: 34px;
+  }
+}

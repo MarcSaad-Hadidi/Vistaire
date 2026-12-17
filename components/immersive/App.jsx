@@ -39,6 +39,7 @@ import { classifyArBrowser, readLiveArClientSnapshot } from "../../lib/ar/arExpe
 import { LandingLocaleProvider, useLandingLocale } from "./locale.jsx";
 import { PublicControls } from "../vistaire-preview/PublicControls";
 import { PublicFooterNavigation } from "../vistaire-preview/PublicFooterNavigation";
+import { PrivacyUtilityBar } from "@/components/privacy/PrivacyUtilityBar";
 import { getVistaireSocialProfiles } from "@/lib/seo";
 import { getSeoMarketingImage } from "@/lib/seoMarketingImages";
 const Scene = lazy(() => import("./Scene.jsx"));
@@ -1997,6 +1998,10 @@ function LandingContent({ sceneStarted }) {
                 {profile.label}<ArrowUpRight size={15} />
               </a>
             ))}
+          </div>
+          <div data-footer-legal>
+            <span className="eyebrow">{locale === "en" ? "Legal" : "Légal"}</span>
+            <PrivacyUtilityBar className="footer-legal" locale={locale} variant="footer" />
           </div>
         </div>
         <div className="footer-bottom">

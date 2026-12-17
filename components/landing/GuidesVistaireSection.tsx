@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { getEditorialGuides } from "@/lib/editorialGuides";
 import type { Locale } from "@/lib/i18n";
@@ -50,7 +51,7 @@ export function GuidesVistaireSection({ locale = "fr" }: { locale?: Locale }) {
           >
             {sectionCopy.pillarLabel}
             <span aria-hidden="true" className={styles.linkArrow}>
-              {"↗︎"}
+              <ArrowUpRight size="1em" strokeWidth={2.2} />
             </span>
           </Link>
         </header>
@@ -73,7 +74,7 @@ export function GuidesVistaireSection({ locale = "fr" }: { locale?: Locale }) {
               <span className={styles.guideLink}>
                 {sectionCopy.read}{" "}
                 <span aria-hidden="true" className={styles.guideArrow}>
-                  {"↗︎"}
+                  <ArrowUpRight size="1em" strokeWidth={2.2} />
                 </span>
               </span>
             </Link>

@@ -534,7 +534,7 @@ test("Trouvable category swipe hint keeps a looping edge-bounce animation", asyn
   assert.match(source, /className=\{styles\.swipeHint\}/);
   assert.match(source, /copy\.swipeLabel/);
   assert.match(source, /copy\.swipeAria/);
-  assert.match(source, /aria-hidden="true"[\s\S]{0,80}\u2194/);
+  assert.match(source, /<ArrowLeftRight aria-hidden="true"/);
   assert.doesNotMatch(source, /\{copy\.swipeList\}/);
   assert.match(css, /@keyframes swipeHintBounce/);
   assert.match(css, /animation:\s*swipeHintBounce 1650ms/);

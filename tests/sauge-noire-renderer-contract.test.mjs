@@ -160,7 +160,7 @@ test("Sauge Noire preferences use compact popovers and page escape controls", as
   assert.match(book, /function PreferenceMenu/);
   assert.match(book, /aria-haspopup="menu"/);
   assert.match(book, /role="menuitemradio"/);
-  assert.match(book, /backToTop/);
+  assert.match(book, /<SaugeNoireBackToTop /);
   assert.match(book, /contentsBack/);
   assert.match(styles, /\.preferencePopover/);
   assert.match(styles, /\.backToTop/);

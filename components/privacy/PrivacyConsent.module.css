@@ -220,7 +220,7 @@
   color: #625b50;
 }
 
-:global(body:has([data-vistaire-preview-footer])) .utilityBar {
+:global(body:has([data-vistaire-preview-footer], [data-footer-legal])) .utilityBar {
   display: none;
 }
 

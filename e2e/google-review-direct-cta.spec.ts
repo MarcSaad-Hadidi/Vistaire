@@ -113,7 +113,7 @@ test.describe("Google Review direct CTA", () => {
     await page.locator("[data-google-review-card='true']").scrollIntoViewIfNeeded();
 
     await expect(page.getByRole("heading", { name: "Your experience matters" })).toBeVisible();
-    await expect(page.getByText("Share your experience directly on Google.")).toBeVisible();
+    await expect(page.getByText("Opens straight to the Google review page.")).toBeVisible();
     await expect(page.getByRole("link", { name: /Leave a Google review/i })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Votre expérience compte" })).toHaveCount(0);
     await assertNoLocalReviewForm(page);
