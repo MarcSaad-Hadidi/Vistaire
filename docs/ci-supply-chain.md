@@ -20,7 +20,7 @@ Action revisions used by the workflows as of 2026-12-17
 | `actions/cache` | v6.1.0 | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` |
 | `actions/upload-artifact` | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
 | `actions/download-artifact` | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
-| `github/codeql-action` | v4.39.5 | `915412ff23e8b7659517e607487dbeae018f2934` |
+| `github/codeql-action` | v4.39.6 | `819595899d1cfe1cc8699600736abce75d59edb3` |
 | `devops-actions/actionlint` | v2.0.1 | `1127887bc5b38beddaafc906b5f293430ef6d255` |
 | `zizmorcore/zizmor-action` | v0.9.2 | `1b4550e929643b8b26a62303c6bd64814271a4f1` |
 
