@@ -355,9 +355,10 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
         exact: true,
       })
       .click();
-    await expect(trend.locator("tbody tr")).toHaveCount(7);
+    // The fixture ends at 08:00 in Toronto, so the rolling window includes two partial days.
+    await expect(trend.locator("tbody tr")).toHaveCount(8);
     await expect.poll(() => total(2)).toBe(current);
-    await expect.poll(() => total(3)).toBe(previous);
+    await expect.poll(() => total(4)).toBe(previous);
   }
   await metric.click();
   await page
@@ -391,7 +392,7 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
     .allTextContents();
   expect(values.map(numeric)).toEqual([
     numeric(await row.locator("td").nth(1).innerText()),
-    numeric(await row.locator("td").nth(2).innerText()),
+    numeric(await row.locator("td").nth(3).innerText()),
   ]);
   await surface.press("Escape");
   await expect(tooltip).toBeHidden();
@@ -401,7 +402,7 @@ test("studio exact chart evidence, keyboard inspection, legends and periods repl
   await page.getByRole("button", { name: "30 jours", exact: true }).click();
   await page.getByRole("button", { name: "Appliquer", exact: true }).click();
   await expect(page).toHaveURL(/range=30d/);
-  await expect(trend.locator("tbody tr")).toHaveCount(30);
+  await expect(trend.locator("tbody tr")).toHaveCount(31);
   await expect.poll(() => total(2)).toBe(6760);
   await page.goto("/admin/insights?range=7d");
   const searches = page.locator("section").filter({
