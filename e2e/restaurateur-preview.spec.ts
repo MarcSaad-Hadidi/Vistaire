@@ -245,7 +245,7 @@ async function revealFilm(page: Page) {
 }
 
 for (const scenario of scenarios) {
-  test(`${scenario.path} presents a non-interactive looping video with private data isolation and arrival autoplay`, { tag: '@critical' }, async ({baseURL, page}, testInfo) => {
+  test(`${scenario.path} presents a non-interactive looping video with private data isolation and arrival autoplay`, { tag: '@critical' }, async ({baseURL, page, browserName}, testInfo) => {
     const runtime = observeRuntime(page, baseURL ?? "http://127.0.0.1:3000");
     await page.setViewportSize({width: 1280, height: 720});
     const response = await page.goto(scenario.path, {waitUntil: "domcontentloaded"});
@@ -281,7 +281,16 @@ for (const scenario of scenarios) {
     expect(await video.evaluate(element => (element as HTMLVideoElement).duration)).toBeCloseTo(137.9, 1);
     // The Studio walkthrough plays at twice its recorded speed.
     expect(await video.evaluate(element => (element as HTMLVideoElement).playbackRate)).toBe(2);
-    expect(await video.evaluate(element => [(element as HTMLVideoElement).videoWidth, (element as HTMLVideoElement).videoHeight])).toEqual([1166, 756]);
+    // Windows WebKit reports the scaled decode size for this source.
+    const dimensions = browserName === "webkit" && process.platform === "win32" ? [709, 460] : [1166, 756];
+    expect(await video.evaluate(element => [(element as HTMLVideoElement).videoWidth, (element as HTMLVideoElement).videoHeight])).toEqual(dimensions);
+    // During scene setup the player can exhaust the initial range at 2x speed.
+    // Only click while the video is advancing with data ahead of the playhead.
+    const initial = await video.evaluate(element => (element as HTMLVideoElement).currentTime);
+    await expect.poll(() => video.evaluate((element, start) => {
+      const media = element as HTMLVideoElement;
+      return media.currentTime > start && media.readyState >= media.HAVE_FUTURE_DATA;
+    }, initial), {timeout: 15_000}).toBe(true);
     const beforeClick = await video.evaluate(element => (element as HTMLVideoElement).currentTime);
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
     expect(await video.evaluate(element => (element as HTMLVideoElement).paused)).toBe(false);
