@@ -111,7 +111,7 @@
     "clsx": "^2.1.1",
     "cmdk": "1.1.1",
     "exceljs": "4.4.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "gsap": "^3.15.1",
     "jspdf": "4.2.1",
     "jspdf-autotable": "5.0.9",
@@ -126,7 +126,7 @@
     "react-dom": "^19.3.1",
     "react-pageflip": "^2.0.3",
     "recharts": "3.11.3",
-    "resend": "6.42.0",
+    "resend": "6.43.1",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3"
   },
