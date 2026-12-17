@@ -28,15 +28,30 @@ type ReviewMenu = Pick<
   | "name"
   | "restaurantId"
   | "source"
->;
+> &
+  Partial<Pick<PublicMenu, "dishes">>;
 
 type Variant = "bar" | "dish" | "custom";
 
 const EXTRA_COPY = {
   fr: {
     bar: "Avis Google",
-    dishTitle: "Votre avis sur {dish} ?",
-    dishText: "Laissez un mot sur Google",
+    dishTitles: [
+      "{dish} en quelques mots ?",
+      "Un coup de cœur, une surprise, une remarque ?",
+      "Cette première bouchée, on veut la connaître",
+      "Ce plat mérite ses étoiles ?",
+      "{dish} : votre verdict ?",
+      "Aidez les prochains gourmands à choisir",
+      "Votre palais a le dernier mot",
+      "Et si votre avis guidait la prochaine table ?",
+    ],
+    dishTexts: [
+      "Laissez un mot sur Google",
+      "Votre avis Google en quelques secondes",
+      "Partagez votre impression sur Google",
+      "Donnez votre note sur Google",
+    ],
     close: "Fermer",
     demoTitle: "Aperçu de démo",
     demoText:
@@ -44,8 +59,22 @@ const EXTRA_COPY = {
   },
   en: {
     bar: "Google review",
-    dishTitle: "Your thoughts on {dish}?",
-    dishText: "Share them on Google",
+    dishTitles: [
+      "Describe {dish} in a few words",
+      "A favourite, a surprise, a thought?",
+      "How was that first bite?",
+      "Does this dish earn its stars?",
+      "{dish}: your verdict?",
+      "Help the next guests choose",
+      "Your palate gets the last word",
+      "Could your review guide the next table?",
+    ],
+    dishTexts: [
+      "Leave a note on Google",
+      "Your Google review in seconds",
+      "Share your impression on Google",
+      "Give your rating on Google",
+    ],
     close: "Close",
     demoTitle: "Demo preview",
     demoText:
@@ -53,8 +82,22 @@ const EXTRA_COPY = {
   },
   es: {
     bar: "Reseña Google",
-    dishTitle: "¿Qué opinas de {dish}?",
-    dishText: "Compártelo en Google",
+    dishTitles: [
+      "Describe {dish} en pocas palabras",
+      "¿Un favorito, una sorpresa, un comentario?",
+      "¿Qué tal ese primer bocado?",
+      "¿Merece este plato sus estrellas?",
+      "{dish}: ¿tu veredicto?",
+      "Ayuda a los próximos comensales a elegir",
+      "Tu paladar tiene la última palabra",
+      "¿Y si tu opinión guiara a la próxima mesa?",
+    ],
+    dishTexts: [
+      "Deja unas palabras en Google",
+      "Tu reseña en Google en segundos",
+      "Comparte tu impresión en Google",
+      "Da tu puntuación en Google",
+    ],
     close: "Cerrar",
     demoTitle: "Vista previa de demo",
     demoText:
@@ -62,8 +105,22 @@ const EXTRA_COPY = {
   },
   it: {
     bar: "Recensione Google",
-    dishTitle: "Cosa ne pensi di {dish}?",
-    dishText: "Condividilo su Google",
+    dishTitles: [
+      "Descrivi {dish} in poche parole",
+      "Un preferito, una sorpresa, un pensiero?",
+      "Com'era il primo assaggio?",
+      "Questo piatto merita le sue stelle?",
+      "{dish}: il tuo verdetto?",
+      "Aiuta i prossimi ospiti a scegliere",
+      "L'ultima parola spetta al tuo palato",
+      "E se la tua opinione guidasse il prossimo tavolo?",
+    ],
+    dishTexts: [
+      "Lascia due parole su Google",
+      "La tua recensione Google in pochi secondi",
+      "Condividi la tua impressione su Google",
+      "Dai il tuo voto su Google",
+    ],
     close: "Chiudi",
     demoTitle: "Anteprima demo",
     demoText:
@@ -71,8 +128,22 @@ const EXTRA_COPY = {
   },
   de: {
     bar: "Google-Bewertung",
-    dishTitle: "Wie fanden Sie {dish}?",
-    dishText: "Teilen Sie es auf Google",
+    dishTitles: [
+      "Beschreiben Sie {dish} in wenigen Worten",
+      "Ein Favorit, eine Überraschung, ein Gedanke?",
+      "Wie war der erste Bissen?",
+      "Verdient dieses Gericht seine Sterne?",
+      "{dish}: Ihr Urteil?",
+      "Helfen Sie den nächsten Gästen bei der Wahl",
+      "Ihr Gaumen hat das letzte Wort",
+      "Und wenn Ihre Meinung den nächsten Tisch leitet?",
+    ],
+    dishTexts: [
+      "Ein paar Worte auf Google",
+      "Ihre Bewertung auf Google in Sekunden",
+      "Teilen Sie Ihren Eindruck auf Google",
+      "Vergeben Sie Ihre Note auf Google",
+    ],
     close: "Schließen",
     demoTitle: "Demo-Vorschau",
     demoText:
@@ -80,8 +151,22 @@ const EXTRA_COPY = {
   },
   el: {
     bar: "Αξιολόγηση Google",
-    dishTitle: "Τι λέτε για {dish};",
-    dishText: "Μοιραστείτε το στο Google",
+    dishTitles: [
+      "Περιγράψτε {dish} με λίγες λέξεις",
+      "Αγαπημένο, έκπληξη ή μια σκέψη;",
+      "Πώς ήταν η πρώτη μπουκιά;",
+      "Αξίζει αυτό το πιάτο τα αστέρια του;",
+      "{dish}: η ετυμηγορία σας;",
+      "Βοηθήστε τους επόμενους να διαλέξουν",
+      "Ο ουρανίσκος σας έχει τον τελευταίο λόγο",
+      "Κι αν η γνώμη σας οδηγούσε το επόμενο τραπέζι;",
+    ],
+    dishTexts: [
+      "Αφήστε λίγα λόγια στο Google",
+      "Η αξιολόγησή σας στο Google σε δευτερόλεπτα",
+      "Μοιραστείτε την εντύπωσή σας στο Google",
+      "Βαθμολογήστε στο Google",
+    ],
     close: "Κλείσιμο",
     demoTitle: "Προεπισκόπηση demo",
     demoText:
@@ -89,8 +174,22 @@ const EXTRA_COPY = {
   },
   ar: {
     bar: "تقييم Google",
-    dishTitle: "ما رأيك في {dish}؟",
-    dishText: "شاركه على Google",
+    dishTitles: [
+      "صِف {dish} بكلمات قليلة",
+      "طبق مفضل، مفاجأة، أم ملاحظة؟",
+      "كيف كانت اللقمة الأولى؟",
+      "هل يستحق هذا الطبق نجومه؟",
+      "{dish}: ما حكمك؟",
+      "ساعد الضيوف القادمين على الاختيار",
+      "لذوقك الكلمة الأخيرة",
+      "ماذا لو أرشد رأيك الطاولة التالية؟",
+    ],
+    dishTexts: [
+      "اترك كلمة على Google",
+      "تقييمك على Google في ثوانٍ",
+      "شارك انطباعك على Google",
+      "ضع تقييمك على Google",
+    ],
     close: "إغلاق",
     demoTitle: "معاينة تجريبية",
     demoText: "في قائمتك، يفتح هذا الزر صفحة تقييمات Google لمطعمك مباشرة.",
@@ -270,6 +369,16 @@ export function GoogleReviewButton({
 
   if (!visible) return null;
 
+  // Each dish gets its own title and subtitle pairing: consecutive dishes never share a title,
+  // and pairings only repeat after titles × subtitles dishes.
+  const dishPosition = Math.max(
+    0,
+    menu.dishes?.findIndex((dish) => dish.slug === dishSlug) ?? 0,
+  );
+  const dishTitleIndex = dishPosition % extra.dishTitles.length;
+  const dishTextIndex =
+    Math.floor(dishPosition / extra.dishTitles.length) % extra.dishTexts.length;
+
   const label =
     children ??
     (variant === "bar" ? (
@@ -283,8 +392,8 @@ export function GoogleReviewButton({
           <GoogleMark />
         </span>
         <span className={styles.dishCopy}>
-          <strong>{extra.dishTitle.replace("{dish}", dishName)}</strong>
-          <small>{extra.dishText}</small>
+          <strong>{extra.dishTitles[dishTitleIndex].replace("{dish}", dishName)}</strong>
+          <small>{extra.dishTexts[dishTextIndex]}</small>
         </span>
         <ArrowUpRight aria-hidden="true" className={styles.dishArrow} size={20} strokeWidth={2.2} />
       </>
