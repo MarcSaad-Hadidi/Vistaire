@@ -52,6 +52,7 @@ import { useSaugeNoireTransition } from "./SaugeNoireTransitionCoordinator";
 import styles from "./SaugeNoireDishDetail.module.css";
 import menuStyles from "./SaugeNoireBookMenu.module.css";
 import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
+import { SaugeNoireBackToTop } from "./SaugeNoireBackToTop";
 
 type DishDetailProps = UniqueMenuRendererModuleProps & { dish: PublicMenuDish };
 type DishCopyLocale = "fr" | "en" | "es" | "it" | "ar";
@@ -516,6 +517,7 @@ export function SaugeNoireDishSheet({
         {isPreview ? null : (
           <GoogleReviewButton
             demo
+            dishName={dish.name}
             dishSlug={dish.slug}
             locale={publicLocale}
             menu={menu}
@@ -1153,6 +1155,7 @@ export function SaugeNoireDishDetail({
           fallback={renderDishPaper(activeDish, false, "reading-surface")}
         />
       </div>
+      <SaugeNoireBackToTop locale={publicLocale} rootRef={detailSurfaceRef} />
     </main>
   );
 }

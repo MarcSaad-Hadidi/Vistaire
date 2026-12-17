@@ -658,6 +658,7 @@ export function MaisonElyseDishDetail({
 
             <GoogleReviewButton
               demo={menu.restaurantId === getDemoRestaurantId()}
+              dishName={dishName}
               dishSlug={dish.slug}
               locale={locale}
               menu={menu}

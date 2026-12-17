@@ -16,10 +16,10 @@ test("Google Review card uses neutral approved wording and no incentive or gatin
 
   for (const text of [
     "Votre expérience compte",
-    "30 secondes · s'ouvre directement sur la page d'avis Google.",
+    "S'ouvre directement sur la page d'avis Google.",
     "Laisser un avis sur Google",
     "Your experience matters",
-    "30 seconds · opens straight to the Google review page.",
+    "Opens straight to the Google review page.",
     "Leave a Google review",
     "S'ouvre dans un nouvel onglet",
     "Opens in a new tab",

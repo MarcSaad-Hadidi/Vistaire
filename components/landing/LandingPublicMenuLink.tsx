@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -32,7 +33,7 @@ export function LandingPublicMenuLink({
       {children}
       {showArrow ? (
         <span aria-hidden="true" className={styles.linkArrow}>
-          {"↗︎"}
+          <ArrowUpRight size="1em" strokeWidth={2.2} />
         </span>
       ) : null}
       <span className={newTabLabelClassName ?? styles.srOnly}>

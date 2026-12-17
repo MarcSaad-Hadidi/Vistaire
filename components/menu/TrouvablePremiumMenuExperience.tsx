@@ -48,6 +48,7 @@ import {
 import { arFallbackUiMode } from "@/lib/ar/arExperience";
 import { TrouvableCategoryIcon } from "./TrouvableCategoryIcon";
 import { GoogleReviewButton } from "./GoogleReviewButton";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GoogleReviewCard } from "./GoogleReviewCard";
 import { PremiumDishDetailsSheet } from "./PremiumDishDetailsSheet";
 import {
@@ -1931,7 +1932,7 @@ export function TrouvablePremiumMenuExperience({
                 aria-label={copy.previousDish}
                 onClick={() => selectAdjacentDish(-1)}
               >
-                ‹
+                <ChevronLeft aria-hidden="true" size="0.75em" strokeWidth={2.4} />
               </button>
               <button
                 type="button"
@@ -1939,7 +1940,7 @@ export function TrouvablePremiumMenuExperience({
                 aria-label={copy.nextDish}
                 onClick={() => selectAdjacentDish(1)}
               >
-                ›
+                <ChevronRight aria-hidden="true" size="0.75em" strokeWidth={2.4} />
               </button>
             </>
           ) : null}
@@ -2027,6 +2028,7 @@ export function TrouvablePremiumMenuExperience({
               />
             ) : null}
             <GoogleReviewButton
+              dishName={selectedDish.name}
               dishSlug={selectedDish.slug}
               locale={selectedLocale}
               menu={menu}

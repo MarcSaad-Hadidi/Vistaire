@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { createPortal } from "react-dom";
 import {
   getGoogleReviewCta,
@@ -33,63 +34,63 @@ type Variant = "bar" | "dish" | "custom";
 
 const EXTRA_COPY = {
   fr: {
-    bar: "Avis Google",
-    dishTitle: "Un mot sur ce plat ?",
-    dishText: "Donnez votre avis sur Google · 30 s",
+    bar: "Avis Google",
+    dishTitle: "Votre avis sur {dish} ?",
+    dishText: "Laissez un mot sur Google",
     close: "Fermer",
     demoTitle: "Aperçu de démo",
     demoText:
       "Dans votre menu, ce bouton ouvre directement la page d'avis Google de votre restaurant.",
   },
   en: {
-    bar: "Google review",
-    dishTitle: "A word about this dish?",
-    dishText: "Leave a Google review · 30 sec",
+    bar: "Google review",
+    dishTitle: "Your thoughts on {dish}?",
+    dishText: "Share them on Google",
     close: "Close",
     demoTitle: "Demo preview",
     demoText:
       "In your menu, this button opens your restaurant's Google review page directly.",
   },
   es: {
-    bar: "Reseña Google",
-    dishTitle: "¿Algo que decir de este plato?",
-    dishText: "Deja tu reseña en Google · 30 s",
+    bar: "Reseña Google",
+    dishTitle: "¿Qué opinas de {dish}?",
+    dishText: "Compártelo en Google",
     close: "Cerrar",
     demoTitle: "Vista previa de demo",
     demoText:
       "En tu menú, este botón abre directamente la página de reseñas de Google de tu restaurante.",
   },
   it: {
-    bar: "Recensione Google",
-    dishTitle: "Una parola su questo piatto?",
-    dishText: "Lascia una recensione su Google · 30 s",
+    bar: "Recensione Google",
+    dishTitle: "Cosa ne pensi di {dish}?",
+    dishText: "Condividilo su Google",
     close: "Chiudi",
     demoTitle: "Anteprima demo",
     demoText:
       "Nel tuo menu, questo pulsante apre direttamente la pagina recensioni Google del tuo ristorante.",
   },
   de: {
-    bar: "Google-Bewertung",
-    dishTitle: "Ein Wort zu diesem Gericht?",
-    dishText: "Google-Bewertung abgeben · 30 Sek.",
+    bar: "Google-Bewertung",
+    dishTitle: "Wie fanden Sie {dish}?",
+    dishText: "Teilen Sie es auf Google",
     close: "Schließen",
     demoTitle: "Demo-Vorschau",
     demoText:
       "In Ihrem Menü öffnet diese Schaltfläche direkt die Google-Bewertungsseite Ihres Restaurants.",
   },
   el: {
-    bar: "Αξιολόγηση Google",
-    dishTitle: "Μια λέξη για αυτό το πιάτο;",
-    dishText: "Αφήστε αξιολόγηση στο Google · 30 δ.",
+    bar: "Αξιολόγηση Google",
+    dishTitle: "Τι λέτε για {dish};",
+    dishText: "Μοιραστείτε το στο Google",
     close: "Κλείσιμο",
     demoTitle: "Προεπισκόπηση demo",
     demoText:
       "Στο μενού σας, αυτό το κουμπί ανοίγει απευθείας τη σελίδα αξιολογήσεων Google του εστιατορίου σας.",
   },
   ar: {
-    bar: "تقييم Google",
-    dishTitle: "كلمة عن هذا الطبق؟",
-    dishText: "اترك تقييمًا على Google · 30 ث",
+    bar: "تقييم Google",
+    dishTitle: "ما رأيك في {dish}؟",
+    dishText: "شاركه على Google",
     close: "إغلاق",
     demoTitle: "معاينة تجريبية",
     demoText: "في قائمتك، يفتح هذا الزر صفحة تقييمات Google لمطعمك مباشرة.",
@@ -100,7 +101,7 @@ const PROMPTED_KEY = "vistaire:google-review:prompted";
 const START_KEY = "vistaire:google-review:start";
 const DISHES_KEY = "vistaire:google-review:dishes";
 const PROMPT_AFTER_MS = 10 * 60 * 1000;
-const PROMPT_AFTER_DISHES = 3;
+const PROMPT_AFTER_DISHES = 5;
 const PROMPT_VISIBLE_MS = 15_000;
 
 // sessionStorage can throw (private mode, blocked storage); the reminder is optional, so fail closed.
@@ -185,12 +186,13 @@ function GoogleMark() {
 /**
  * Google review entry point. Links straight to the restaurant's Google review form when one is
  * configured; demo menus without a link open a short explanation instead; real menus without a
- * link render nothing. `prompt` adds the one-time reminder (once per visit, after 10 min or 3 dishes).
+ * link render nothing. `prompt` adds the one-time reminder (once per visit, after 10 min or 5 different dishes).
  */
 export function GoogleReviewButton({
   children,
   className,
   demo = false,
+  dishName = "",
   dishSlug,
   locale = "fr",
   menu,
@@ -201,6 +203,8 @@ export function GoogleReviewButton({
   className?: string;
   /** Showcase renderer (e.g. Sauge Noire): explain the button when no Google link is set. */
   demo?: boolean;
+  /** Dish shown in the detail card title, so each dish gets its own message. */
+  dishName?: string;
   dishSlug?: string;
   locale?: string;
   menu: ReviewMenu;
@@ -231,8 +235,11 @@ export function GoogleReviewButton({
     (review.enabled && review.presentationOnly === true);
 
   useEffect(() => {
-    if (!visible || variant !== "dish") return;
-    writeSession(DISHES_KEY, String(Number(readSession(DISHES_KEY) ?? 0) + 1));
+    if (!visible || variant !== "dish" || !dishSlug) return;
+    // Distinct dishes, so re-renders and going back to the same dish do not count twice.
+    const seen = new Set(readSession(DISHES_KEY)?.split("|").filter(Boolean));
+    seen.add(dishSlug);
+    writeSession(DISHES_KEY, [...seen].join("|"));
   }, [visible, variant, dishSlug]);
 
   useEffect(() => {
@@ -241,7 +248,7 @@ export function GoogleReviewButton({
     const check = () => {
       if (readSession(PROMPTED_KEY)) return;
       const elapsed = Date.now() - Number(readSession(START_KEY) ?? Date.now());
-      const dishes = Number(readSession(DISHES_KEY) ?? 0);
+      const dishes = readSession(DISHES_KEY)?.split("|").filter(Boolean).length ?? 0;
       if (elapsed < PROMPT_AFTER_MS && dishes < PROMPT_AFTER_DISHES) return;
       writeSession(PROMPTED_KEY, "1");
       setTheme(hostTheme(triggerRef.current));
@@ -276,12 +283,10 @@ export function GoogleReviewButton({
           <GoogleMark />
         </span>
         <span className={styles.dishCopy}>
-          <strong>{extra.dishTitle}</strong>
+          <strong>{extra.dishTitle.replace("{dish}", dishName)}</strong>
           <small>{extra.dishText}</small>
         </span>
-        <span className={styles.dishArrow} aria-hidden="true">
-          ↗
-        </span>
+        <ArrowUpRight aria-hidden="true" className={styles.dishArrow} size={20} strokeWidth={2.2} />
       </>
     ) : (
       <>
