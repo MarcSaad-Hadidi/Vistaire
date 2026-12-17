@@ -23,6 +23,7 @@ export default function PolitiqueConfidentialitePage() {
     <VistaireLegalPage
       intro="Cette politique explique comment Vistaire traite les renseignements personnels lorsque vous utilisez son site, ses formulaires et les fonctions d’analyse facultatives."
       languageHref="/en/privacy-policy"
+      path={canonicalPath}
       languageLabel="EN"
       locale="fr"
       title="Politique de confidentialité"
@@ -68,7 +69,7 @@ export default function PolitiqueConfidentialitePage() {
           Avec votre accord, Vistaire utilise aussi <strong>Vercel Web Analytics</strong> pour mesurer les pages consultées, la page de provenance, le navigateur, le type d’appareil et le pays. Cet outil ne dépose pas de témoin. Sans votre accord, il n’est pas chargé.
         </p>
         <p>
-          Vous pouvez modifier ou retirer votre choix en tout temps avec « Préférences de confidentialité » au bas des pages publiques. Le retrait désactive l’analyse facultative, efface l’identifiant de session d’analyse interne demande à Clarity de retirer son consentement et arrête l’envoi de données à Vercel Web Analytics.
+          Vous pouvez modifier ou retirer votre choix en tout temps avec « Préférences de confidentialité » au bas des pages du site Vistaire, y compris celle-ci. Ce choix vaut aussi pour les cartes des restaurants consultées sur vistaire.ca. Le retrait désactive l’analyse facultative, efface l’identifiant de session d’analyse interne demande à Clarity de retirer son consentement et arrête l’envoi de données à Vercel Web Analytics.
         </p>
       </section>
 

@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { PrivacyConsent } from "@/lib/privacy/consent";
-import { shouldShowPrivacyControls } from "@/lib/privacy/privacyRoutes";
+import {
+  isRestaurantMenuRoute,
+  shouldShowPrivacyControls
+} from "@/lib/privacy/privacyRoutes";
 import styles from "./PrivacyConsent.module.css";
 
 const copy = {
@@ -15,7 +18,7 @@ const copy = {
     description:
       "Vistaire utilise des outils d'analyse facultatifs pour comprendre l'utilisation du site et améliorer l'expérience. Ils restent désactivés tant que vous ne les acceptez pas.",
     reject: "Tout refuser",
-    manage: "Gérer",
+    manage: "Gérer mes choix",
     accept: "Accepter",
     save: "Enregistrer mes choix",
     close: "Fermer",
@@ -34,7 +37,7 @@ const copy = {
     description:
       "Vistaire uses optional analytics tools to understand site usage and improve the experience. They remain disabled until you accept them.",
     reject: "Reject all",
-    manage: "Manage",
+    manage: "Manage choices",
     accept: "Accept",
     save: "Save my choices",
     close: "Close",
@@ -48,6 +51,34 @@ const copy = {
     privacy: "Privacy policy"
   }
 } as const;
+
+// Each menu keeps its palette in its own tokens; the first one set on the menu root wins.
+const MENU_TOKENS = {
+  "--consent-bg": ["--elyse-surface", "--trouvable-ink", "--sn-paper", "--menu-surface"],
+  "--consent-muted": ["--elyse-muted", "--trouvable-muted", "--sn-muted", "--menu-muted"],
+  "--consent-accent": ["--elyse-gold", "--trouvable-gold", "--sn-bronze", "--menu-accent"],
+  "--consent-line": ["--elyse-gold-border", "--trouvable-line", "--sn-line", "--menu-border"]
+} as const;
+
+function applyMenuTheme(banner: HTMLElement) {
+  const root = document.querySelector<HTMLElement>(
+    "[data-public-menu-renderer], #contenu [data-theme]"
+  );
+  if (!root) return;
+
+  const rootStyle = getComputedStyle(root);
+  for (const [target, sources] of Object.entries(MENU_TOKENS)) {
+    const value = sources
+      .map((source) => rootStyle.getPropertyValue(source).trim())
+      .find(Boolean);
+    if (value) banner.style.setProperty(target, value);
+  }
+  const heading = root.querySelector("h1, h2") ?? root;
+  banner.style.setProperty("--consent-text", rootStyle.color);
+  banner.style.setProperty("--consent-font", rootStyle.fontFamily);
+  banner.style.setProperty("--consent-display-font", getComputedStyle(heading).fontFamily);
+  banner.dataset.menuTheme = "true";
+}
 
 export function PrivacyConsentBanner({
   consent,
@@ -63,11 +94,18 @@ export function PrivacyConsentBanner({
   preferencesOpen: boolean;
 }) {
   const pathname = usePathname();
+  const bannerRef = useRef<HTMLElement>(null);
   const text = copy[locale];
   const [expanded, setExpanded] = useState(preferencesOpen);
   const [analytics, setAnalytics] = useState(consent?.analytics ?? false);
   const privacyHref =
     locale === "en" ? "/en/privacy-policy" : "/politique-de-confidentialite";
+  const onMenu = isRestaurantMenuRoute(pathname);
+
+  // Before paint, so a menu never flashes the site palette.
+  useLayoutEffect(() => {
+    if (onMenu && bannerRef.current) applyMenuTheme(bannerRef.current);
+  }, [onMenu]);
 
   if (!shouldShowPrivacyControls(pathname)) return null;
 
@@ -76,12 +114,10 @@ export function PrivacyConsentBanner({
       aria-label={text.title}
       className={styles.banner}
       data-testid="privacy-consent"
+      ref={bannerRef}
     >
       <div className={styles.bannerHeader}>
-        <div>
-          <p className={styles.eyebrow}>{text.eyebrow}</p>
-          <h2>{text.title}</h2>
-        </div>
+        <p className={styles.eyebrow}>{text.eyebrow}</p>
         {consent ? (
           <button
             aria-label={text.close}
@@ -89,11 +125,13 @@ export function PrivacyConsentBanner({
             onClick={onClose}
             type="button"
           >
-            ×
+            <svg aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
           </button>
         ) : null}
       </div>
-
+      <h2 className={styles.title}>{text.title}</h2>
       <p className={styles.description}>{text.description}</p>
 
       {expanded ? (
@@ -139,13 +177,6 @@ export function PrivacyConsentBanner({
               {text.reject}
             </button>
             <button
-              className={styles.manageButton}
-              onClick={() => setExpanded(true)}
-              type="button"
-            >
-              {text.manage}
-            </button>
-            <button
               className={styles.choiceButton}
               onClick={() => onSave(true)}
               type="button"
@@ -156,9 +187,20 @@ export function PrivacyConsentBanner({
         )}
       </div>
 
-      <Link className={styles.policyLink} href={privacyHref} prefetch={false}>
-        {text.privacy}
-      </Link>
+      <div className={styles.links}>
+        {expanded ? null : (
+          <button
+            className={styles.textButton}
+            onClick={() => setExpanded(true)}
+            type="button"
+          >
+            {text.manage}
+          </button>
+        )}
+        <Link className={styles.policyLink} href={privacyHref} prefetch={false}>
+          {text.privacy}
+        </Link>
+      </div>
     </section>
   );
 }

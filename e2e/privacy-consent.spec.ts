@@ -21,11 +21,18 @@ test("fresh visitors can refuse, accept, and revoke optional analytics", async (
     }
   });
 
-  await page.goto("/menu/maison-elyse?table=12&zone=terrasse", {
+  const menuPath = "/menu/maison-elyse?table=12&zone=terrasse";
+  // Restaurant menus carry the consent notice but not the site legal bar.
+  const openSitePreferences = async () => {
+    await page.goto("/politique-de-confidentialite", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Préférences de confidentialité" }).click();
+  };
+  await page.goto(menuPath, {
     waitUntil: "networkidle"
   });
   const banner = page.getByTestId("privacy-consent");
   await expect(banner).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Légal et confidentialité" })).toHaveCount(0);
   expect(
     await page.evaluate((key) => localStorage.getItem(key), PRIVACY_CONSENT_STORAGE_KEY)
   ).toBeNull();
@@ -63,8 +70,8 @@ test("fresh visitors can refuse, accept, and revoke optional analytics", async (
   ).toBeNull();
   await expectLegacyClarityCookiesCleared();
 
+  await openSitePreferences();
   await seedLegacyClarityCookies();
-  await page.getByRole("button", { name: "Préférences de confidentialité" }).click();
   await expect(banner).toBeVisible();
   const analyticsToggle = banner.getByRole("checkbox");
   await analyticsToggle.check();
@@ -74,6 +81,7 @@ test("fresh visitors can refuse, accept, and revoke optional analytics", async (
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), PRIVACY_CONSENT_STORAGE_KEY)
   ).toEqual({ version: 1, analytics: true });
   await expectLegacyClarityCookiesCleared();
+  await page.goto(menuPath, { waitUntil: "networkidle" });
   await expect.poll(() => analyticsRequests.length).toBeGreaterThan(0);
 
   await page.reload({ waitUntil: "networkidle" });
@@ -86,7 +94,7 @@ test("fresh visitors can refuse, accept, and revoke optional analytics", async (
     )
   ).toBe(true);
 
-  await page.getByRole("button", { name: "Préférences de confidentialité" }).click();
+  await openSitePreferences();
   const revokeToggle = page.getByTestId("privacy-consent").getByRole("checkbox");
   await revokeToggle.uncheck();
   await page.getByTestId("privacy-consent").getByRole("button", { name: "Enregistrer mes choix" }).click();
@@ -102,7 +110,7 @@ test("fresh visitors can refuse, accept, and revoke optional analytics", async (
 
   const requestsBeforeReload = analyticsRequests.length;
   const clarityRequestsBeforeReload = clarityRequests.length;
-  await page.reload({ waitUntil: "networkidle" });
+  await page.goto(menuPath, { waitUntil: "networkidle" });
   expect(analyticsRequests.length).toBe(requestsBeforeReload);
   expect(clarityRequests.length).toBe(clarityRequestsBeforeReload);
 });

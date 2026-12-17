@@ -22,6 +22,7 @@ export default function TermsOfUsePage() {
     <VistaireLegalPage
       intro="These terms govern use of the public Vistaire website. They do not replace the separate services agreement entered into with a restaurant client."
       languageHref="/conditions-utilisation"
+      path={canonicalPath}
       languageLabel="FR"
       locale="en"
       title="Terms of use"

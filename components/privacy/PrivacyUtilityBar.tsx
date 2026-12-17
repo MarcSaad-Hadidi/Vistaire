@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
-import { shouldShowPrivacyControls } from "@/lib/privacy/privacyRoutes";
+import {
+  isRestaurantMenuRoute,
+  shouldShowPrivacyControls
+} from "@/lib/privacy/privacyRoutes";
 import styles from "./PrivacyConsent.module.css";
 import { PrivacySettingsButton } from "./PrivacySettingsButton";
 
@@ -19,7 +22,12 @@ export function PrivacyUtilityBar({
   variant = "global"
 }: PrivacyUtilityBarProps) {
   const pathname = usePathname();
-  if (variant === "global" && !shouldShowPrivacyControls(pathname)) return null;
+  if (
+    variant === "global" &&
+    (!shouldShowPrivacyControls(pathname) || isRestaurantMenuRoute(pathname))
+  ) {
+    return null;
+  }
 
   const privacyHref =
     locale === "en" ? "/en/privacy-policy" : "/politique-de-confidentialite";

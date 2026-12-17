@@ -196,12 +196,15 @@ export function PreviewNav({
   activeSection,
   contactHref,
   currentPath,
+  languagePaths,
   locale = "fr",
   routeMode = "production",
 }: {
   activeSection?: PreviewNavSection;
   contactHref?: string;
   currentPath?: string;
+  /** For pages outside the bilingual route map (noindex legal pages). */
+  languagePaths?: Record<Locale, string>;
   locale?: Locale;
   routeMode?: VistaireRouteMode;
 }) {
@@ -233,12 +236,12 @@ export function PreviewNav({
       }
       languages={[
         {
-          href: getLocalizedPath(resolvedCurrentPath, "fr"),
+          href: languagePaths?.fr ?? getLocalizedPath(resolvedCurrentPath, "fr"),
           label: "FR",
           active: locale === "fr",
         },
         {
-          href: getLocalizedPath(resolvedCurrentPath, "en"),
+          href: languagePaths?.en ?? getLocalizedPath(resolvedCurrentPath, "en"),
           label: "EN",
           active: locale === "en",
         },

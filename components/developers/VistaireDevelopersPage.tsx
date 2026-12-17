@@ -15,6 +15,7 @@ export function VistaireDevelopersPage({ locale }: { locale: DevelopersLocale })
       eyebrow={page.eyebrow}
       intro={page.intro}
       languageHref={DEVELOPERS_PATH[other]}
+      path={DEVELOPERS_PATH[locale]}
       languageLabel={other.toUpperCase()}
       locale={locale}
       title={page.title}

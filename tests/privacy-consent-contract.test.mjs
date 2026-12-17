@@ -87,6 +87,19 @@ test("privacy controls stay available on sign-in while internal app routes remai
   assert.equal(shouldShowPrivacyControls("/todos/123"), false);
 });
 
+test("restaurant menus drop the site legal bar but keep the consent notice", async () => {
+  const { isRestaurantMenuRoute, shouldShowPrivacyControls } = await import(
+    "../lib/privacy/privacyRoutes.ts"
+  );
+
+  assert.equal(isRestaurantMenuRoute("/menu/sauge-noire"), true);
+  assert.equal(isRestaurantMenuRoute("/menu/trouvable/dishes/burger"), true);
+  assert.equal(shouldShowPrivacyControls("/menu/sauge-noire"), true);
+  assert.equal(isRestaurantMenuRoute("/menu-digital-restaurant"), false);
+  assert.equal(isRestaurantMenuRoute("/demo"), false);
+  assert.equal(isRestaurantMenuRoute(null), false);
+});
+
 test("the shared document shell owns one privacy consent provider", async () => {
   const [provider, shell] = await Promise.all([
     readSource(providerPath),

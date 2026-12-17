@@ -1,47 +1,71 @@
+/* Site palette by default (the cinematic pages' glass sheet); a restaurant menu
+   overrides these tokens inline from its own (see applyMenuTheme). */
 .banner {
+  --consent-bg: #0b0b0a;
+  --consent-text: #f8f3e8;
+  --consent-muted: #cec8bd;
+  --consent-accent: #ffc300;
+  --consent-line: #f8f3e82b;
+  --consent-font: "Vistaire Text", Georgia, serif;
+  --consent-display-font: "Vistaire Editorial", Georgia, serif;
   position: fixed;
   z-index: 10000;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
-  left: max(12px, env(safe-area-inset-left));
-  width: min(620px, calc(100vw - 24px));
-  margin-left: auto;
-  border: 1px solid rgba(232, 207, 155, 0.28);
-  border-radius: 18px;
-  background: rgba(24, 17, 13, 0.97);
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
-  padding: 18px;
-  color: #fff7ea;
-  backdrop-filter: blur(18px);
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  border: 1px solid var(--consent-line);
+  border-radius: 8px;
+  background: var(--consent-bg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 22px;
+  color: var(--consent-text);
+  font-family: var(--consent-font);
+}
+
+:global(html[data-vistaire-theme="light"]) .banner:not([data-menu-theme]) {
+  --consent-bg: #fffcf5;
+  --consent-text: #28251f;
+  --consent-muted: #625b50;
+  --consent-accent: #80600d;
+  --consent-line: #d9d0be;
+  box-shadow: 0 24px 60px rgba(40, 37, 31, 0.16);
 }
 
 .bannerHeader {
   display: flex;
-  align-items: flex-start;
+  min-height: 24px;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.bannerHeader h2 {
-  margin: 4px 0 0;
-  font-size: clamp(20px, 4vw, 25px);
-  line-height: 1.12;
-}
-
 .eyebrow {
   margin: 0;
-  color: rgba(232, 207, 155, 0.78);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  /* Mixed with the text colour so a pale menu accent still reads at 11px. */
+  color: color-mix(in srgb, var(--consent-accent) 72%, var(--consent-text));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
   text-transform: uppercase;
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--consent-display-font);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .description {
   margin: 12px 0 0;
-  color: rgba(255, 247, 234, 0.76);
-  font-size: 13px;
-  line-height: 1.6;
+  color: var(--consent-muted);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .closeButton {
@@ -50,19 +74,23 @@
   height: 36px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(255, 247, 234, 0.15);
-  border-radius: 999px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: rgba(255, 247, 234, 0.82);
+  color: var(--consent-muted);
   cursor: pointer;
-  font-size: 23px;
-  line-height: 1;
+}
+
+.closeButton svg {
+  width: 14px;
+  height: 14px;
 }
 
 .preferences {
   display: grid;
-  gap: 8px;
-  margin-top: 16px;
+  margin-top: 18px;
+  border-top: 1px solid var(--consent-line);
 }
 
 .preferenceRow {
@@ -70,91 +98,106 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border: 1px solid rgba(255, 247, 234, 0.1);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  padding: 12px;
+  border-bottom: 1px solid var(--consent-line);
+  padding: 14px 0;
 }
 
 .preferenceRow strong {
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .preferenceRow p {
-  max-width: 430px;
   margin: 4px 0 0;
-  color: rgba(255, 247, 234, 0.62);
-  font-size: 11.5px;
-  line-height: 1.45;
+  color: var(--consent-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .alwaysActive {
   flex: 0 0 auto;
-  color: rgba(232, 207, 155, 0.82);
-  font-size: 10.5px;
-  font-weight: 700;
+  color: color-mix(in srgb, var(--consent-accent) 72%, var(--consent-text));
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .toggle {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
-  accent-color: #e8cf9b;
+  accent-color: var(--consent-accent);
+  cursor: pointer;
 }
 
+/* Refuse and accept share one style: neither choice is pushed. */
 .actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .actions:has(.choiceButton:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.choiceButton,
-.manageButton {
-  min-height: 42px;
-  border-radius: 10px;
-  padding: 9px 12px;
+.choiceButton {
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--consent-text) 40%, transparent);
+  border-radius: 5px;
+  background: transparent;
+  padding: 12px 16px;
+  color: var(--consent-text);
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
-  font-weight: 750;
+  font-size: 13px;
+  line-height: 1.2;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
 }
 
-.choiceButton {
-  border: 1px solid rgba(232, 207, 155, 0.44);
-  background: rgba(232, 207, 155, 0.13);
-  color: #fff7ea;
+.choiceButton:hover {
+  border-color: var(--consent-text);
+  background: var(--consent-text);
+  color: var(--consent-bg);
 }
 
-.manageButton {
-  border: 1px solid rgba(255, 247, 234, 0.16);
-  background: transparent;
-  color: rgba(255, 247, 234, 0.78);
-}
-
-.choiceButton:hover,
-.choiceButton:focus-visible,
-.manageButton:hover,
-.manageButton:focus-visible,
-.closeButton:hover,
-.closeButton:focus-visible {
-  border-color: rgba(232, 207, 155, 0.7);
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(232, 207, 155, 0.24);
-}
-
-.policyLink {
-  display: inline-flex;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
   margin-top: 12px;
-  color: rgba(232, 207, 155, 0.78);
-  font-size: 11px;
-  text-underline-offset: 3px;
 }
 
+.textButton,
+.policyLink {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  color: var(--consent-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--consent-muted) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+.textButton:hover,
+.policyLink:hover,
+.closeButton:hover {
+  color: var(--consent-text);
+}
+
+.banner :is(button, a, input):focus-visible {
+  outline: 2px solid var(--consent-accent);
+  outline-offset: 3px;
+}
+
+/* Site pages only: hidden on restaurant menus and beside the preview footer. */
 .utilityBar {
   position: relative;
   z-index: 100;
@@ -162,12 +205,19 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 16px;
-  border-top: 1px solid rgba(255, 246, 225, 0.08);
-  background: #17100c;
-  padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  color: rgba(244, 229, 205, 0.58);
-  font-size: 10.5px;
+  gap: 4px 24px;
+  border-top: 1px solid #282825;
+  background: #050505;
+  padding: 14px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  color: #b9b6ae;
+  font-family: "Vistaire Text", Georgia, serif;
+  font-size: 12px;
+}
+
+:global(html[data-vistaire-theme="light"]) .utilityBar {
+  border-top-color: #d9d0be;
+  background: #f7f3e9;
+  color: #625b50;
 }
 
 :global(body:has([data-vistaire-preview-footer])) .utilityBar {
@@ -176,9 +226,10 @@
 
 .utilityBar a,
 .utilityButton {
+  min-height: 36px;
   border: 0;
   background: transparent;
-  padding: 4px 0;
+  padding: 8px 0;
   color: inherit;
   cursor: pointer;
   font: inherit;
@@ -189,24 +240,26 @@
 .utilityBar a:focus-visible,
 .utilityButton:hover,
 .utilityButton:focus-visible {
-  color: rgba(232, 207, 155, 0.9);
+  color: #ffc300;
   outline: none;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+}
+
+:global(html[data-vistaire-theme="light"]) .utilityBar :is(a, .utilityButton):is(:hover, :focus-visible) {
+  color: #80600d;
 }
 
 @media (max-width: 520px) {
   .banner {
-    right: 10px;
+    right: max(10px, env(safe-area-inset-right));
     bottom: max(10px, env(safe-area-inset-bottom));
-    left: 10px;
     width: calc(100vw - 20px);
-    border-radius: 15px;
-    padding: 15px;
+    padding: 18px;
   }
 
-  .actions {
-    grid-template-columns: minmax(0, 1fr);
+  .description {
+    font-size: 13.5px;
   }
 
   .preferenceRow {
@@ -214,17 +267,12 @@
   }
 
   .utilityBar {
-    gap: 6px 12px;
-    padding-inline: 12px;
+    gap: 0 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .choiceButton,
-  .manageButton,
-  .closeButton,
-  .utilityBar a,
-  .utilityButton {
+  .choiceButton {
     transition: none;
   }
 }
