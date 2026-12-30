@@ -1014,7 +1014,8 @@ test("USDZ lightening keeps the look and never returns a heavier or broken file"
     const textures = Object.keys(packaged).filter((name) => /\.(png|jpg)$/.test(name));
     assert.deepEqual(textures.map((name) => name.split(".").pop()), ["jpg"]);
     assert.ok(packaged[textures[0]].length < png.length / 2);
-    assert.ok(JSON.parse(readFileSync(metrics, "utf8")).textureSimilarity.every((score) => score >= 0.999));
+    const { textureSimilarity } = JSON.parse(readFileSync(metrics, "utf8"));
+    assert.ok(Math.min(...textureSimilarity.slice(0, 4)) >= 0.999 && Math.min(...textureSimilarity.slice(4)) >= 0.9975);
     assert.equal(validateUsdzBasic({ filePath: output, label: "textured", productionUrl: false }).ok, true);
 
     // The cube has no texture coordinates: nothing may be rewritten.
@@ -1023,6 +1024,31 @@ test("USDZ lightening keeps the look and never returns a heavier or broken file"
     runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
     assert.equal(JSON.parse(readFileSync(metrics, "utf8")).status, "skipped");
     assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening rejects textures that lose color detail of equal brightness", { skip: BLENDER_SKIP }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-chroma-"));
+  try {
+    const input = join(dir, "input.usdz");
+    const metrics = join(dir, "metrics.json");
+    // Random hues whose brightness and channel mean never change: a grey comparison sees a flat image.
+    const pixels = Buffer.alloc(128 * 128 * 3);
+    let seed = 1;
+    for (let i = 0; i < pixels.length; i += 3) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+      const swing = 12 * (((seed >>> 16) % 256) / 128 - 1);
+      [1, -0.391, -0.609].forEach((weight, channel) => {
+        pixels[i + channel] = Math.round(130 + swing * weight);
+      });
+    }
+    const png = await sharp(pixels, { raw: { width: 128, height: 128, channels: 3 } }).png().toBuffer();
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(20, "color.png")), "color.png": png }, { level: 0 }));
+    runBlenderScript("scripts/owner/blender_usdz_lighten.py", ["--input", input, "--output", join(dir, "output.usdz"), "--metrics", metrics]);
+    // Below 90 the JPEG halves the color resolution.
+    assert.ok((JSON.parse(readFileSync(metrics, "utf8")).textureQualities?.color ?? 100) >= 90);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

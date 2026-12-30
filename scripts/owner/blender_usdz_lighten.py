@@ -44,6 +44,8 @@ SEAM_GAP = 1e-3
 # JPEG qualities to try for each role, lightest first. "data": roughness, metallic, occlusion.
 TEXTURE_QUALITIES = {"data": (75, 80, 85, 92), "normal": (80, 85, 90, 96), "color": (80, 85, 90, 96)}
 MIN_TEXTURE_SIMILARITY = 0.999
+# Separates full from halved color resolution on real dishes.
+MIN_CLOSE_UP_TEXTURE_SIMILARITY = 0.9975
 # Steps kept per unit: 1/16384 of the largest side for positions.
 POSITION_STEPS, UV_STEPS, NORMAL_STEPS = 2**14, 2**13, 2**7
 RENDER_SIZE = 900
@@ -239,7 +241,7 @@ def retexture(source: Path, output: Path, quality: dict[str, int], workspace: Pa
 
 
 def render(path: Path, workspace: Path, frame=None):
-    """Returns the grey image of each view and the framing, which a candidate must reuse."""
+    """Returns the RGB image of each view and the framing, which a candidate must reuse."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.wm.usd_import(filepath=str(path))
     scene = bpy.context.scene
@@ -291,16 +293,16 @@ def render(path: Path, workspace: Path, frame=None):
         pixels = np.empty(RENDER_SIZE * RENDER_SIZE * 4, np.float32)
         image.pixels.foreach_get(pixels)
         bpy.data.images.remove(image)
-        images.append(pixels.reshape(RENDER_SIZE, RENDER_SIZE, 4)[..., :3].mean(-1))
+        images.append(pixels.reshape(RENDER_SIZE, RENDER_SIZE, 4)[..., :3])
     return images, frame
 
 
 def similarity(a, b) -> float:
-    """SSIM on 8 px blocks, without the empty background. NaN (rejected) for a blank render."""
+    """SSIM on 8 px blocks of each color channel, without the empty background. NaN (rejected) for a blank render."""
 
     def blocks(image):
         size = RENDER_SIZE // 8
-        return image[: size * 8, : size * 8].reshape(size, 8, size, 8).mean((1, 3))
+        return image[: size * 8, : size * 8].reshape(size, 8, size, 8, 3).mean((1, 3))
 
     mean_a, mean_b = blocks(a), blocks(b)
     var_a, var_b = blocks(a * a) - mean_a**2, blocks(b * b) - mean_b**2
@@ -318,7 +320,7 @@ def new_color_pixels(source, candidate) -> int:
     for axis in (0, 1):
         low = np.min([np.roll(low, shift, axis) for shift in range(-3, 4)], axis=0)
         high = np.max([np.roll(high, shift, axis) for shift in range(-3, 4)], axis=0)
-    return int(((candidate < low - 0.2) | (candidate > high + 0.2)).sum())
+    return int(((candidate < low - 0.2) | (candidate > high + 0.2)).any(-1).sum())
 
 
 def lighten_geometry(source: Path, reference, frame, workspace: Path):
@@ -366,7 +368,9 @@ def lighten_textures(source: Path, reference, frame, workspace: Path):
                 break  # A higher quality is only heavier.
             images, _ = render(candidate, workspace, frame)
             scores = [similarity(a, b) for a, b in zip(reference, images)]
-            if all(score >= MIN_TEXTURE_SIMILARITY for score in scores):
+            if all(score >= MIN_TEXTURE_SIMILARITY for score in scores[:FAR_VIEWS]) and all(
+                score >= MIN_CLOSE_UP_TEXTURE_SIMILARITY for score in scores[FAR_VIEWS:]
+            ):
                 size = candidate.stat().st_size
                 chosen = attempt
                 best = candidate, {
