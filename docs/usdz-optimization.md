@@ -109,7 +109,8 @@ values. A heavy dish takes several minutes. A real iPhone review is still requir
 
 `npm run owner:glb-optimize -- <source.glb> <output.glb>` does the same for a viewer
 GLB, with Draco compression. Raw textures become WebP 1024, like in the current menus.
-Textures that already are WebP 1024 or smaller stay unchanged. It needs Blender
+Textures that already are WebP 1024 or smaller stay unchanged. The visual check
+starts after this conversion: compare a raw export by eye. It needs Blender
 (`VISTAIRE_USDZ_BLENDER`) and only writes the local output file. Start from the
 original GLB, not from one that is already lightened. When the metrics say
 `skipped`, no output is written: keep the source.

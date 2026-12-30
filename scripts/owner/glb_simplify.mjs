@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
  * Simplifies the meshes of a GLB for blender_usdz_lighten.py and compresses them with Draco.
- *   node glb_simplify.mjs <source.glb> <output.glb> <ratio> [spots.json]   prints [triangles before, after]
+ *   node glb_simplify.mjs <source.glb> <output.glb> <ratio> [spots.json [fine]]   prints [triangles before, after]
  *   node glb_simplify.mjs <source.glb> <output.glb>           writes an uncompressed copy to render
  * The spots, [reach, [x, y, z], ...] in the coordinates of Blender, are places to keep unchanged.
+ * "fine" rounds less, for the small triangles of a raw export.
  * Both turn raw textures into the WebP 1024 of the menus. Textures that already are stay untouched.
+ * The visual check starts after this conversion, like the USDZ lightening starts after its recipe.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -144,7 +146,7 @@ function simplifyPrimitive(primitive, ratio, spots) {
   return [triangles, indices.length / 3];
 }
 
-const [source, output, ratio, spotsPath] = process.argv.slice(2);
+const [source, output, ratio, spotsPath, fine] = process.argv.slice(2);
 const spots = spotsPath ? JSON.parse(readFileSync(spotsPath, "utf8")) : [0];
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
@@ -176,11 +178,12 @@ if (ratio) {
     after += counts[1];
   }
   await document.transform(prune({ keepAttributes: true }), weld(), reorder({ encoder: MeshoptEncoder }));
+  const [position, normal, uv] = fine ? [14, 10, 12] : [11, 7, 11];
   document.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({
     method: KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER,
     encodeSpeed: 0,
     decodeSpeed: 5,
-    quantizationBits: { POSITION: 11, NORMAL: 7, TEX_COORD: 11, COLOR: 8, GENERIC: 12 }
+    quantizationBits: { POSITION: position, NORMAL: normal, TEX_COORD: uv, COLOR: 8, GENERIC: 12 }
   });
   process.stdout.write(JSON.stringify([before, after]));
 }

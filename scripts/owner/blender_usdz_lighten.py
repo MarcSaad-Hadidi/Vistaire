@@ -212,10 +212,10 @@ def package(stage: Usd.Stage, root: Path, output: Path) -> None:
         raise RuntimeError("USDZ packaging failed.")
 
 
-def prepare(source: Path, workspace: Path):
-    """Returns what every candidate shares: the source GLB, or the USD stage with its welded meshes."""
+def prepare(source: Path, workspace: Path, fine: bool):
+    """Returns what every candidate shares: the source GLB and its rounding, or the USD stage with its welded meshes."""
     if source.suffix == ".glb":
-        return source
+        return source, fine
     root = extract(source, workspace)
     stage = Usd.Stage.Open(str(root))
     meshes = []
@@ -228,11 +228,14 @@ def prepare(source: Path, workspace: Path):
 
 def build(prepared, output: Path, ratio: float, spots) -> tuple[int, int]:
     """Writes the candidate and returns its triangle counts, or (0, 0) if no mesh can change."""
-    if isinstance(prepared, Path):
+    if len(prepared) == 2:
+        source, fine = prepared
         spots_path = output.with_suffix(".json")
         spots_path.write_text(json.dumps([SPOT_REACH, *spots]), encoding="utf-8")
         before, after = json.loads(
-            run_node("glb_simplify.mjs", str(prepared), str(output), str(ratio), str(spots_path))
+            run_node(
+                "glb_simplify.mjs", str(source), str(output), str(ratio), str(spots_path), *(["fine"] if fine else [])
+            )
         )
         return before, after
     stage, root, meshes = prepared
@@ -423,10 +426,10 @@ def compare(measure, reference, images) -> list:
         return list(pool.map(measure, reference, images))
 
 
-def lighten_geometry(source: Path, reference, frame, workspace: Path):
+def lighten_geometry(source: Path, reference, frame, workspace: Path, fine: bool = False):
     """Returns the lightest candidate that looks like the source, the current scene: (path, metrics), or None."""
     surface = read_surface()
-    prepared = prepare(source, workspace)
+    prepared = prepare(source, workspace, fine)
 
     def attempt(step: int, spots):
         """Returns (looks similar, new color pixels, broken spots, result) for one share of the triangles."""
@@ -504,6 +507,10 @@ def lighten(source: Path, output: Path) -> dict:
         result = source
         metrics = {"trianglesBefore": 0, "trianglesAfter": 0}
         geometry = lighten_geometry(source, images, frame, workspace)
+        if geometry is None and source.suffix == ".glb":
+            # The usual rounding shows on the small triangles of a raw export.
+            render(source, workspace)
+            geometry = lighten_geometry(source, images, frame, workspace, fine=True)
         if geometry:
             result, geometry_metrics = geometry
             metrics.update(geometry_metrics)
