@@ -106,6 +106,19 @@ and shows no open crack (`newColorPixels`). If none does, the full runtime is ke
 and the report has a warning. The report field `lightening` holds the measured
 values. A real iPhone review is still required.
 
+`npm run owner:glb-optimize -- <source.glb> <output.glb>` does the same for a viewer
+GLB, with Draco compression and the textures unchanged. It needs Blender
+(`VISTAIRE_USDZ_BLENDER`) and only writes the local output file. Start from the
+original GLB, not from one that is already lightened. When the metrics say
+`skipped`, no output is written: keep the source.
+
+## Brotli Copy
+
+A USDZ published by the local worker is named `<dish>-<version>-lite-<sha12>.usdz`.
+The server also stores a Brotli copy under `models/ar-ios-fast/`, which menus
+download directly from Cloudflare. The site route and the Supabase fallback use the
+uncompressed file in `models/ar-ios/`. Removing that file removes its copy.
+
 ## Safe Pipeline
 
 1. Keep the original production assets untouched.

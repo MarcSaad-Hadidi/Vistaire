@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Lightens a packaged runtime USDZ without a visible change.
+"""Lightens a packaged runtime USDZ, or a GLB, without a visible change.
 
 Runs inside Blender (`blender --background --python ... -- ...`). It stores each
 vertex once instead of once per face corner, closes hairline seams, simplifies the
-meshes, rounds values far below what the eye sees, and re-encodes the textures.
+meshes, rounds values far below what the eye sees, and re-encodes the textures
+(a GLB keeps its textures).
 Each candidate is rendered from seven views and compared with the input. The lightest one that
 passes the similarity limits is written to --output. If none does, nothing is.
 """
@@ -37,8 +38,9 @@ FAR_VIEWS = 4
 # Limits checked by eye on 64 dishes.
 MIN_VIEW_SIMILARITY = 0.99
 MIN_CLOSE_UP_SIMILARITY = 0.965
-# Pixels of a color the source does not have nearby: open cracks, which similarity averages away.
-MAX_NEW_COLOR_PIXELS = 50
+# Pixels of a color the source does not have nearby: cracks and slivers, which similarity averages away.
+# A clean USDZ dish reached 31. On GLB dishes, faint slivers were still visible at 20.
+MAX_NEW_COLOR_PIXELS = {".usdz": 35, ".glb": 15}
 # Border vertices closer than this share of the largest side are one seam (0.26 mm on a plate).
 SEAM_GAP = 1e-3
 # JPEG qualities to try for each role, lightest first. "data": roughness, metallic, occlusion.
@@ -181,6 +183,9 @@ def package(stage: Usd.Stage, root: Path, output: Path) -> None:
 
 def build(source: Path, output: Path, ratio: float, workspace: Path) -> tuple[int, int]:
     """Writes the candidate and returns its triangle counts, or (0, 0) if no mesh can change."""
+    if source.suffix == ".glb":
+        before, after = json.loads(run_node("glb_simplify.mjs", str(source), str(output), str(ratio)))
+        return before, after
     root = extract(source, workspace)
     stage = Usd.Stage.Open(str(root))
     before = after = 0
@@ -243,7 +248,12 @@ def retexture(source: Path, output: Path, quality: dict[str, int], workspace: Pa
 def render(path: Path, workspace: Path, frame=None):
     """Returns the RGB image of each view and the framing, which a candidate must reuse."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.wm.usd_import(filepath=str(path))
+    if path.suffix == ".glb":
+        plain = workspace / "plain.glb"  # Blender does not read every compression.
+        run_node("glb_simplify.mjs", str(path), str(plain))
+        bpy.ops.import_scene.gltf(filepath=str(plain))
+    else:
+        bpy.ops.wm.usd_import(filepath=str(path))
     scene = bpy.context.scene
     if frame is None:
         corners = [
@@ -329,7 +339,7 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
     low, high = 0, len(RATIOS) - 1
     while low <= high:
         middle = (low + high) // 2
-        candidate = workspace / f"candidate-{middle}.usdz"
+        candidate = workspace / f"candidate-{middle}{source.suffix}"
         before, after = build(source, candidate, RATIOS[middle], workspace)
         if before == 0:
             return None
@@ -339,7 +349,7 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
         if (
             all(score >= MIN_VIEW_SIMILARITY for score in scores[:FAR_VIEWS])
             and all(score >= MIN_CLOSE_UP_SIMILARITY for score in scores[FAR_VIEWS:])
-            and max(new_colors) <= MAX_NEW_COLOR_PIXELS
+            and max(new_colors) <= MAX_NEW_COLOR_PIXELS[source.suffix]
         ):
             metrics = {
                 "ratio": RATIOS[middle],
@@ -391,7 +401,7 @@ def lighten(source: Path, output: Path) -> dict:
         if geometry:
             result, images, geometry_metrics = geometry
             metrics.update(geometry_metrics)
-        textures = lighten_textures(result, images, frame, workspace)
+        textures = None if source.suffix == ".glb" else lighten_textures(result, images, frame, workspace)
         if textures:
             result = textures[0]
             metrics.update(textures[1])

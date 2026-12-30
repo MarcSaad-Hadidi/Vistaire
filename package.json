@@ -81,6 +81,7 @@
     "owner:sync-meshy-dish": "node scripts/owner/sync-restaurant-meshy-dish.mjs",
     "owner:usdz-worker": "node scripts/owner/usdz-local-worker.mjs",
     "owner:usdz-optimize": "node scripts/owner/optimize-restaurant-usdz.mjs",
+    "owner:glb-optimize": "node scripts/owner/optimize-glb.mjs",
     "owner:usdz-optimize:debug": "node --trace-warnings scripts/owner/optimize-restaurant-usdz.mjs",
     "demo:convert-ar-lite-usdz": "node scripts/convert-demo-ar-lite-to-usdz.mjs",
     "demo:validate-ar-lite": "node scripts/validate-demo-ar-lite-assets.mjs",
