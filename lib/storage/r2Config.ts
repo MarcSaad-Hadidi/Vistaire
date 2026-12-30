@@ -37,6 +37,16 @@ export function shouldUseR2ForBucket(
   return r2StorageEnabled(env) && isR2Bucket(bucket);
 }
 
+/**
+ * Path of the Brotli copy of a lightened USDZ ("-lite-<sha12>.usdz"), or null.
+ * Menus request that copy, so every file with such a name must have one.
+ */
+export function usdzBrotliTwinPath(storagePath: string): string | null {
+  return /\/models\/ar-ios\/[^/]*-lite-[0-9a-f]{12}\.usdz$/.test(storagePath)
+    ? storagePath.replace("/models/ar-ios/", "/models/ar-ios-fast/")
+    : null;
+}
+
 function stripTrailingSlashes(value: string): string {
   return value.replace(/\/+$/, "");
 }

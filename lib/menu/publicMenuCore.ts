@@ -19,7 +19,7 @@ import {
   type DishAllergenDeclaration
 } from "./allergens.ts";
 import { capitalizeListItems } from "./listText.ts";
-import { r2PublicAssetUrl, shouldUseR2ForBucket } from "../storage/r2Config.ts";
+import { r2PublicAssetUrl, shouldUseR2ForBucket, usdzBrotliTwinPath } from "../storage/r2Config.ts";
 
 export type PublicMenuDish = {
   id: string;
@@ -941,8 +941,7 @@ function directModelUrl(
     return "";
   }
   // Lightened USDZ files ("-lite-<hash>") have a Brotli-compressed twin.
-  const folder = /-lite-[0-9a-f]{12}\.usdz$/.test(file) ? "ar-ios-fast" : kind;
-  return r2PublicAssetUrl(bucket, `restaurants/${restaurantId}/models/${folder}/${file}`) ?? "";
+  return r2PublicAssetUrl(bucket, usdzBrotliTwinPath(path) ?? path) ?? "";
 }
 
 function mapDishRow(

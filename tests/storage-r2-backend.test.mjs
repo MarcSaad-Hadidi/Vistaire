@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { once } from "node:events";
-import { storageBucket } from "../lib/storage/backend.ts";
+import { brotliDecompressSync } from "node:zlib";
+import { storageBucket, uploadUsdzBrotliTwin } from "../lib/storage/backend.ts";
 
 async function fixture(t) {
   const requests = [];
@@ -118,4 +119,35 @@ test("R2 writes keep the Supabase fallback copy in sync without depending on it"
   mirrorError = { message: "quota exceeded" };
   t.mock.method(console, "error", () => {});
   assert.equal((await bucket.upload("other", Buffer.from("v1"))).error, null);
+});
+
+test("a new lightened USDZ gets the Brotli twin that menus request, and both are removed together", async (t) => {
+  const { requests } = await fixture(t);
+  const copies = [];
+  const storage = {
+    from: () => ({
+      upload: async (path) => { copies.push(path); return { data: null, error: null }; },
+      remove: async () => ({ data: null, error: null })
+    })
+  };
+  const models = "restaurants/resto/models";
+  const path = `${models}/ar-ios/bol-20261230-abcdef12-lite-398b86d2343e.usdz`;
+  const bytes = Buffer.from("usdz".repeat(500));
+
+  await uploadUsdzBrotliTwin(storage, "vistaire-3d", path, bytes);
+  const put = requests.at(-1);
+  assert.equal(put.key, `/vistaire-3d/${path.replace("/ar-ios/", "/ar-ios-fast/")}`);
+  assert.equal(put.headers["content-encoding"], "br");
+  assert.equal(put.headers["content-type"], "model/vnd.usdz+zip");
+  assert.deepEqual(brotliDecompressSync(put.body), bytes);
+  // Supabase does not keep Content-Encoding: a copy there would be unreadable.
+  assert.deepEqual(copies, []);
+
+  await storageBucket(storage, "vistaire-3d").remove([path, `${models}/web/bol.glb`]);
+  const removed = requests.at(-1).body.toString();
+  assert.ok(removed.includes(path) && removed.includes(path.replace("/ar-ios/", "/ar-ios-fast/")));
+  assert.equal(removed.match(/<Key>/g).length, 3);
+
+  delete process.env.R2_S3_SECRET_ACCESS_KEY;
+  await assert.rejects(uploadUsdzBrotliTwin(storage, "vistaire-3d", path, bytes), /Brotli/);
 });

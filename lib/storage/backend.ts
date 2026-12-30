@@ -9,8 +9,10 @@ import {
   type PutObjectCommandInput
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { promisify } from "node:util";
+import { brotliCompress } from "node:zlib";
 
-import { isR2Bucket, r2StorageEnabled } from "./r2Config.ts";
+import { isR2Bucket, r2StorageEnabled, usdzBrotliTwinPath } from "./r2Config.ts";
 
 /**
  * Adaptateur de backend objet : expose une interface compatible avec le bucket
@@ -46,6 +48,8 @@ export type StorageResult<T> = {
 export type StorageUploadOptions = {
   contentType?: string;
   cacheControl?: string;
+  /** R2 only: Supabase does not keep it, so such an object is not copied there. */
+  contentEncoding?: string;
   upsert?: boolean;
 };
 
@@ -221,6 +225,28 @@ export async function mirrorSignedUpload(
   );
 }
 
+/** Publishes the Brotli copy of a lightened USDZ. Menus only request it on R2. */
+export async function uploadUsdzBrotliTwin(
+  storage: SupabaseStorageLike,
+  bucket: string,
+  path: string,
+  body: Uint8Array
+): Promise<void> {
+  const twinPath = usdzBrotliTwinPath(path);
+  if (!twinPath || !isR2Bucket(bucket) || !r2StorageEnabled()) return;
+  const { error } = await storageBucket(storage, bucket).upload(
+    twinPath,
+    await promisify(brotliCompress)(body),
+    {
+      contentType: "model/vnd.usdz+zip",
+      contentEncoding: "br",
+      cacheControl: "public, max-age=31536000, immutable",
+      upsert: true
+    }
+  );
+  if (error) throw new Error("Upload Storage impossible pour la copie Brotli USDZ.");
+}
+
 class R2BucketHandle implements StorageBucketHandle {
   private readonly bucket: string;
   private readonly storage: SupabaseStorageLike;
@@ -242,6 +268,7 @@ class R2BucketHandle implements StorageBucketHandle {
         Key: path,
         Body: body instanceof Blob ? new Uint8Array(await body.arrayBuffer()) : body,
         ...(options?.contentType ? { ContentType: options.contentType } : {}),
+        ...(options?.contentEncoding ? { ContentEncoding: options.contentEncoding } : {}),
         ...(options?.cacheControl ? {
           CacheControl: /^\d+$/.test(options.cacheControl)
             ? `max-age=${options.cacheControl}`
@@ -251,9 +278,11 @@ class R2BucketHandle implements StorageBucketHandle {
         ...(options?.upsert !== true ? { IfNoneMatch: "*" } : {})
       };
       await client.send(new PutObjectCommand(input));
-      await mirrorToSupabase(this.storage, this.bucket, (copy) =>
-        copy.upload(path, body, { ...options, upsert: true })
-      );
+      if (!options?.contentEncoding) {
+        await mirrorToSupabase(this.storage, this.bucket, (copy) =>
+          copy.upload(path, body, { ...options, upsert: true })
+        );
+      }
       return { data: { path }, error: null };
     } catch (error) {
       return { data: null, error: toStorageError(error) };
@@ -287,9 +316,10 @@ class R2BucketHandle implements StorageBucketHandle {
     try {
       const client = getS3Client();
       const cleanPaths = paths.map((p) => p.trim()).filter(Boolean);
+      const twins = cleanPaths.flatMap((p) => usdzBrotliTwinPath(p) ?? []);
       // DeleteObjects accepte 1000 clés max par appel ; l'opération est
       // idempotente (les clés absentes sont un succès, comme côté Supabase).
-      for (const group of chunk(cleanPaths, 1000)) {
+      for (const group of chunk([...new Set([...cleanPaths, ...twins])], 1000)) {
         const result = await client.send(
           new DeleteObjectsCommand({
             Bucket: this.bucket,

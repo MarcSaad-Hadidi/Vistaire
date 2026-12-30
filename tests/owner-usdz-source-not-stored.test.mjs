@@ -1335,6 +1335,16 @@ test("complete publishes metrics from the uploaded report, not client JSON", asy
   assert.equal(updates[0].metadata.usdzOptimizationRecipeFallbackApplied, true);
 });
 
+test("a new runtime is named as lightened and gets its Brotli twin before the dish is published", () => {
+  const runtimeSha256 = "0123456789ab".padEnd(64, "c");
+  const version = createUsdzRuntimeSignedAssetVersion({ profile: "balanced", runtimeSha256, jobId: "job" });
+  assert.match(version, /-lite-0123456789ab$/);
+  const flow = read("lib/owner/usdzRuntimeJsonFlow.ts");
+  const twin = flow.indexOf("await uploadUsdzBrotliTwin(");
+  assert.ok(twin > flow.indexOf("if (!gate.ok) throw new Error(gate.error);"));
+  assert.ok(twin < flow.indexOf(".update({ has_immersive_view: true"));
+});
+
 test("jobToken verification rejects tampering and expiry", () => {
   const env = { VISTAIRE_USDZ_JOB_TOKEN_SECRET: "x".repeat(48) };
   const nowMs = Date.parse("2026-07-04T00:00:00.000Z");
