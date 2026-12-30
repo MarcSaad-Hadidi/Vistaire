@@ -568,70 +568,122 @@ function PremiumLoadingState({
   );
 }
 
-let usdzPreload: {
+type AssetPreload = {
   href: string;
   controller: AbortController;
   blob: Promise<Blob>;
-} | null = null;
+};
 
-/** Shares one USDZ download between the dish page and its Quick Look link. */
-function loadUsdz(href: string): Promise<Blob> {
-  if (usdzPreload?.href === href) return usdzPreload.blob;
-  usdzPreload?.controller.abort();
+const assetPreloads: { glb?: AssetPreload; usdz?: AssetPreload } = {};
+let openViewers = 0;
+
+/** Shares one download per file between the dish page, the viewer and Quick Look. */
+function loadAsset(kind: "glb" | "usdz", href: string): Promise<Blob> {
+  const current = assetPreloads[kind];
+  if (current?.href === href) return current.blob;
+  current?.controller.abort();
   const controller = new AbortController();
   const entry = {
     href,
     controller,
     blob: fetch(href, { signal: controller.signal }).then((response) => {
-      if (!response.ok) throw new Error("USDZ preload failed.");
+      if (!response.ok) throw new Error("Dish asset preload failed.");
       return response.blob();
     }),
   };
   entry.blob.catch(() => {
-    if (usdzPreload === entry) usdzPreload = null;
+    if (assetPreloads[kind] === entry) delete assetPreloads[kind];
   });
-  usdzPreload = entry;
+  assetPreloads[kind] = entry;
   return entry.blob;
+}
+
+function dropAsset(kind: "glb" | "usdz", href: string) {
+  if (assetPreloads[kind]?.href !== href) return;
+  assetPreloads[kind].controller.abort();
+  delete assetPreloads[kind];
 }
 
 /**
  * Downloads what the 3D view (then Quick Look on iOS Safari) will need for a
- * dish. Returns a cleanup that stops the USDZ download and frees its memory.
+ * dish. Returns a cleanup that stops the downloads and frees their memory.
  */
 export function preloadDishModel(
   dish: Parameters<typeof buildDemoDish3dManifest>[0],
 ): () => void {
+  const arBrowser = classifyArBrowser(readLiveArClientSnapshot());
   const { modelSrc, usdzSrc } = selectDishAssets(
     buildDemoDish3dManifest(dish),
-    classifyArBrowser(readLiveArClientSnapshot()),
+    arBrowser,
     readClientConnection(),
   );
-  // An open viewer already downloads these files; WebKit would fetch the GLB twice.
-  if (!modelSrc || document.querySelector("model-viewer")) return () => {};
+  // An open viewer already downloads these files itself.
+  if (!modelSrc || openViewers > 0) return () => {};
 
-  let cancelled = false;
-  const loadQuickLookFile = () => {
-    if (!cancelled && usdzSrc) void loadUsdz(usdzSrc).catch(() => {});
-  };
   void ensureModelViewerLoaded().catch(() => {});
-  // Same request mode as the viewer's own fetch, so the browser reuses it.
-  const link = document.createElement("link");
-  link.rel = "preload";
-  link.as = "fetch";
-  link.crossOrigin = "anonymous";
-  link.href = modelSrc;
-  link.onload = loadQuickLookFile;
-  link.onerror = loadQuickLookFile;
-  document.head.append(link);
+
+  if (deviceForSelection(arBrowser) === "android") {
+    // Scene Viewer needs the real URL, so the viewer cannot use a blob. Same
+    // request mode as the viewer's own fetch, so Chromium reuses this one.
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "fetch";
+    link.crossOrigin = "anonymous";
+    link.href = modelSrc;
+    document.head.append(link);
+    return () => link.remove();
+  }
+
+  // WebKit downloads same-origin and redirected preload links a second time.
+  let cancelled = false;
+  void loadAsset("glb", modelSrc)
+    .catch(() => {})
+    .then(() => {
+      if (!cancelled && usdzSrc) return loadAsset("usdz", usdzSrc);
+    })
+    .catch(() => {});
 
   return () => {
     cancelled = true;
-    link.remove();
-    if (usdzSrc && usdzPreload?.href === usdzSrc) {
-      usdzPreload.controller.abort();
-      usdzPreload = null;
-    }
+    dropAsset("glb", modelSrc);
+    if (usdzSrc) dropAsset("usdz", usdzSrc);
   };
+}
+
+/** Source for the viewer: the page's own download when there is one. */
+function useViewerSrc(modelSrc: string, isRetry: boolean): string {
+  const [preload] = useState(() => assetPreloads.glb);
+  const [preloadedSrc, setPreloadedSrc] = useState("");
+  const shared = !isRetry && preload?.href === modelSrc ? preload : undefined;
+
+  useEffect(() => {
+    openViewers += 1;
+    return () => {
+      openViewers -= 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!shared) return undefined;
+    let cancelled = false;
+    let objectUrl = "";
+    void shared.blob.then(
+      (blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setPreloadedSrc(objectUrl);
+      },
+      () => {
+        if (!cancelled) setPreloadedSrc(shared.href);
+      },
+    );
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [shared]);
+
+  return shared ? preloadedSrc : modelSrc;
 }
 
 function IosQuickLookArLink({
@@ -658,7 +710,7 @@ function IosQuickLookArLink({
     if (!preload) return undefined;
     let cancelled = false;
     let objectUrl = "";
-    void loadUsdz(href).then(
+    void loadAsset("usdz", href).then(
       (blob) => {
         if (cancelled) return;
         objectUrl = URL.createObjectURL(blob);
@@ -848,6 +900,7 @@ export function DishModelViewer({
     effectiveConnection,
     prefersReducedMotion,
   );
+  const viewerSrc = useViewerSrc(modelSrc, modelAttempt > 0);
   const hasModel = Boolean(modelSrc);
   const shouldConfirmSlowNetwork =
     modelSelection.requiresConfirmation && !slowNetworkConfirmed;
@@ -1322,7 +1375,7 @@ export function DishModelViewer({
                 <model-viewer
                   key={`${modelSrc}-${modelAttempt}`}
                   ref={bindModelViewerRef}
-                  src={modelSrc}
+                  src={viewerSrc || undefined}
                   {...(iosSrc ? { "ios-src": iosSrc } : {})}
                   alt={copy.modelAlt(dish.name)}
                   aria-describedby={quietChrome ? undefined : helpId}

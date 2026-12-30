@@ -153,6 +153,7 @@ test.describe("AR fallback resilience", () => {
   });
 
   test("a 3D view opened before the preload starts is not downloaded twice", async ({ page }) => {
+    const requests = collectModelAssetRequests(page);
     // Holds the preload timer so that the viewer always opens first.
     await page.addInitScript(() => {
       const original = window.setTimeout;
@@ -166,8 +167,7 @@ test.describe("AR fallback resilience", () => {
     await open3dViewer(page);
     await page.evaluate(() => (window as unknown as { startDishPreload: () => void }).startDishPreload());
     await page.waitForTimeout(1_000);
-    // WebKit does not merge a preload with a fetch that is already running.
-    await expect(page.locator('link[rel="preload"][as="fetch"][href$=".glb"]')).toHaveCount(0);
+    expect(requests.filter((url) => new URL(url).pathname.endsWith(".glb"))).toHaveLength(1);
   });
 
   test("a metered connection does not preload the GLB", async ({ page }) => {

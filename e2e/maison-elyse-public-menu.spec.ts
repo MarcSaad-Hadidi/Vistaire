@@ -380,6 +380,12 @@ test.describe("Maison Elyse public QR menu", () => {
     await expectNoHorizontalOverflow(page);
 
     await page.waitForLoadState("load");
+    const glbRequests = () => modelRequests.filter((url) => {
+      const pathname = new URL(url).pathname;
+      return pathname.endsWith(".glb") || /\/model\/glb(?:\/|$)/i.test(pathname);
+    });
+    // The dish page starts the download and the 3D view reuses it, on WebKit too.
+    await expect.poll(() => glbRequests().length).toBe(1);
     await page.getByRole("button", { exact: true, name: "Voir en 3D" }).click();
     await expect(page.locator("model-viewer")).toHaveCount(1, {
       timeout: MODEL_VIEWER_INIT_ASSERTION_TIMEOUT_MS
@@ -388,12 +394,7 @@ test.describe("Maison Elyse public QR menu", () => {
       timeout: MODEL_VIEWER_LOAD_ASSERTION_TIMEOUT_MS
     });
     await expect(page.locator('a[rel="ar"]')).toBeVisible();
-    await expect.poll(() =>
-      modelRequests.some((url) => {
-        const pathname = new URL(url).pathname;
-        return pathname.endsWith(".glb") || /\/model\/glb(?:\/|$)/i.test(pathname);
-      })
-    ).toBe(true);
+    expect(glbRequests()).toHaveLength(1);
     health.expectClean();
   });
 
