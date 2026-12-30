@@ -1057,8 +1057,9 @@ lighten.build = build
 lighten.render = lambda candidate, *_: ([int(candidate.stem.split("-")[1])] * len(lighten.VIEWS), None)
 lighten.similarity = lambda _, step: 1.0 if step >= 10 else 0.5
 lighten.read_surface = lambda: None
-lighten.new_colors = lambda _, step: np.full(99, step in (10, 15, 20) and not protected)
-for spots, step in (([], 11), ([(0, 0, 0)], 10)):
+# A dish with tiny cracks of its own keeps a few marked pixels whatever is protected.
+lighten.new_colors = lambda _, step: np.arange(99) < (own if protected or step not in (10, 15, 20) else 99)
+for spots, own, step in (([], 0, 11), ([(0, 0, 0)], 0, 10), ([(0, 0, 0)], 20, 10)):
     lighten.broken_spots = lambda *_: spots
     result = lighten.lighten_geometry(source, [0] * len(lighten.VIEWS), None, folder)
     assert result[1]["ratio"] == lighten.RATIOS[step], result[1]

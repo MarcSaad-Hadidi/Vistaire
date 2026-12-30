@@ -43,8 +43,10 @@ VIEW_ANGLE = 50
 MIN_VIEW_SIMILARITY = 0.99
 MIN_CLOSE_UP_SIMILARITY = 0.965
 # Pixels of a color the source does not have nearby: cracks and slivers, which similarity averages away.
-# Faint slivers were still visible at 20.
-MAX_NEW_COLOR_PIXELS = 15
+# Faint slivers were still visible at 20. A dish with tiny cracks of its own reaches 20 to 31 without any
+# simplification, as scattered pixels: accepted once the repairs are used up.
+CLEAN_NEW_COLOR_PIXELS = 15
+MAX_NEW_COLOR_PIXELS = 35
 # Candidates to build for one share of the triangles, each protecting what broke in the previous ones.
 REPAIRS = 4
 # Border vertices closer than this share of the largest side are one seam (0.26 mm on a plate).
@@ -427,11 +429,11 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
     prepared = prepare(source, workspace)
 
     def attempt(step: int, spots):
-        """Returns (looks similar, is clean, broken spots, result) for one share of the triangles."""
+        """Returns (looks similar, new color pixels, broken spots, result) for one share of the triangles."""
         candidate = workspace / f"candidate-{step}{source.suffix}"
         before, after = build(prepared, candidate, RATIOS[step], spots)
         if before == 0:
-            return False, False, [], None
+            return False, 0, [], None
         images, _ = render(candidate, workspace, frame)
         scores = compare(similarity, reference, images)
         similar = all(score >= MIN_VIEW_SIMILARITY for score in scores[:FAR_VIEWS]) and all(
@@ -439,7 +441,6 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
         )
         marks = compare(new_colors, reference, images)
         counts = [int(marked.sum()) for marked in marks]
-        clean = max(counts) <= MAX_NEW_COLOR_PIXELS
         metrics = {
             "ratio": RATIOS[step],
             "trianglesBefore": before,
@@ -447,7 +448,8 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
             "similarity": [round(score, 4) for score in scores],
             "newColorPixels": counts,
         }
-        return similar, clean, broken_spots(marks, frame, surface) if similar and not clean else [], (candidate, metrics)
+        broken = broken_spots(marks, frame, surface) if similar and max(counts) > CLEAN_NEW_COLOR_PIXELS else []
+        return similar, max(counts), broken, (candidate, metrics)
 
     # Similarity grows with the triangles, so halving finds its limit. What breaks there is then protected.
     tried = {}
@@ -459,9 +461,9 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
     first = bisect_left(range(len(RATIOS)), True, key=is_similar)
     spots = []
     for step in range(first, len(RATIOS)):
-        for _ in range(REPAIRS):
-            similar, clean, broken, result = (step == first and tried.pop(step, None)) or attempt(step, spots)
-            if similar and clean:
+        for limit in [CLEAN_NEW_COLOR_PIXELS] * (REPAIRS - 1) + [MAX_NEW_COLOR_PIXELS]:
+            similar, pixels, broken, result = (step == first and tried.pop(step, None)) or attempt(step, spots)
+            if similar and pixels <= limit:
                 return result if result[0].stat().st_size < source.stat().st_size else None
             if not broken:
                 break
