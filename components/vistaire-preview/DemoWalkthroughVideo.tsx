@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function DemoWalkthroughVideo({
@@ -159,7 +160,7 @@ export function DemoWalkthroughVideo({
             if (video) void video.play().catch(() => setPlaybackBlocked(true));
           }}
         >
-          <span aria-hidden="true">{"▶︎"}</span> {playLabel}
+          <Play aria-hidden="true" fill="currentColor" size="0.9em" /> {playLabel}
         </button>
       )}
     </div>

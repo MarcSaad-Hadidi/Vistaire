@@ -20,6 +20,7 @@ import {
 import { SaugeNoireBotanical } from "./SaugeNoireBotanical";
 import { useSaugeNoirePhysicalPageMedia } from "./SaugeNoirePageMediaContext";
 import styles from "./SaugeNoireBookMenu.module.css";
+import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
 
 export type SaugeNoirePageCopy = {
   tagline: string;
@@ -662,9 +663,13 @@ export function EndingPage({
   headingLevel = 1,
   interactive = true,
   onRestart,
+  reviewLocale,
+  reviewMenu,
   showGoogleReview = true
 }: {
   copy: SaugeNoirePageCopy;
+  reviewLocale?: string;
+  reviewMenu?: PublicMenu;
   headingLevel?: 1 | 2;
   interactive?: boolean;
   onRestart: () => void;
@@ -684,7 +689,25 @@ export function EndingPage({
       <Rule />
       <p className={styles.endingCity} data-sauge-static-element="city">Montréal, Québec</p>
       <span className={styles.coverDot} aria-hidden="true" data-sauge-static-element="dot" />
-      {showGoogleReview ? (
+      {showGoogleReview && interactive && reviewMenu ? (
+        <GoogleReviewButton
+          className={styles.googleReviewCta}
+          demo
+          locale={reviewLocale}
+          menu={reviewMenu}
+          variant="custom"
+        >
+          <span className={styles.googleReviewBrand}>
+            <span className={styles.googleReviewMark} aria-hidden="true">G</span>
+            <span dir="auto">{copy.googleReview}</span>
+          </span>
+          <span className={styles.googleReviewArrow} aria-hidden="true">
+            <svg viewBox="0 0 20 20" focusable="false">
+              <path d="M4 16 16 4M8 4h8v8" />
+            </svg>
+          </span>
+        </GoogleReviewButton>
+      ) : showGoogleReview ? (
         <button
           type="button"
           className={styles.googleReviewCta}

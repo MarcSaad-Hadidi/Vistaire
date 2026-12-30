@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { LandingCopy } from "@/lib/landing/landingCopy";
@@ -53,7 +54,7 @@ export function LandingExperienceSection({
                   <span className={styles.cardLink}>
                     {copy.cta}
                     <span aria-hidden="true" className={styles.linkArrow}>
-                      {"↗︎"}
+                      <ArrowUpRight size="1em" strokeWidth={2.2} />
                     </span>
                   </span>
                 </div>

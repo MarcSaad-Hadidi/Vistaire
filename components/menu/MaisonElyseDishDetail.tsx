@@ -1,5 +1,7 @@
 "use client";
 
+import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
+import { getDemoRestaurantId } from "@/lib/maisonElyseIdentity";
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
 
 import dynamic from "next/dynamic";
@@ -653,6 +655,15 @@ export function MaisonElyseDishDetail({
                 <p>{houseNote}</p>
               </section>
             ) : null}
+
+            <GoogleReviewButton
+              demo={menu.restaurantId === getDemoRestaurantId()}
+              dishName={dishName}
+              dishSlug={dish.slug}
+              locale={locale}
+              menu={menu}
+              variant="dish"
+            />
           </div>
         </section>
       </article>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PrivacyUtilityBar } from "@/components/privacy/PrivacyUtilityBar";
 import { PublicFooterNavigation } from "@/components/vistaire-preview/PublicFooterNavigation";
 import { getLocalizedPath } from "@/lib/i18n";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, getVistaireSocialProfiles } from "@/lib/seo";
@@ -25,6 +26,10 @@ export function CinematicFooter({ locale, id }: { locale: "fr" | "en"; id: strin
           {getVistaireSocialProfiles().map((profile) => (
             <a href={profile.url} key={profile.url} target="_blank" rel="me noopener noreferrer">{profile.label}</a>
           ))}
+        </div>
+        <div data-footer-legal>
+          <span className="eyebrow">{locale === "en" ? "Legal" : "Légal"}</span>
+          <PrivacyUtilityBar className="footer-legal" locale={locale} variant="footer" />
         </div>
       </div>
       <div className="footer-bottom">

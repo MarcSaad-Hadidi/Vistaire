@@ -13,6 +13,8 @@ import {
   useRef,
   useState
 } from "react";
+import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
+import { getDemoRestaurantId } from "@/lib/maisonElyseIdentity";
 import { GoogleReviewCard } from "@/components/menu/GoogleReviewCard";
 import { trackPublicMenuEvent } from "@/lib/analytics/client";
 import {
@@ -1502,6 +1504,7 @@ export function MaisonElyseQrMenu({
 
     return (
       <GoogleReviewCard
+        demo={activeMenu.restaurantId === getDemoRestaurantId()}
         googleReview={activeMenu.googleReview}
         locale={activeLocale}
         localizedUiCopy={activeMenu.localizedUiCopy}
@@ -1809,6 +1812,15 @@ export function MaisonElyseQrMenu({
               >
                 {copy.bottomFilter}
               </button>
+              {showGoogleReview ? (
+                <GoogleReviewButton
+                  demo={activeMenu.restaurantId === getDemoRestaurantId()}
+                  locale={activeLocale}
+                  menu={activeMenu}
+                  prompt={displayMode === "public"}
+                  variant="bar"
+                />
+              ) : null}
             </nav>
 
         </section>

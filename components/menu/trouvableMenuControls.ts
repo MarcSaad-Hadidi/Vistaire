@@ -70,7 +70,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Aperçu : {count} avis",
     ratingLabel: "{rating}/5 sur Google",
     reviewCountLabel: "{count} avis Google",
-    text: "Partagez votre avis directement sur Google. Cela ne prend qu'une minute.",
+    text: "S'ouvre directement sur la page d'avis Google.",
     title: "Votre expérience compte"
   },
   en: {
@@ -84,7 +84,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Preview: {count} reviews",
     ratingLabel: "{rating}/5 on Google",
     reviewCountLabel: "{count} Google reviews",
-    text: "Share your experience directly on Google. It only takes a minute.",
+    text: "Opens straight to the Google review page.",
     title: "Your experience matters"
   },
   es: {
@@ -98,7 +98,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Vista previa: {count} reseñas",
     ratingLabel: "{rating}/5 en Google",
     reviewCountLabel: "{count} reseñas de Google",
-    text: "Comparte tu opinión directamente en Google. Solo toma un minuto.",
+    text: "Se abre directamente en la página de reseñas de Google.",
     title: "Tu experiencia cuenta"
   },
   it: {
@@ -112,7 +112,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Anteprima: {count} recensioni",
     ratingLabel: "{rating}/5 su Google",
     reviewCountLabel: "{count} recensioni Google",
-    text: "Condividi la tua esperienza direttamente su Google. Ci vuole solo un minuto.",
+    text: "Si apre direttamente sulla pagina recensioni di Google.",
     title: "La tua esperienza conta"
   },
   de: {
@@ -126,7 +126,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Vorschau: {count} Bewertungen",
     ratingLabel: "{rating}/5 bei Google",
     reviewCountLabel: "{count} Google-Bewertungen",
-    text: "Teilen Sie Ihre Erfahrung direkt auf Google. Es dauert nur eine Minute.",
+    text: "Öffnet direkt die Google-Bewertungsseite.",
     title: "Ihre Erfahrung zählt"
   },
   el: {
@@ -140,7 +140,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "Προεπισκόπηση: {count} αξιολογήσεις",
     ratingLabel: "{rating}/5 στο Google",
     reviewCountLabel: "{count} αξιολογήσεις Google",
-    text: "Μοιραστείτε την εμπειρία σας απευθείας στο Google. Χρειάζεται μόνο ένα λεπτό.",
+    text: "Ανοίγει απευθείας τη σελίδα αξιολογήσεων Google.",
     title: "Η εμπειρία σας μετράει"
   },
   ar: {
@@ -154,7 +154,7 @@ const TROUVABLE_GOOGLE_REVIEW_COPY = {
     presentationReviewCountLabel: "معاينة: {count} تقييم",
     ratingLabel: "{rating}/5 على Google",
     reviewCountLabel: "{count} تقييم Google",
-    text: "شارك تجربتك مباشرة على Google. لا يستغرق الأمر سوى دقيقة واحدة.",
+    text: "يفتح صفحة تقييمات Google مباشرة.",
     title: "تجربتك مهمة"
   }
 } as const;

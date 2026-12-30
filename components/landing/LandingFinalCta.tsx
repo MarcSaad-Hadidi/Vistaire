@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { LandingCopy } from "@/lib/landing/landingCopy";
 import styles from "./VistaireLanding.module.css";
@@ -22,7 +23,7 @@ export function LandingFinalCta({
         <Link className={styles.primaryButton} href={appointmentHref} prefetch={false}>
           {copy.cta}
           <span aria-hidden="true" className={styles.linkArrow}>
-            {"↗︎"}
+            <ArrowUpRight size="1em" strokeWidth={2.2} />
           </span>
         </Link>
       </div>

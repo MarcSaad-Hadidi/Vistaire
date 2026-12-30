@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { LandingCopy } from "@/lib/landing/landingCopy";
@@ -35,7 +36,7 @@ export function LandingOwnerSection({
           >
             {copy.cta}
             <span aria-hidden="true" className={styles.linkArrow}>
-              {"↗︎"}
+              <ArrowUpRight size="1em" strokeWidth={2.2} />
             </span>
           </Link>
         </header>

@@ -1543,8 +1543,17 @@
   grid-row: 3;
   align-self: start;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px;
+}
+/* Legal links sit in their own footer column, laid out like the other link lists. */
+:where([data-immersive-vistaire]) .footer-grid .footer-legal {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+:where([data-immersive-vistaire]) .footer-grid .footer-legal button {
+  min-height: 0;
 }
 :where([data-immersive-vistaire]) .footer .scene-focus {
   grid-column: 2;

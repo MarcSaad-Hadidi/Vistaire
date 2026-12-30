@@ -7,11 +7,14 @@ import {
   type PublicMenu
 } from "@/lib/menu/publicMenuCore";
 import { normalizePublicMenuLocale } from "@/lib/menu/publicMenuSettings";
+import { GoogleReviewButton } from "./GoogleReviewButton";
 import { trackGoogleReviewClick } from "./googleReviewTracking";
 import { resolveTrouvableCopy } from "./trouvableMenuControls";
 import styles from "./GoogleReviewCard.module.css";
 
 type GoogleReviewCardProps = {
+  /** Showcase menu without a Google link: the button explains itself instead. */
+  demo?: boolean;
   dishSlug?: string;
   googleReview: GoogleReviewConfig;
   locale?: string;
@@ -65,6 +68,7 @@ function getTextDirection(locale: string): "ltr" | "rtl" {
 }
 
 export function GoogleReviewCard({
+  demo = false,
   dishSlug,
   googleReview,
   locale = "fr",
@@ -82,7 +86,9 @@ export function GoogleReviewCard({
   const cta = getGoogleReviewCta(normalizedGoogleReview);
   const isPresentationOnly =
     normalizedGoogleReview.enabled && normalizedGoogleReview.presentationOnly === true;
-  if (!cta && !isPresentationOnly) return null;
+  // Demo menus have no real Google link: the button explains what it does instead.
+  const isDemo = !cta && (demo || source === "demo" || isPresentationOnly);
+  if (!cta && !isPresentationOnly && !isDemo) return null;
 
   const cleanRestaurantName = cta
     ? restaurantName.trim() || copy.fallbackRestaurant
@@ -130,7 +136,7 @@ export function GoogleReviewCard({
     >
       <div className={styles.googleReviewCopy} dir={textDirection}>
         <h2 id="google-review-title">{copy.title}</h2>
-        {cta ? (
+        {cta || isDemo ? (
           <p>
             {renderGoogleReviewTemplate(copy.text, {
               restaurantName: cleanRestaurantName
@@ -160,6 +166,24 @@ export function GoogleReviewCard({
           <span dir={textDirection}>{copy.action}</span>
           <span className={styles.srOnly}>{copy.opensInNewTab}</span>
         </a>
+      ) : isDemo ? (
+        <GoogleReviewButton
+          className={styles.googleReviewAction}
+          demo={isDemo}
+          dishSlug={dishSlug}
+          locale={resolvedLocale}
+          menu={{
+            googleReview: normalizedGoogleReview,
+            localizedUiCopy: localizedUiCopy as PublicMenu["localizedUiCopy"],
+            menuId,
+            name: restaurantName,
+            restaurantId,
+            source
+          }}
+          variant="custom"
+        >
+          <span dir={textDirection}>{copy.action}</span>
+        </GoogleReviewButton>
       ) : null}
 
       {cta && showNote ? (

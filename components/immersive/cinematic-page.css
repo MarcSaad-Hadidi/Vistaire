@@ -331,6 +331,10 @@ html[lang^="en"] :is(.cinematic-preloader, .cinematic-cue) span[lang="fr"] {
 :where(.cinematic-page[data-immersive-vistaire]) .cinematic-footer .footer-bottom {
   padding-inline: var(--pad);
 }
+/* Keep source order (copyright last): the landing's phone grid rows do not apply here. */
+:where(.cinematic-page[data-immersive-vistaire]) .cinematic-footer > * {
+  grid-row: auto;
+}
 @media (max-width: 767.98px) {
   :where(.cinematic-page[data-immersive-vistaire]) .cinematic-faq { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   /* Phones read each row as a stacked card: the whole table, no sideways scroll. */

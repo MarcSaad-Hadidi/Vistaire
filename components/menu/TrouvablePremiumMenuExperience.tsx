@@ -47,6 +47,8 @@ import {
 } from "@/lib/menu/arBrowserHandoff";
 import { arFallbackUiMode } from "@/lib/ar/arExperience";
 import { TrouvableCategoryIcon } from "./TrouvableCategoryIcon";
+import { GoogleReviewButton } from "./GoogleReviewButton";
+import { ArrowLeftRight, ChevronLeft, ChevronRight, Sun } from "lucide-react";
 import { GoogleReviewCard } from "./GoogleReviewCard";
 import { PremiumDishDetailsSheet } from "./PremiumDishDetailsSheet";
 import {
@@ -1930,7 +1932,7 @@ export function TrouvablePremiumMenuExperience({
                 aria-label={copy.previousDish}
                 onClick={() => selectAdjacentDish(-1)}
               >
-                ‹
+                <ChevronLeft aria-hidden="true" size="0.75em" strokeWidth={2.4} />
               </button>
               <button
                 type="button"
@@ -1938,7 +1940,7 @@ export function TrouvablePremiumMenuExperience({
                 aria-label={copy.nextDish}
                 onClick={() => selectAdjacentDish(1)}
               >
-                ›
+                <ChevronRight aria-hidden="true" size="0.75em" strokeWidth={2.4} />
               </button>
             </>
           ) : null}
@@ -2025,6 +2027,13 @@ export function TrouvablePremiumMenuExperience({
                 showArAssetHelp={showArAssetHelp}
               />
             ) : null}
+            <GoogleReviewButton
+              dishName={selectedDish.name}
+              dishSlug={selectedDish.slug}
+              locale={selectedLocale}
+              menu={menu}
+              variant="dish"
+            />
           </TrouvableDishDetailSurface>
         </article>
       </div>
@@ -2170,8 +2179,15 @@ export function TrouvablePremiumMenuExperience({
             disabled={!canChangeTheme}
             onClick={toggleTheme}
           >
-            {selectedTheme === "dark" ? "◐" : "☀"}
+            {selectedTheme === "dark" ? "◐" : <Sun aria-hidden="true" size="1em" strokeWidth={2.2} />}
           </button>
+          <GoogleReviewButton
+            className={styles.reviewEntry}
+            locale={selectedLocale}
+            menu={menu}
+            prompt={displayMode === "public"}
+            variant="bar"
+          />
           <button
             ref={selectionButtonRef}
             type="button"
@@ -2215,7 +2231,7 @@ export function TrouvablePremiumMenuExperience({
           <span>{copy.categories}</span>
           <span className={styles.swipeHint} aria-label={copy.swipeAria}>
             <span>{copy.swipeLabel}</span>
-            <span aria-hidden="true">↔</span>
+            <ArrowLeftRight aria-hidden="true" size="1em" strokeWidth={2.2} />
           </span>
         </div>
         <nav
