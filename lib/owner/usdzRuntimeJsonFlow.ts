@@ -1,4 +1,4 @@
-import { storageBucket } from "../storage/backend.ts";
+import { mirrorSignedUpload, storageBucket } from "../storage/backend.ts";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -777,6 +777,8 @@ export async function completeUsdzRuntimeSignedUpload(args: {
     if (actualRuntimeSha256 !== args.input.runtimeSha256) {
       throw new Error("SHA-256 runtime Storage invalide.");
     }
+    await mirrorSignedUpload(args.adminClient.storage, MODEL_BUCKET, args.input.runtimeStoragePath, runtimeBytes, "model/vnd.usdz+zip");
+    await mirrorSignedUpload(args.adminClient.storage, MODEL_BUCKET, args.input.reportStoragePath, reportBytes, "application/json");
     const parsedReport = JSON.parse(reportBytes.toString("utf8")) as unknown;
     const validatedReport = validateUsdzWorkerV3Report(parsedReport, {
       runtimeSha256: args.input.runtimeSha256,

@@ -19,6 +19,7 @@ import {
   trackPublicMenuEvent
 } from "@/lib/analytics/client";
 import type { DishModelViewerProps } from "@/components/dish/DishModelViewer";
+import { useDishModelPreload } from "@/components/dish/useDishModelPreload";
 import { isSafe3dAssetUrl } from "@/lib/dish3dManifest";
 import type { Locale } from "@/lib/i18n";
 import type { MenuUiConfig } from "@/lib/menu/menuUiConfig";
@@ -179,6 +180,7 @@ export function PublicDishDetailExperience({
     hasAr: hasDisplayAr
   });
   const showPublicModelActions = mode === "public" && hasPublic3dAsset;
+  useDishModelPreload(showPublicModelActions ? dish : null);
   const showBuilderModelStatus =
     mode === "builder-preview" && (hasBuilder3dStatus || hasBuilderArStatus);
   const publicModelButtonLabel = showModelViewer ? "Masquer la 3D" : "Voir en 3D";

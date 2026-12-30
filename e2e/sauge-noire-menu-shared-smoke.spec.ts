@@ -105,13 +105,13 @@ test.describe("shared public menu smoke · one Chromium fixture", { tag: '@criti
   // The runner explicitly selects the complete static Maison demo fixture,
   // whose analytics uses the configured demo restaurant and sentinel menu.
   // Sauge and Trouvable below exercise relational production-context fixtures.
-  test("generic demo navigates menu → dish → menu without early 3D requests", async ({ page }) => {
+  test("generic demo navigates menu → dish → menu without early AR requests", async ({ page }) => {
     const expectHealthy = installHealthChecks(page);
     const telemetry = await interceptTelemetry(page);
     const modelRequests: string[] = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
-      // The discovery page owns a 3D room; dish/AR assets still require intent.
+      // The discovery page owns a 3D room; the menu itself never loads dish assets.
       if (/\.(?:glb|usdz)(?:$|[?#])/i.test(url.pathname)
         && !url.pathname.startsWith('/immersive-assets/')) modelRequests.push(request.url());
     });
@@ -129,6 +129,7 @@ test.describe("shared public menu smoke · one Chromium fixture", { tag: '@criti
     for (const eventName of ["menu_opened", "menu_list_viewed", "dish_visible"]) {
       await expectTelemetryEvent(telemetry, eventName, "11111111-1111-4111-8111-111111111112", "22222222-2222-2222-2222-222222222222");
     }
+    expect(modelRequests).toEqual([]);
     await dish.click();
     await expect(page).toHaveURL(/\/menu\/maison-elyse\/dishes\//);
     await expect(page.getByRole("heading", { level: 1, name: /Ravioles/i })).toBeVisible({ timeout: 15_000 });
@@ -141,7 +142,8 @@ test.describe("shared public menu smoke · one Chromium fixture", { tag: '@criti
     await expect(page.getByRole("heading", { name: "LA CARTE" })).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await expectMenuTelemetry(telemetry, "11111111-1111-4111-8111-111111111112", "22222222-2222-2222-2222-222222222222", "demo");
-    expect(modelRequests).toEqual([]);
+    // The dish page preloads its GLB; only iOS Safari also preloads the USDZ.
+    expect(modelRequests.filter((url) => new URL(url).pathname.endsWith(".usdz"))).toEqual([]);
     expectHealthy();
   });
 

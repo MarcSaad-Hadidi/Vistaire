@@ -94,3 +94,28 @@ test("R2 reports partial delete failures and missing objects while preserving Su
   delete process.env.R2_S3_SECRET_ACCESS_KEY;
   assert.equal((await bucket.upload("dish", Buffer.from("x"))).error.statusCode, 503);
 });
+
+test("R2 writes keep the Supabase fallback copy in sync without depending on it", async (t) => {
+  await fixture(t);
+  const calls = [];
+  let mirrorError = null;
+  const supabase = {
+    from: (bucket) => ({
+      upload: async (path, body, options) => {
+        calls.push(["upload", bucket, path, Buffer.from(body).toString(), options.upsert, options.contentType]);
+        return { data: null, error: mirrorError };
+      }
+    })
+  };
+  const bucket = storageBucket(supabase, "vistaire-media");
+  assert.equal((await bucket.upload("dish", Buffer.from("v1"), { contentType: "image/webp" })).error, null);
+  assert.deepEqual(calls.pop(), ["upload", "vistaire-media", "dish", "v1", true, "image/webp"]);
+
+  // A refused R2 write must not reach the copy.
+  assert.equal((await bucket.upload("dish", Buffer.from("v2"))).error.statusCode, 412);
+  assert.equal(calls.length, 0);
+
+  mirrorError = { message: "quota exceeded" };
+  t.mock.method(console, "error", () => {});
+  assert.equal((await bucket.upload("other", Buffer.from("v1"))).error, null);
+});

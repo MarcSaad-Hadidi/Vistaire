@@ -9,14 +9,17 @@ import type {
   ArFallbackReason,
   DishModelViewerProps
 } from "@/components/dish/DishModelViewer";
+import { sitePhotoFallback } from "@/components/menu/dishPhoto";
+import { useDishModelPreload } from "@/components/dish/useDishModelPreload";
 import {
   getPublicMenuAnalyticsContext,
   type PublicMenuAnalyticsContext
 } from "@/lib/analytics/client";
 import type { ArHandoffPlatform } from "@/lib/menu/arBrowserHandoff";
-import type {
-  PublicMenu,
-  PublicMenuDish
+import {
+  getPublicDishImageUrl,
+  type PublicMenu,
+  type PublicMenuDish
 } from "@/lib/menu/publicMenuCore";
 import { AllergenWarning } from "./AllergenDisclosure";
 import { PremiumDishCardOptionTags } from "./PremiumDishTags";
@@ -305,6 +308,7 @@ export function TrouvableDishDetailSurface({
   titleId
 }: TrouvableDishDetailSurfaceProps) {
   const Heading = headingLevel;
+  useDishModelPreload(hasModel ? dish : null);
 
   return (
     <>
@@ -315,7 +319,12 @@ export function TrouvableDishDetailSurface({
       >
         {dish.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img alt="" loading="lazy" src={dish.imageUrl} />
+          <img
+            alt=""
+            loading="lazy"
+            src={getPublicDishImageUrl(dish, "display")}
+            {...sitePhotoFallback(dish)}
+          />
         ) : (
           <span>{menuName.slice(0, 1)}</span>
         )}
