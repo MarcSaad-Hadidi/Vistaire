@@ -36,7 +36,8 @@ async function expectNoEarlyImmersiveLoad(page: Page, requests: string[]) {
   await expect(page.locator("model-viewer")).toHaveCount(0);
   await expect(page.locator('a[rel="ar"][href$=".usdz"]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Afficher devant moi" })).toHaveCount(0);
-  expect(requests).toEqual([]);
+  // A dish page only preloads the GLB, plus the USDZ on iOS Safari.
+  expect(requests.filter((url) => !new URL(url).pathname.endsWith(".glb"))).toEqual([]);
 }
 
 async function openMaisonDishPage(page: Page) {
@@ -72,6 +73,18 @@ async function open3dViewer(page: Page) {
   await expect(page.locator("model-viewer")).toHaveCount(1, { timeout: 20_000 });
 }
 
+// Quick Look only exists on Apple devices: record the href instead of navigating.
+async function recordQuickLookOpens(page: Page) {
+  await page.evaluate(() => {
+    window.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest?.('a[rel="ar"]');
+      if (!link || event.defaultPrevented) return;
+      event.preventDefault();
+      link.setAttribute("data-opened-href", link.getAttribute("href") ?? "");
+    });
+  });
+}
+
 test.describe("AR browser handoff", () => {
   test.describe.configure({ timeout: 90_000 });
   test("Brave iOS does not expose Quick Look or fetch USDZ before 3D intent", async ({
@@ -96,30 +109,73 @@ test.describe("AR browser handoff", () => {
 
 test.describe("AR fallback resilience", () => {
   test.describe.configure({ timeout: 90_000 });
-  test("iOS Safari does not preload GLB or USDZ before explicit 3D intent", async ({
+  test("iOS Safari preloads the GLB then the USDZ on the dish page", async ({
     page
   }) => {
     const requests = collectModelAssetRequests(page);
+    let releaseUsdz = () => {};
+    const usdzReleased = new Promise<void>((resolve) => { releaseUsdz = resolve; });
+    await page.route("**/*.usdz", async (route) => {
+      await usdzReleased;
+      await route.continue();
+    });
 
     await simulateIosBrowser(page, IOS_SAFARI_UA);
     await page.setViewportSize({ width: 390, height: 844 });
     await openMaisonDishPage(page);
 
-    await expectNoEarlyImmersiveLoad(page, requests);
+    const glbRequests = () => requests.filter((url) => {
+      const pathname = new URL(url).pathname;
+      return pathname.endsWith(".glb") && pathname.includes("homard-bisque");
+    });
+    const usdzRequests = () => requests.filter((url) => new URL(url).pathname.endsWith(".usdz"));
+    await expect.poll(() => glbRequests().length).toBe(1);
+    await expect.poll(() => usdzRequests().length).toBe(1);
+    await expect(page.locator("model-viewer")).toHaveCount(0);
     await open3dViewer(page);
-    await expect
-      .poll(() =>
-        requests.some((url) => {
-          const pathname = new URL(url).pathname;
-          return pathname.endsWith(".glb") && pathname.includes("homard-bisque");
-        })
-      )
-      .toBe(true);
-    await expect(page.locator('a[rel="ar"]')).toHaveAttribute(
+    // A tap waits for the USDZ download that the dish page started.
+    const arLink = page.locator('a[rel="ar"]');
+    await expect(arLink).toHaveAttribute(
       "href", "/models/demo/ar-lite/homard-bisque-ios-quicklook-meshy.usdz",
       { timeout: 20_000 }
     );
-    expect(requests.some((url) => new URL(url).pathname.endsWith(".usdz"))).toBe(false);
+    await recordQuickLookOpens(page);
+    await arLink.click();
+    await expect(arLink).toHaveAttribute("aria-busy", "true");
+    await expect(arLink).not.toHaveAttribute("data-opened-href");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    releaseUsdz();
+    await expect(arLink).toHaveAttribute("data-opened-href", /^blob:/);
+    await expect(arLink).toHaveAttribute("aria-busy", "false");
+    // The viewer reuses both preloaded files instead of downloading them twice.
+    expect(usdzRequests()).toHaveLength(1);
+    expect(glbRequests()).toHaveLength(1);
+  });
+
+  test("a metered connection does not preload the GLB", async ({ page }) => {
+    const requests = collectModelAssetRequests(page);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "connection", { get: () => ({ saveData: true }) });
+    });
+    await openMaisonDishPage(page);
+    // Longer than the preload delay.
+    await page.waitForTimeout(3_000);
+    expect(requests).toEqual([]);
+  });
+
+  test("failed USDZ preload keeps the direct Quick Look link", async ({ page }) => {
+    await simulateIosBrowser(page, IOS_SAFARI_UA);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route("**/*.usdz", (route) => route.abort());
+    await openMaisonDishPage(page);
+    await open3dViewer(page);
+    const arLink = page.locator('a[rel="ar"]');
+    await expect(arLink).toBeVisible({ timeout: 20_000 });
+    await recordQuickLookOpens(page);
+    await arLink.click();
+    await expect(arLink).toHaveAttribute(
+      "data-opened-href", "/models/demo/ar-lite/homard-bisque-ios-quicklook-meshy.usdz"
+    );
   });
 
   test("failed GLB still keeps the dish page usable with a retry affordance", async ({

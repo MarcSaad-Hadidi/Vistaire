@@ -13,6 +13,7 @@ import type {
   DishModelViewerProps
 } from "@/components/dish/DishModelViewer";
 import { getTrouvableCopy } from "@/components/menu/trouvableMenuControls";
+import { useDishModelPreload } from "@/components/dish/useDishModelPreload";
 import { isSafe3dAssetUrl } from "@/lib/dish3dManifest";
 import {
   getAllergenDisplayGroups,
@@ -445,6 +446,9 @@ export function SaugeNoireDishSheet({
     ...targetCustomAllergens
   ].join(", ") || (targetGroups.unknownCount > 0 ? copy.confirmAllergens : copy.noAllergens);
   const targetCanOpen3d = !isPreview && hasReal3d(dish);
+  useDishModelPreload(
+    targetCanOpen3d && renderMode === "reading-surface" ? dish : null
+  );
   const naturalHeight =
     renderMode === "reading-surface" || renderMode === "route-preview";
 

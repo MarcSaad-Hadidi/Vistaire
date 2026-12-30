@@ -401,6 +401,44 @@ function deviceForSelection(
   return "desktop";
 }
 
+function selectDishAssets(
+  manifest: ReturnType<typeof buildDemoDish3dManifest>,
+  arBrowser: ReturnType<typeof classifyArBrowser>,
+  connection: ClientConnection,
+  prefersReducedMotion = false,
+) {
+  const input = {
+    manifest,
+    device: deviceForSelection(arBrowser),
+    browser: browserForSelection(arBrowser),
+    viewport: readClientViewport(),
+    connection,
+    prefersReducedMotion,
+    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
+  };
+  const modelSelection = selectImmersiveVariant({ ...input, userIntent: "view3d" });
+  const arSelection = selectImmersiveVariant({ ...input, userIntent: "ar" });
+  const androidArReady =
+    input.device === "android" &&
+    (arSelection.kind === "web" || arSelection.kind === "arLite") &&
+    Boolean(arSelection.url);
+  return {
+    modelSelection,
+    androidArReady,
+    // Scene Viewer reads the viewer's src. Keep it on the selected Android
+    // asset before the user clicks, without an async source swap during launch.
+    modelSrc: androidArReady
+      ? arSelection.url
+      : modelSelection.shouldLoadModel
+        ? modelSelection.url
+        : "",
+    usdzSrc:
+      arBrowser === "ios-safari" && arSelection.kind === "iosUsdz"
+        ? arSelection.url
+        : "",
+  };
+}
+
 function getCurrentPageUrl(): string {
   return getSafeCurrentPageUrl();
 }
@@ -530,19 +568,134 @@ function PremiumLoadingState({
   );
 }
 
+let usdzPreload: {
+  href: string;
+  controller: AbortController;
+  blob: Promise<Blob>;
+} | null = null;
+
+/** Shares one USDZ download between the dish page and its Quick Look link. */
+function loadUsdz(href: string): Promise<Blob> {
+  if (usdzPreload?.href === href) return usdzPreload.blob;
+  usdzPreload?.controller.abort();
+  const controller = new AbortController();
+  const entry = {
+    href,
+    controller,
+    blob: fetch(href, { signal: controller.signal }).then((response) => {
+      if (!response.ok) throw new Error("USDZ preload failed.");
+      return response.blob();
+    }),
+  };
+  entry.blob.catch(() => {
+    if (usdzPreload === entry) usdzPreload = null;
+  });
+  usdzPreload = entry;
+  return entry.blob;
+}
+
+/**
+ * Downloads what the 3D view (then Quick Look on iOS Safari) will need for a
+ * dish. Returns a cleanup that stops the USDZ download and frees its memory.
+ */
+export function preloadDishModel(
+  dish: Parameters<typeof buildDemoDish3dManifest>[0],
+): () => void {
+  const { modelSrc, usdzSrc } = selectDishAssets(
+    buildDemoDish3dManifest(dish),
+    classifyArBrowser(readLiveArClientSnapshot()),
+    readClientConnection(),
+  );
+  if (!modelSrc) return () => {};
+
+  let cancelled = false;
+  const loadQuickLookFile = () => {
+    if (!cancelled && usdzSrc) void loadUsdz(usdzSrc).catch(() => {});
+  };
+  void ensureModelViewerLoaded().catch(() => {});
+  // Same request mode as the viewer's own fetch, so the browser reuses it.
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "fetch";
+  link.crossOrigin = "anonymous";
+  link.href = modelSrc;
+  link.onload = loadQuickLookFile;
+  link.onerror = loadQuickLookFile;
+  document.head.append(link);
+
+  return () => {
+    cancelled = true;
+    link.remove();
+    if (usdzSrc && usdzPreload?.href === usdzSrc) {
+      usdzPreload.controller.abort();
+      usdzPreload = null;
+    }
+  };
+}
+
 function IosQuickLookArLink({
   href,
   className,
   label,
   onClick,
+  preload = false,
+  preloadingLabel = label,
 }: {
   href: string;
   className: string;
   label: string;
   onClick: () => void;
+  preload?: boolean;
+  preloadingLabel?: string;
 }) {
+  const linkRef = useRef<HTMLAnchorElement | null>(null);
+  // Empty while the USDZ downloads, then a blob URL (or href if it failed).
+  const [readyHref, setReadyHref] = useState(preload ? "" : href);
+  const [openRequested, setOpenRequested] = useState(false);
+
+  useEffect(() => {
+    if (!preload) return undefined;
+    let cancelled = false;
+    let objectUrl = "";
+    void loadUsdz(href).then(
+      (blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setReadyHref(objectUrl);
+      },
+      () => {
+        if (!cancelled) setReadyHref(href);
+      },
+    );
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [href, preload]);
+
+  useEffect(() => {
+    if (readyHref && openRequested) linkRef.current?.click();
+  }, [readyHref, openRequested]);
+
+  const isWaiting = openRequested && !readyHref;
+
   return (
-    <a href={href} rel="ar" className={className} onClick={onClick}>
+    <a
+      ref={linkRef}
+      href={readyHref || href}
+      rel="ar"
+      className={className}
+      aria-busy={isWaiting}
+      onClick={(event) => {
+        if (!readyHref) {
+          event.preventDefault();
+          setOpenRequested(true);
+          return;
+        }
+        setOpenRequested(false);
+        onClick();
+      }}
+    >
       {/* Safari Quick Look exige un enfant img/picture sur les liens rel="ar". */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -551,7 +704,9 @@ function IosQuickLookArLink({
         aria-hidden="true"
         className="pointer-events-none absolute h-px w-px opacity-0"
       />
-      <span className="whitespace-nowrap">{label}</span>
+      <span className={isWaiting ? "whitespace-normal" : "whitespace-nowrap"}>
+        {isWaiting ? preloadingLabel : label}
+      </span>
     </a>
   );
 }
@@ -677,51 +832,24 @@ export function DishModelViewer({
   const manifest = useMemo(() => buildDemoDish3dManifest(dish), [dish]);
   const iosSrc = manifest.variants.iosUsdz?.url ?? "";
   const missingIosAr = isIos && !iosSrc;
-  const selectionDevice = deviceForSelection(arBrowser);
-  const selectionBrowser = browserForSelection(arBrowser);
   const baseConnection = readClientConnection();
   const effectiveConnection = slowNetworkConfirmed
     ? { ...baseConnection, effectiveType: "4g", saveData: false }
     : baseConnection;
-  const viewport = readClientViewport();
-  const modelSelection = selectImmersiveVariant({
+  const {
+    modelSelection,
+    androidArReady,
+    modelSrc,
+    usdzSrc: directIosQuickLookHref,
+  } = selectDishAssets(
     manifest,
-    device: selectionDevice,
-    browser: selectionBrowser,
-    viewport,
-    connection: effectiveConnection,
-    userIntent: "view3d",
+    arBrowser,
+    effectiveConnection,
     prefersReducedMotion,
-    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
-  });
-  const arSelection = selectImmersiveVariant({
-    manifest,
-    device: selectionDevice,
-    browser: selectionBrowser,
-    viewport,
-    connection: effectiveConnection,
-    userIntent: "ar",
-    prefersReducedMotion,
-    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
-  });
-  const androidArReady =
-    (arSelection.kind === "web" || arSelection.kind === "arLite") &&
-    Boolean(arSelection.url);
-  // Scene Viewer reads this element's src. Keep it on the selected Android
-  // asset before the user clicks, without an async source swap during launch.
-  const modelSrc =
-    isAndroid && androidArReady
-      ? arSelection.url
-      : modelSelection.shouldLoadModel
-        ? modelSelection.url
-        : "";
+  );
   const hasModel = Boolean(modelSrc);
   const shouldConfirmSlowNetwork =
     modelSelection.requiresConfirmation && !slowNetworkConfirmed;
-  const directIosQuickLookHref =
-    arBrowser === "ios-safari" && arSelection.kind === "iosUsdz"
-      ? arSelection.url
-      : "";
   const dishHasAndroidAr =
     isSafe3dAssetUrl(
       manifest.variants.web?.url ?? "",
@@ -1237,7 +1365,10 @@ export function DishModelViewer({
                   ) : null}
                   {showIosQuickLookButton ? (
                     <IosQuickLookArLink
+                      key={directIosQuickLookHref}
                       href={directIosQuickLookHref}
+                      preload
+                      preloadingLabel={copy.loadingTitle}
                       label={copy.quickLookCta}
                       onClick={trackArIntent}
                       className="relative inline-flex min-h-11 max-w-full items-center justify-center whitespace-nowrap rounded-full border border-champagne/55 bg-champagne px-6 text-center text-sm font-semibold text-[#17100a] shadow-[0_14px_40px_rgba(0,0,0,0.34)] transition hover:bg-[#e3c785] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-[#10100e]"

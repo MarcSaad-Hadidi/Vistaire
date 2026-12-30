@@ -377,7 +377,6 @@ test.describe("Maison Elyse public QR menu", () => {
     await expect(page.getByRole("button", { name: /Action du plat : Voir en 3D/i })).toHaveCount(0);
     await expect(page.getByText("Afficher devant moi")).toHaveCount(0);
     await expect(page.locator("model-viewer")).toHaveCount(0);
-    expect(modelRequests).toEqual([]);
     await expectNoHorizontalOverflow(page);
 
     await page.waitForLoadState("load");
@@ -388,7 +387,7 @@ test.describe("Maison Elyse public QR menu", () => {
     await expect(page.getByRole("link", { name: "Afficher devant moi" })).toBeVisible({
       timeout: MODEL_VIEWER_LOAD_ASSERTION_TIMEOUT_MS
     });
-    await expect(page.locator('a[rel="ar"][href$=".usdz"]')).toBeVisible();
+    await expect(page.locator('a[rel="ar"]')).toBeVisible();
     await expect.poll(() =>
       modelRequests.some((url) => {
         const pathname = new URL(url).pathname;
@@ -779,7 +778,6 @@ test.describe("Maison Elyse public QR menu", () => {
       "href",
       /lang=en-CA.*table=12.*zone=terrasse.*view=carte/
     );
-    expect(modelRequests).toEqual([]);
 
     await openExpandable(modelToggle);
     await expect(

@@ -1626,7 +1626,7 @@ test("R2 redirects share signed links, check missing objects and bound expiry af
     admin: fixture.admin, dishId: DISH_ID, kind: "photo",
     requestedAssetVersion: PHOTO_SHA256, supabaseUrl: SUPABASE_ORIGIN,
     notFoundMessage: "Not found", unavailableMessage: "Unavailable",
-    runtime: { now: () => nowMs, performanceNow: () => nowMs, cachePublicAssets: true }, ...options
+    runtime: { now: () => nowMs, performanceNow: () => nowMs, cachePublicAssets: true, onStorageFallback: () => {} }, ...options
   });
   redirectHelper.resetPublicDishAssetCachesForTests();
   const [first, concurrent] = await Promise.all([invoke(), invoke()]);
@@ -1658,6 +1658,8 @@ test("R2 redirects share signed links, check missing objects and bound expiry af
 
   redirectHelper.resetPublicDishAssetCachesForTests();
   missing = true;
+  // Neither R2 nor Supabase holds the object.
+  fixture = createAdminFixture({ objectExists: false });
   assert.equal((await invoke()).status, 404);
 
   redirectHelper.resetPublicDishAssetCachesForTests();
@@ -1678,8 +1680,73 @@ test("R2 redirects share signed links, check missing objects and bound expiry af
   redirectHelper.resetPublicDishAssetCachesForTests();
   delayed = true;
   nowMs = Date.now() - 151_000;
-  // A slow HEAD consumes the snapshot's remaining authorization budget.
-  assert.equal((await invoke()).status, 503);
+  // A slow HEAD consumes the snapshot's remaining authorization budget: the
+  // Supabase fallback must look the dish up again before signing.
+  const lookups = fixture.calls.table.length;
+  const slow = await invoke();
+  assert.equal(slow.status, 307);
+  assert.equal(new URL(slow.headers.get("location")).origin, SUPABASE_ORIGIN);
+  assert.equal(fixture.calls.table.length - lookups, 2);
+});
+
+test("an R2 failure serves the Supabase copy and reports the fallback", async (t) => {
+  const { S3Client } = await import("@aws-sdk/client-s3");
+  const env = {
+    R2_STORAGE_ENABLED: "true",
+    R2_S3_ENDPOINT: "https://redirect-test.r2.cloudflarestorage.com",
+    R2_S3_ACCESS_KEY_ID: "test-key",
+    R2_S3_SECRET_ACCESS_KEY: "test-secret"
+  };
+  const saved = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ status: 200 });
+  t.after(() => {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+    globalThis.fetch = realFetch;
+    redirectHelper.resetPublicDishAssetCachesForTests();
+  });
+  let r2Status = 200;
+  t.mock.method(S3Client.prototype, "send", async () => {
+    if (r2Status !== 200) {
+      throw Object.assign(new Error("R2 failure"), { $metadata: { httpStatusCode: r2Status } });
+    }
+    return { ContentLength: 10, ContentType: "model/vnd.usdz+zip" };
+  });
+  const events = [];
+  const invoke = (fixture) => {
+    redirectHelper.resetPublicDishAssetCachesForTests();
+    return redirectHelper.redirectPublicDishAsset({
+      admin: fixture.admin, dishId: DISH_ID, kind: "usdz",
+      requestedAssetVersion: ASSET_VERSION, supabaseUrl: SUPABASE_ORIGIN,
+      notFoundMessage: "Not found", unavailableMessage: "Unavailable",
+      runtime: { cachePublicAssets: true, onStorageFallback: (event) => events.push(event) }
+    });
+  };
+  const stored = () => createAdminFixture({ metadata: assetMetadata("usdz") });
+
+  assert.equal((await invoke(stored())).headers.get("location"), `https://3d.vistaire.ca/${USDZ_PATH}`);
+  assert.deepEqual(events, []);
+
+  for (const status of [404, 503]) {
+    r2Status = status;
+    const response = await invoke(stored());
+    assert.equal(response.status, 307);
+    assert.equal(new URL(response.headers.get("location")).origin, SUPABASE_ORIGIN);
+    assert.deepEqual(events.pop(), {
+      bucket: "vistaire-3d", storagePath: USDZ_PATH,
+      reason: status === 404 ? "missing" : "unavailable", served: true
+    });
+  }
+
+  // Without a copy, an R2 outage stays a temporary error and is still reported.
+  const response = await invoke(createAdminFixture({ metadata: assetMetadata("usdz"), objectExists: false }));
+  assert.equal(response.status, 503);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].served, false);
 });
 
 test("R2 public assets prefer the permanent CDN URL with presigned fallback", async (t) => {

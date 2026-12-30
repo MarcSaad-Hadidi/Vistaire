@@ -11,6 +11,7 @@ import {
   type DishPhotoDerivativeVariant
 } from "@/lib/owner/dishPhotoUpload";
 import { storageBucket } from "@/lib/storage/backend";
+import { alertStorageFallback, type StorageFallbackEvent } from "@/lib/storage/fallbackAlert";
 import {
   isExpectedR2PresignedAssetUrl,
   isExpectedR2PublicAssetUrl,
@@ -130,6 +131,7 @@ export type DishAssetRedirectRuntime = {
   now: () => number;
   performanceNow: () => number;
   cachePublicAssets: boolean;
+  onStorageFallback: (event: StorageFallbackEvent) => void | Promise<void>;
 };
 
 function dishAssetRedirectRuntime(
@@ -139,7 +141,14 @@ function dishAssetRedirectRuntime(
     now: override?.now ?? Date.now,
     performanceNow: override?.performanceNow ?? (() => performance.now()),
     cachePublicAssets:
-      override?.cachePublicAssets ?? process.env.NODE_ENV === "production"
+      override?.cachePublicAssets ?? process.env.NODE_ENV === "production",
+    onStorageFallback:
+      override?.onStorageFallback ??
+      (async (event) => {
+        // Loaded on demand: this module is also used outside the Next runtime.
+        const { after } = await import("next/server");
+        after(() => alertStorageFallback(event));
+      })
   };
 }
 
@@ -627,6 +636,7 @@ async function redirectDishAsset(args: {
   assetVisibilityPolicy: DishAssetVisibilityPolicy;
   photoVariant?: PublicDishPhotoVariant;
   runtime?: Partial<DishAssetRedirectRuntime>;
+  useSupabaseCopy?: boolean;
 }): Promise<Response> {
   const runtime = dishAssetRedirectRuntime(args.runtime);
   if (!isCanonicalUuid(args.dishId)) {
@@ -843,7 +853,7 @@ async function redirectDishAsset(args: {
   }
 
   const storage = adminClient.storage.from(bucket);
-  const useR2 = r2StorageEnabled() && isR2Bucket(bucket);
+  const useR2 = !args.useSupabaseCopy && r2StorageEnabled() && isR2Bucket(bucket);
   const requestMethod = args.requestMethod ?? "GET";
   const r2Handle = useR2 ? storageBucket(adminClient.storage, bucket) : null;
   try {
@@ -1069,6 +1079,18 @@ async function redirectDishAsset(args: {
       }
       if (!(await signOriginal())) {
         const missing = isMissingStorageError(signError);
+        if (useR2) {
+          // Rerun the whole lookup so the copy gets the same visibility checks.
+          const copy = await redirectDishAsset({ ...args, useSupabaseCopy: true });
+          const served = copy.status === 307;
+          await runtime.onStorageFallback({
+            bucket,
+            storagePath: selectedStoragePath,
+            reason: missing ? "missing" : "unavailable",
+            served
+          });
+          if (served) return copy;
+        }
         return publicDishAssetJsonError(
           missing ? args.notFoundMessage : args.unavailableMessage,
           missing ? 404 : 503

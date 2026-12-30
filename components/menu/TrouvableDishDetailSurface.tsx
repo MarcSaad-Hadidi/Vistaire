@@ -9,6 +9,7 @@ import type {
   ArFallbackReason,
   DishModelViewerProps
 } from "@/components/dish/DishModelViewer";
+import { useDishModelPreload } from "@/components/dish/useDishModelPreload";
 import {
   getPublicMenuAnalyticsContext,
   type PublicMenuAnalyticsContext
@@ -305,6 +306,7 @@ export function TrouvableDishDetailSurface({
   titleId
 }: TrouvableDishDetailSurfaceProps) {
   const Heading = headingLevel;
+  useDishModelPreload(hasModel ? dish : null);
 
   return (
     <>
