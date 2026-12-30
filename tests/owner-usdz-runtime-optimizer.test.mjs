@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { unzipSync, zipSync, strToU8 } from "fflate";
+import sharp from "sharp";
 
 import { validateUsdzBasic } from "../scripts/3d/shared/validators/usdz-basic.mjs";
 
@@ -885,5 +886,137 @@ test("USDZ variants reject invalid geometry/packages and clean partial batches",
     if (mode === "variants-over-budget") assert.match(stderrJson.variants.at(-1).error, /budget.*16777216/);
     assert.equal(reportJson, null, mode);
     assert.deepEqual(variantFiles, [], mode);
+  }
+});
+
+// A wavy sheet whose triangles share no point, like an exporter that splits every seam.
+function tornSheetUsda(size, texture = "") {
+  const points = [];
+  const uvs = [];
+  const at = (x, y) => {
+    points.push(`(${(x / size - 0.5) * 0.26}, ${(y / size - 0.5) * 0.26}, ${0.01 * Math.sin(x / 9) * Math.cos(y / 9)})`);
+    uvs.push(`(${x / size}, ${y / size})`);
+  };
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      for (const [dx, dy] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) at(x + dx, y + dy);
+    }
+  }
+  const triangles = size * size * 2;
+  return `#usda 1.0
+(
+    defaultPrim = "Dish"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+def Xform "Dish"
+{
+    def Mesh "Sheet"
+    {
+        uniform token subdivisionScheme = "none"
+        point3f[] points = [${points.join(", ")}]
+        int[] faceVertexCounts = [${Array(triangles).fill(3).join(", ")}]
+        int[] faceVertexIndices = [${points.map((_, index) => index).join(", ")}]
+        texCoord2f[] primvars:st = [${uvs.join(", ")}] (interpolation = "faceVarying")
+${texture && "        rel material:binding = </Dish/Mat>"}
+    }
+${texture && `
+    def Material "Mat"
+    {
+        token outputs:surface.connect = </Dish/Mat/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Dish/Mat/Color.outputs:rgb>
+            float inputs:roughness = 0.8
+            token outputs:surface
+        }
+        def Shader "Color"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @${texture}@
+            float2 inputs:st.connect = </Dish/Mat/Reader.outputs:result>
+            float3 outputs:rgb
+        }
+        def Shader "Reader"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+    }`}
+}
+`;
+}
+
+function runBlenderScript(script, args) {
+  const result = spawnSync(
+    process.env.VISTAIRE_USDZ_BLENDER || "blender",
+    ["--background", "--factory-startup", "--python-exit-code", "1", "--python", script, "--", ...args],
+    { encoding: "utf8" }
+  );
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+}
+
+const BLENDER_SKIP = !blenderAvailable() ? "Blender not available" : false;
+
+test("Blender optimizer welds split seams before decimating", { skip: BLENDER_SKIP }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-weld-"));
+  try {
+    const input = join(dir, "torn.usda");
+    const output = join(dir, "welded.usda");
+    writeFileSync(input, tornSheetUsda(20));
+    runBlenderScript("scripts/owner/blender_usdz_geometry_optimizer.py", [
+      "--input", input, "--output", output, "--metrics", join(dir, "metrics.json"),
+      "--target-triangles", "0", "--dish-kind", "plate"
+    ]);
+    const points = /point3f\[\] points = \[(.*?)\]/s.exec(readFileSync(output, "utf8"))[1].match(/\(/g).length;
+    assert.equal(points, 21 * 21);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening keeps the look and never returns a heavier or broken file", { skip: BLENDER_SKIP }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-lighten-"));
+  try {
+    const input = join(dir, "input.usdz");
+    const output = join(dir, "output.usdz");
+    const metrics = join(dir, "metrics.json");
+    const lighten = "scripts/owner/blender_usdz_lighten.py";
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(80)) }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    const report = JSON.parse(readFileSync(metrics, "utf8"));
+    assert.equal(report.status, "done");
+    assert.ok(report.trianglesAfter < report.trianglesBefore);
+    assert.ok(Math.min(...report.similarity.slice(0, 4)) >= 0.99 && report.similarity[4] >= 0.965);
+    assert.ok(readFileSync(output).length < readFileSync(input).length);
+    assert.equal(validateUsdzBasic({ filePath: output, label: "lightened", productionUrl: false }).ok, true);
+
+    // A PNG color map becomes a much lighter JPEG, and the package points to it.
+    const pixels = Buffer.alloc(512 * 512 * 3);
+    for (let i = 0; i < pixels.length; i += 1) {
+      const [x, y] = [Math.floor(i / 3) % 512, Math.floor(i / 1536)];
+      pixels[i] = 130 + 50 * Math.sin(x / 40) + 40 * Math.cos(y / 60) + ((i * 7919) % 3);
+    }
+    const png = await sharp(pixels, { raw: { width: 512, height: 512, channels: 3 } }).png().toBuffer();
+    rmSync(output);
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(20, "color.png")), "color.png": png }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    const packaged = unzipSync(readFileSync(output));
+    const textures = Object.keys(packaged).filter((name) => /\.(png|jpg)$/.test(name));
+    assert.deepEqual(textures.map((name) => name.split(".").pop()), ["jpg"]);
+    assert.ok(packaged[textures[0]].length < png.length / 2);
+    assert.ok(JSON.parse(readFileSync(metrics, "utf8")).textureSimilarity.every((score) => score >= 0.999));
+    assert.equal(validateUsdzBasic({ filePath: output, label: "textured", productionUrl: false }).ok, true);
+
+    // The cube has no texture coordinates: nothing may be rewritten.
+    rmSync(output);
+    writeFileSync(input, zipSync({ "model.usda": strToU8(MINIMAL_USDA) }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    assert.equal(JSON.parse(readFileSync(metrics, "utf8")).status, "skipped");
+    assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

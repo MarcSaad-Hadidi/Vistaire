@@ -83,9 +83,14 @@ def _bounds():
             "minZ": min(zs)}
 for obj in bpy.data.objects:
     if obj.type == 'MESH':
+        # Sans soudure des sommets dupliqués, Decimate déchire le modèle aux coutures.
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.mesh.remove_doubles(threshold=1e-6, use_sharp_edge_from_normals=True)
+        bpy.ops.object.mode_set(mode='OBJECT')
         mod = obj.modifiers.new(name="DecimateBatch", type='DECIMATE')
         mod.ratio = ratio
-        bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_apply(modifier=mod.name)
 bpy.context.view_layer.update()
 # Normalisation : même contrat que blender_usdz_geometry_optimizer.py.

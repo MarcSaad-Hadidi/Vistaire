@@ -266,6 +266,7 @@ def optimize_meshes(
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.mesh.delete_loose()
+        bpy.ops.mesh.select_all(action="SELECT")  # delete_loose clears the selection the weld needs
         bpy.ops.mesh.remove_doubles(threshold=merge_distance, use_sharp_edge_from_normals=True)
         bpy.ops.object.mode_set(mode="OBJECT")
 
