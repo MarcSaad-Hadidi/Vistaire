@@ -2,9 +2,9 @@
 """Lightens a packaged runtime USDZ without a visible change.
 
 Runs inside Blender (`blender --background --python ... -- ...`). It stores each
-vertex once instead of once per face corner, simplifies the meshes, rounds values
-far below what the eye sees, and re-encodes the textures. Each candidate is
-rendered from five views and compared with the input. The lightest one that
+vertex once instead of once per face corner, closes hairline seams, simplifies the
+meshes, rounds values far below what the eye sees, and re-encodes the textures.
+Each candidate is rendered from seven views and compared with the input. The lightest one that
 passes the similarity limits is written to --output. If none does, nothing is.
 """
 
@@ -23,15 +23,24 @@ from pathlib import Path
 import bpy  # type: ignore
 import numpy as np  # type: ignore
 from mathutils import Vector  # type: ignore
+from mathutils.kdtree import KDTree  # type: ignore
 from pxr import Sdf, Usd, UsdGeom, UsdShade, UsdUtils, Vt  # type: ignore
 
 # Share of the triangles to keep: 31 steps of 8 %, so 5 renders find the limit.
 RATIOS = tuple(round(1.08 ** (step - 30), 3) for step in range(31))
-# Azimuth, elevation, distance. The last view is a close-up.
-VIEWS = ((30, 35, 2.3), (150, 25, 2.3), (270, 50, 2.3), (80, 12, 2.3), (40, 40, 1.15))
+# Azimuth, elevation, distance. The views after the first four are close-ups.
+VIEWS = (
+    (30, 35, 2.3), (150, 25, 2.3), (270, 50, 2.3), (80, 12, 2.3),
+    (40, 40, 1.15), (200, 30, 1.15), (90, 75, 1.2),
+)
+FAR_VIEWS = 4
 # Limits checked by eye on 64 dishes.
 MIN_VIEW_SIMILARITY = 0.99
 MIN_CLOSE_UP_SIMILARITY = 0.965
+# Pixels of a color the source does not have nearby: open cracks, which similarity averages away.
+MAX_NEW_COLOR_PIXELS = 50
+# Border vertices closer than this share of the largest side are one seam (0.26 mm on a plate).
+SEAM_GAP = 1e-3
 # JPEG qualities to try for each role, lightest first. "data": roughness, metallic, occlusion.
 TEXTURE_QUALITIES = {"data": (75, 80, 85, 92), "normal": (80, 85, 90, 96), "color": (80, 85, 90, 96)}
 MIN_TEXTURE_SIMILARITY = 0.999
@@ -93,7 +102,31 @@ def read_mesh(prim: Usd.Prim):
     return primvars[0].GetPrimvarName(), positions[indices], uvs, normals
 
 
+def close_seams(positions):
+    """Joins border vertices that almost touch. The simplifier would pull such borders apart."""
+    points, corners = np.unique(positions, axis=0, return_inverse=True)
+    corners = corners.ravel()
+    triangles = corners.reshape(-1, 3)
+    edges = np.sort(np.concatenate([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]]), axis=1)
+    edges, uses = np.unique(edges, axis=0, return_counts=True)
+    border = np.unique(edges[uses == 1])
+    tree = KDTree(len(border))
+    for index, vertex in enumerate(border):
+        tree.insert(points[vertex], index)
+    tree.balance()
+    gap = SEAM_GAP * float(np.ptp(positions, axis=0).max())
+    target = np.full(len(border), -1)
+    for index, vertex in enumerate(border):
+        if target[index] < 0:
+            for _, near, _ in tree.find_range(points[vertex], gap):
+                if target[near] < 0:
+                    target[near] = index
+    points[border] = points[border[target]]
+    return points[corners]
+
+
 def write_mesh(prim: Usd.Prim, uv_name: str, positions, uvs, normals, ratio: float, prefix: str) -> None:
+    positions = close_seams(positions)
     key = np.c_[positions.view(np.int32), np.round(uvs * 65535), np.round(normals * 127)].astype(np.int64)
     _, first, indices = np.unique(key, axis=0, return_index=True, return_inverse=True)
     indices = indices.ravel().astype(np.uint32)
@@ -206,7 +239,7 @@ def retexture(source: Path, output: Path, quality: dict[str, int], workspace: Pa
 
 
 def render(path: Path, workspace: Path, frame=None):
-    """Returns the five grey images and the framing, which a candidate must reuse."""
+    """Returns the grey image of each view and the framing, which a candidate must reuse."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.wm.usd_import(filepath=str(path))
     scene = bpy.context.scene
@@ -279,6 +312,15 @@ def similarity(a, b) -> float:
     return float(score[visible].mean()) if visible.any() else float("nan")
 
 
+def new_color_pixels(source, candidate) -> int:
+    """Counts pixels much darker or lighter than every source pixel within 3 px."""
+    low, high = source, source
+    for axis in (0, 1):
+        low = np.min([np.roll(low, shift, axis) for shift in range(-3, 4)], axis=0)
+        high = np.max([np.roll(high, shift, axis) for shift in range(-3, 4)], axis=0)
+    return int(((candidate < low - 0.2) | (candidate > high + 0.2)).sum())
+
+
 def lighten_geometry(source: Path, reference, frame, workspace: Path):
     """Returns the lightest candidate that looks like the source: (path, images, metrics), or None."""
     best = None
@@ -291,12 +333,18 @@ def lighten_geometry(source: Path, reference, frame, workspace: Path):
             return None
         images, _ = render(candidate, workspace, frame)
         scores = [similarity(a, b) for a, b in zip(reference, images)]
-        if all(score >= MIN_VIEW_SIMILARITY for score in scores[:-1]) and scores[-1] >= MIN_CLOSE_UP_SIMILARITY:
+        new_colors = [new_color_pixels(a, b) for a, b in zip(reference, images)]
+        if (
+            all(score >= MIN_VIEW_SIMILARITY for score in scores[:FAR_VIEWS])
+            and all(score >= MIN_CLOSE_UP_SIMILARITY for score in scores[FAR_VIEWS:])
+            and max(new_colors) <= MAX_NEW_COLOR_PIXELS
+        ):
             metrics = {
                 "ratio": RATIOS[middle],
                 "trianglesBefore": before,
                 "trianglesAfter": after,
                 "similarity": [round(score, 4) for score in scores],
+                "newColorPixels": new_colors,
             }
             best = (candidate, images, metrics)
             high = middle - 1

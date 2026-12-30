@@ -98,12 +98,13 @@ Do not replace a production USDZ unless the candidate is visually lossless:
 - no geometry simplification without old-vs-new visual QA.
 
 `npm run owner:usdz-optimize` applies this rule automatically. After packaging,
-`scripts/owner/blender_usdz_lighten.py` removes duplicate vertex data, simplifies
-the meshes, rounds vertex values and re-encodes the textures. It renders the
-runtime before and after from five views, and keeps the lightest candidate that
-stays above its similarity limits. If none does, the full
-runtime is kept and the report has a warning. The report field `lightening` holds
-the measured similarity. A real iPhone review is still required.
+`scripts/owner/blender_usdz_lighten.py` removes duplicate vertex data, closes
+hairline seams, simplifies the meshes, rounds vertex values and re-encodes the
+textures. It renders the runtime before and after from seven views, three of them
+close-ups. It keeps the lightest candidate that stays above its similarity limits
+and shows no open crack (`newColorPixels`). If none does, the full runtime is kept
+and the report has a warning. The report field `lightening` holds the measured
+values. A real iPhone review is still required.
 
 ## Safe Pipeline
 

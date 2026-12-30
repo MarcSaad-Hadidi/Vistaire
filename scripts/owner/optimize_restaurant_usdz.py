@@ -416,7 +416,8 @@ def run_blender_geometry_pass(
         return root_layer
 
     script = Path(__file__).with_name("blender_usdz_geometry_optimizer.py")
-    optimized_root = root_layer.parent / "__vistaire_geometry_optimized.usdc"
+    # Never the name of the root layer: OpenUSD still holds that file open and would read stale data.
+    optimized_root = root_layer.parent / f"{root_layer.stem}-geometry.usdc"
     metrics_path = workspace / "geometry-metrics.json"
     command = [
         blender,

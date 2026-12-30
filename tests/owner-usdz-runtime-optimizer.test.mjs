@@ -890,12 +890,16 @@ test("USDZ variants reject invalid geometry/packages and clean partial batches",
 });
 
 // A wavy sheet whose triangles share no point, like an exporter that splits every seam.
-function tornSheetUsda(size, texture = "") {
+// "gap" (meters) also pulls the triangles slightly apart, like an old decimation did.
+function tornSheetUsda(size, texture = "", gap = 0) {
   const points = [];
   const uvs = [];
+  const normals = [];
   const at = (x, y) => {
-    points.push(`(${(x / size - 0.5) * 0.26}, ${(y / size - 0.5) * 0.26}, ${0.01 * Math.sin(x / 9) * Math.cos(y / 9)})`);
+    points.push(`(${(x / size - 0.5) * 0.26 + gap * (points.length % 3)}, ${(y / size - 0.5) * 0.26}, ${0.01 * Math.sin(x / 9) * Math.cos(y / 9)})`);
     uvs.push(`(${x / size}, ${y / size})`);
+    const slope = (0.01 * size) / 9 / 0.26;
+    normals.push(`(${-slope * Math.cos(x / 9) * Math.cos(y / 9)}, ${slope * Math.sin(x / 9) * Math.sin(y / 9)}, 1)`);
   };
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
@@ -917,6 +921,7 @@ def Xform "Dish"
         point3f[] points = [${points.join(", ")}]
         int[] faceVertexCounts = [${Array(triangles).fill(3).join(", ")}]
         int[] faceVertexIndices = [${points.map((_, index) => index).join(", ")}]
+        normal3f[] normals = [${normals.join(", ")}] (interpolation = "faceVarying")
         texCoord2f[] primvars:st = [${uvs.join(", ")}] (interpolation = "faceVarying")
 ${texture && "        rel material:binding = </Dish/Mat>"}
     }
@@ -984,22 +989,24 @@ test("USDZ lightening keeps the look and never returns a heavier or broken file"
     const output = join(dir, "output.usdz");
     const metrics = join(dir, "metrics.json");
     const lighten = "scripts/owner/blender_usdz_lighten.py";
-    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(80)) }, { level: 0 }));
-    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
-    const report = JSON.parse(readFileSync(metrics, "utf8"));
-    assert.equal(report.status, "done");
-    assert.ok(report.trianglesAfter < report.trianglesBefore);
-    assert.ok(Math.min(...report.similarity.slice(0, 4)) >= 0.99 && report.similarity[4] >= 0.965);
-    assert.ok(readFileSync(output).length < readFileSync(input).length);
-    assert.equal(validateUsdzBasic({ filePath: output, label: "lightened", productionUrl: false }).ok, true);
-
-    // A PNG color map becomes a much lighter JPEG, and the package points to it.
     const pixels = Buffer.alloc(512 * 512 * 3);
     for (let i = 0; i < pixels.length; i += 1) {
       const [x, y] = [Math.floor(i / 3) % 512, Math.floor(i / 1536)];
       pixels[i] = 130 + 50 * Math.sin(x / 40) + 40 * Math.cos(y / 60) + ((i * 7919) % 3);
     }
     const png = await sharp(pixels, { raw: { width: 512, height: 512, channels: 3 } }).png().toBuffer();
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(80, "color.png", 0.00002)), "color.png": png }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    const report = JSON.parse(readFileSync(metrics, "utf8"));
+    assert.equal(report.status, "done");
+    // Only possible when the slightly open seams are closed first: else each triangle stands alone.
+    assert.ok(report.trianglesAfter < report.trianglesBefore / 2);
+    assert.ok(Math.max(...report.newColorPixels) <= 50);
+    assert.ok(Math.min(...report.similarity.slice(0, 4)) >= 0.99 && Math.min(...report.similarity.slice(4)) >= 0.965);
+    assert.ok(readFileSync(output).length < readFileSync(input).length);
+    assert.equal(validateUsdzBasic({ filePath: output, label: "lightened", productionUrl: false }).ok, true);
+
+    // A PNG color map becomes a much lighter JPEG, and the package points to it.
     rmSync(output);
     writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(20, "color.png")), "color.png": png }, { level: 0 }));
     runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
@@ -1016,6 +1023,32 @@ test("USDZ lightening keeps the look and never returns a heavier or broken file"
     runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
     assert.equal(JSON.parse(readFileSync(metrics, "utf8")).status, "skipped");
     assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ runtime optimizer accepts a source that it produced before", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-usdz-again-"));
+  try {
+    // Older runtimes hold a root layer with this name: Blender must not write over it while it is open.
+    // The large texture makes the optimizer edit and save that layer.
+    writeFileSync(join(dir, "sheet.usda"), tornSheetUsda(150, "color.png"));
+    await sharp({ create: { width: 1200, height: 1200, channels: 3, background: "#a63" } }).png().toFile(join(dir, "color.png"));
+    const source = join(dir, "source.usdz");
+    execFileSync(PYTHON, [
+      "-c",
+      "import sys; from pxr import Sdf, UsdUtils; Sdf.Layer.FindOrOpen(sys.argv[1]).Export(sys.argv[2]); UsdUtils.CreateNewUsdzPackage(sys.argv[2], sys.argv[3])",
+      join(dir, "sheet.usda"), join(dir, "__vistaire_geometry_optimized.usdc"), source
+    ]);
+    const output = join(dir, "runtime.usdz");
+    const stdout = execFileSync(
+      process.execPath,
+      [CLI, "--source", source, "--output", output, "--report", join(dir, "report.json"), "--profile", "light", "--dish-kind", "drink"],
+      { encoding: "utf8" }
+    );
+    assert.equal(JSON.parse(stdout.trim().split("\n").pop()).physicalScale.status, "normalized");
+    assert.equal(validateUsdzBasic({ filePath: output, productionUrl: false }).ok, true);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
