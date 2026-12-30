@@ -165,11 +165,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         title: "La 3D, pour les plats qui la méritent",
         paragraphs: [
           "Un dessert monté ou un plateau à partager se comprend mieux quand on en fait le tour. Une salade, non. Choisissez quelques plats et laissez les autres à la photo.",
-          "La 3D se charge quand le client la demande. La fiche garde sa photo, son prix et ses allergènes sur tous les téléphones. Le guide sur la 3D aide à choisir les bons plats."
+          "Le client choisit quand ouvrir la vue 3D. La fiche garde sa photo, son prix et ses allergènes sur tous les téléphones. Le guide sur la 3D aide à choisir les bons plats."
         ],
         bullets: [
           "Choisir les plats dont la forme apporte une information.",
-          "Déclencher le chargement après l’action du convive.",
+          "Laisser le convive ouvrir la vue 3D à son rythme.",
           "Garder la photo et le texte sur chaque fiche.",
           "Tester sur les appareils réellement utilisés en salle."
         ]
@@ -289,11 +289,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         title: "3D, for the dishes that deserve it",
         paragraphs: [
           "A layered dessert or a platter to share is easier to understand when guests can walk around it. A salad is not. Choose a few dishes and leave the others to photography.",
-          "3D loads when a guest asks for it. The page keeps its photo, price and allergens on every phone. The guide to 3D helps you choose the right dishes."
+          "Guests choose when to open the 3D view. The page keeps its photo, price and allergens on every phone. The guide to 3D helps you choose the right dishes."
         ],
         bullets: [
           "Choose dishes whose shape conveys useful information.",
-          "Start model loading after a guest action.",
+          "Let guests open the 3D view at their own pace.",
           "Keep a photo and complete text for every dish.",
           "Test the experience on devices actually used in the dining room."
         ]
@@ -584,7 +584,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     eyebrow: "Guide de décision",
     metadataTitle: "3D au restaurant : utile ou gadget ? | Vistaire",
     metadataDescription:
-      "Décider quels plats méritent la 3D avec un cadre concret : utilité pour le choix, qualité du modèle, chargement à la demande, photos et compatibilité.",
+      "Décider quels plats méritent la 3D avec un cadre concret : utilité pour le choix, qualité du modèle, poids des fichiers, photos et compatibilité.",
     h1: "La 3D au restaurant : utile ou gadget ?",
     dek:
       "Un dessert monté gagne à être vu de tous les côtés. Une soupe, rarement. La 3D est utile quand elle montre ce qu’une photo cache. Elle devient un gadget quand elle fait attendre le client ou promet un plat qui n’arrive pas ainsi à table. Ce guide aide à faire le tri.",
@@ -592,7 +592,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       "La 3D au restaurant montre un plat en volume, que le client fait tourner sur son téléphone. Elle est utile si elle aide à comprendre la taille, la hauteur ou le dressage, si elle ressemble au plat servi et si la carte reste complète sans elle.",
     cardTitle: "La 3D au restaurant : utile ou gadget ?",
     cardDescription:
-      "Un cadre de décision pour choisir les plats, charger les modèles à la demande et préserver une excellente expérience sans 3D.",
+      "Un cadre de décision pour choisir les plats, limiter le poids des modèles et préserver une excellente expérience sans 3D.",
     sections: [
       {
         id: "question",
@@ -638,11 +638,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         id: "performance",
         title: "La carte d’abord, la 3D ensuite",
         paragraphs: [
-          "Le nom, le prix, les allergènes et la photo s’affichent tout de suite. La 3D attend que le client la demande. Ceux qui ne l’ouvrent pas ne perdent pas une seconde.",
+          "Le nom, le prix, les allergènes et la photo s’affichent tout de suite. Certains modèles peuvent se télécharger en arrière-plan pendant la lecture de la carte. Le client choisit quand ouvrir la vue 3D.",
           "Pendant la préparation du modèle, le client continue de lire. Si le modèle ne s’ouvre pas, la fiche reste entière."
         ],
         bullets: [
-          "Ne pas précharger les modèles au simple affichage de la carte.",
+          "Limiter le volume des téléchargements en arrière-plan.",
           "Dimensionner et contrôler chaque fichier avant publication.",
           "Montrer un état de chargement compréhensible et non bloquant.",
           "Mesurer sur le réseau et les téléphones réellement ciblés."
@@ -674,7 +674,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         "La forme du plat apporte plus que sa seule couleur ou texture.",
         "Le dressage réel est suffisamment stable et fidèle au modèle.",
         "Le plat reste entièrement compréhensible sans ouvrir la 3D.",
-        "La 3D se charge seulement quand le client l’ouvre.",
+        "Le client choisit quand ouvrir la vue 3D.",
         "Une photo reste visible sur chaque appareil.",
         "Le fichier est contrôlé sur les téléphones et réseaux ciblés.",
         "Une personne sait quand revoir, remplacer ou retirer le modèle."
@@ -702,7 +702,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     eyebrow: "Decision guide",
     metadataTitle: "Restaurant 3D: useful or gimmick? | Vistaire",
     metadataDescription:
-      "Decide which dishes merit 3D using a practical framework for guest value, model fidelity, loading on demand, photos, device compatibility and upkeep.",
+      "Decide which dishes merit 3D using a practical framework for guest value, model fidelity, file size, photos, device compatibility and upkeep.",
     h1: "Restaurant 3D: useful tool or gimmick?",
     dek:
       "A layered dessert is worth seeing from every side. A soup, rarely. 3D is useful when it shows what a photo hides. It becomes a gimmick when it keeps guests waiting or promises a dish that does not reach the table that way. This guide helps you decide.",
@@ -710,7 +710,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       "Restaurant 3D shows a dish in volume, which guests turn on their phone. It is useful if it helps them understand size, height or plating, if it looks like the dish served and if the menu stays complete without it.",
     cardTitle: "Restaurant 3D: useful tool or gimmick?",
     cardDescription:
-      "A decision framework for choosing dishes, loading models on demand and preserving a complete experience without 3D.",
+      "A decision framework for choosing dishes, keeping model files small and preserving a complete experience without 3D.",
     sections: [
       {
         id: "question",
@@ -756,11 +756,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         id: "performance",
         title: "The menu first, 3D second",
         paragraphs: [
-          "The name, price, allergens and photo appear right away. 3D waits until a guest asks for it. Those who never open it do not lose a second.",
+          "The name, price, allergens and photo appear right away. Some models may download in the background as guests browse. Guests choose when to open the 3D view.",
           "While the model is prepared, guests keep reading. If it does not open, the page is still complete."
         ],
         bullets: [
-          "Do not preload models when the menu first appears.",
+          "Limit the amount of data downloaded in the background.",
           "Prepare and inspect every file before publishing.",
           "Show a clear, non-blocking loading state.",
           "Measure on the networks and phones the restaurant actually targets."
@@ -792,7 +792,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         "The dish’s form contributes more than colour or texture alone.",
         "The served plating is stable and faithful to the model.",
         "The dish remains fully understandable without opening 3D.",
-        "3D loads only when a guest opens it.",
+        "Guests choose when to open the 3D view.",
         "An optimized photograph works on every device.",
         "The file is checked on target phones and network conditions.",
         "Someone knows when to review, replace or remove the model."

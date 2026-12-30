@@ -93,7 +93,7 @@ export function buildHomepageMarkdown() {
     "- Menu digital et menu QR code pour restaurants, conçu à Montréal.",
     "- Photos des plats prises au restaurant et supports de table en bois ou en acrylique.",
     "- Une fiche par plat : photo, description, prix et allergènes.",
-    "- Jusqu'à cinq plats en 3D et en réalité augmentée, chargés à la demande du client.",
+    "- Jusqu'à cinq plats en 3D et en réalité augmentée. Les fichiers peuvent se télécharger en arrière-plan. Le client choisit quand ouvrir la vue 3D.",
     "- Mise en place à partir de 1 500 $ CAD, puis 200 $ CAD par mois, avant taxes.",
     "",
     "## Liens principaux",

@@ -275,7 +275,7 @@ export const SEO_PAGES: SeoPageData[] = [
           "Un générateur gratuit peut suffire pour un simple PDF. Avec Vistaire, le service complet commence à 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports commencent à 2 000 $ CAD."
       },
       {
-        question: "Le client doit-il télécharger quelque chose ?",
+        question: "Le client doit-il installer une application ?",
         answer:
           "Non. L'appareil photo du téléphone lit le code et la carte s'ouvre dans le navigateur."
       },
@@ -331,7 +331,7 @@ export const SEO_PAGES: SeoPageData[] = [
     h1: "Menu 3D pour restaurant. Le plat, sous tous les angles.",
     answer: [
       "Un menu 3D pour restaurant permet au client de tourner autour d'un plat sur son téléphone avant de le commander. Sur un appareil compatible, la réalité augmentée pose ce plat devant lui, sur sa propre table. Avec Vistaire, tout s'ouvre dans le navigateur, sans application, à partir du QR code.",
-      "Jusqu'à cinq plats en 3D sont compris dans chaque collection. Les autres gardent leur photo, leur prix et leurs informations. La carte reste rapide, car la 3D se charge seulement quand le client la demande."
+      "Jusqu'à cinq plats en 3D sont compris dans chaque collection. Les autres gardent leur photo, leur prix et leurs informations. Les modèles peuvent se télécharger en arrière-plan pendant la lecture de la carte. Le client choisit quand ouvrir la vue 3D."
     ],
     takeaway: {
       heading: "À retenir",
@@ -404,7 +404,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: "La 3D ralentit-elle le menu ?",
         answer:
-          "Elle ne se charge que lorsque le client l'ouvre. La lecture de la carte n'en dépend pas."
+          "Le client peut lire la carte sans attendre la 3D. Certains modèles se téléchargent en arrière-plan pour s'afficher plus vite à l'ouverture."
       },
       {
         question: "Combien coûte un menu 3D pour restaurant ?",
@@ -763,7 +763,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
           "A free generator can be enough for a simple PDF. With Vistaire, the full service starts at $1,500 CAD for setup and $200 CAD a month, before taxes. Collections with stands start at $2,000 CAD."
       },
       {
-        question: "Does the guest have to download anything?",
+        question: "Does the guest have to install an app?",
         answer:
           "No. The phone's camera reads the code and the menu opens in the browser."
       },
@@ -820,7 +820,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     h1: "3D menu for restaurants. The dish, from every angle.",
     answer: [
       "A 3D restaurant menu lets guests turn a dish around on their phone before they order it. On a compatible device, augmented reality places that dish in front of them, on their own table. With Vistaire, everything opens in the browser, without an app, from the QR code.",
-      "Up to five dishes in 3D are included in every collection. The others keep their photo, price and information. The menu stays quick, because 3D loads only when a guest asks for it."
+      "Up to five dishes in 3D are included in every collection. The others keep their photo, price and information. Models may download in the background as guests browse the menu. Guests choose when to open the 3D view."
     ],
     takeaway: {
       heading: "Key point",
@@ -893,7 +893,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
       {
         question: "Does 3D slow the menu down?",
         answer:
-          "It loads only when a guest opens it. Reading the menu does not depend on it."
+          "Guests can read the menu without waiting for 3D. Some models download in the background so they open faster when selected."
       },
       {
         question: "How much does a 3D restaurant menu cost?",

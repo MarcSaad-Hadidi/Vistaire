@@ -64,7 +64,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     h1: "Menu QR sans PDF. La carte s'ouvre, le client choisit.",
     eyebrow: "QR sans PDF",
     directAnswer:
-      "Un menu QR sans PDF ouvre une vraie carte mobile au lieu d'un fichier à zoomer. Avec Vistaire, le client parcourt des catégories lisibles, ouvre la fiche d'un plat, voit sa photo, son prix et ses allergènes, puis découvre certains plats en 3D. Rien à télécharger.",
+      "Un menu QR sans PDF ouvre une vraie carte mobile au lieu d'un fichier à zoomer. Avec Vistaire, le client parcourt des catégories lisibles, ouvre la fiche d'un plat, voit sa photo, son prix et ses allergènes, puis découvre certains plats en 3D. Aucune application à installer.",
     context: {
       heading: "Un PDF est fait pour l'imprimante",
       body: [
@@ -178,7 +178,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
         "L'appareil photo suffit. Il vise le code, touche le lien, et la carte est là."
       ],
       points: [
-        "Rien à télécharger",
+        "Aucune application à installer",
         "Aucun compte à créer",
         "iPhone et Android"
       ]

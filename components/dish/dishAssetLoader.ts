@@ -6,6 +6,8 @@ export type DishAsset = {
   href: string;
   /** Public Cloudflare file behind `href`, when there is one. */
   directUrl?: string;
+  /** Published uncompressed size. Unknown sizes wait for the dish to open. */
+  bytes?: number;
 };
 
 const RETRY_DELAY_MS = 600;
@@ -25,10 +27,26 @@ let warmedBytes = 0;
 let warming = false;
 let openedDownloads = 0;
 
-async function fetchBlob(url: string, priority: "high" | "low"): Promise<Blob> {
-  const response = await fetch(url, { priority });
+async function fetchBlob(url: string, warmingLimit?: number): Promise<Blob> {
+  const response = await fetch(url, { priority: warmingLimit === undefined ? "high" : "low" });
   if (!response.ok) throw new Error("Dish asset download failed.");
-  return response.blob();
+  if (warmingLimit === undefined) return response.blob();
+
+  // Content-Length can be Brotli-compressed. Charge decoded bytes as they arrive.
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("Missing dish asset stream.");
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    warmedBytes += value.byteLength;
+    if (warmedBytes > warmingLimit) {
+      await reader.cancel();
+      throw new Error("Dish asset warming budget exceeded.");
+    }
+    chunks.push(value);
+  }
+  return new Blob(chunks, { type: response.headers.get("content-type") ?? "" });
 }
 
 function remember(href: string, blob: Promise<Blob>): Promise<Blob> {
@@ -43,10 +61,10 @@ function remember(href: string, blob: Promise<Blob>): Promise<Blob> {
 }
 
 function downloadOpened({ href, directUrl }: DishAsset): Promise<Blob> {
-  if (!directUrl) return fetchBlob(href, "high");
-  return fetchBlob(directUrl, "high").catch(async () => {
+  if (!directUrl) return fetchBlob(href);
+  return fetchBlob(directUrl).catch(async () => {
     await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
-    return fetchBlob(href, "high");
+    return fetchBlob(href);
   });
 }
 
@@ -73,25 +91,22 @@ export function loadDishAsset(asset: DishAsset): Promise<Blob> {
 
 function warmNext() {
   if (warming || openedDownloads > 0) return;
-  const isMissing = ({ href, directUrl }: DishAsset) =>
+  const fits = (limit: number) => ({ href, directUrl, bytes = 0 }: DishAsset) =>
     directUrl &&
+    Number.isSafeInteger(bytes) && bytes > 0 && bytes <= limit - warmedBytes &&
     !warmed.has(href) &&
     !files.has(href) &&
     (failures.get(href) ?? 0) < MAX_WARMING_FAILURES;
-  const asset =
-    (warmedBytes < WARMING_BYTES
-      ? visibleAssets.find(isMissing)
-      : undefined) ??
-    (warmedBytes < LOOK_AHEAD_BYTES ? nextAssets.find(isMissing) : undefined);
+  const visible = visibleAssets.find(fits(WARMING_BYTES));
+  const asset = visible ?? nextAssets.find(fits(LOOK_AHEAD_BYTES));
   if (!asset?.directUrl) return;
 
   warming = true;
-  const blob = fetchBlob(asset.directUrl, "low");
+  const blob = fetchBlob(asset.directUrl, visible ? WARMING_BYTES : LOOK_AHEAD_BYTES);
   (keepWarmed ? remember(asset.href, blob) : blob).then(
-    ({ size }) => {
+    () => {
       warming = false;
       warmed.add(asset.href);
-      warmedBytes += size;
       warmNext();
     },
     () => {

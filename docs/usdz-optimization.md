@@ -122,6 +122,12 @@ The server also stores a Brotli copy under `models/ar-ios-fast/`, which menus
 download directly from Cloudflare. The site route and the Supabase fallback use the
 uncompressed file in `models/ar-ios/`. Removing that file removes its copy.
 
+For new uploads, decompressing the Brotli copy must reproduce the runtime bytes.
+The 64 dishes optimized in [PR #378](https://github.com/MarcSaad-Hadidi/Vistaire/pull/378)
+use separately optimized Quick Look files under `ar-ios-fast/` (67 MB compressed).
+Their filename hash identifies the canonical file under `ar-ios/`. Preserve those
+published variants when auditing hashes. Use new versioned paths for replacements.
+
 ## Safe Pipeline
 
 1. Keep the original production assets untouched.

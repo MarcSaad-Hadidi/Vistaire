@@ -8,13 +8,13 @@ let instance = 0;
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 const names = () => requests.map((request) => request.url.replace(DIRECT, ""));
-const asset = (name) => ({ href: `/api/${name}`, directUrl: `${DIRECT}${name}` });
+const asset = (name, bytes = 1_000) => ({ href: `/api/${name}`, directUrl: `${DIRECT}${name}`, bytes });
 
 function answer(url, { ok = true, size = 1_000 } = {}) {
   const request = requests.find((entry) => entry.url === url && !entry.done);
   assert.ok(request, `no pending request for ${url}`);
   request.done = true;
-  if (ok) request.resolve({ ok: true, blob: async () => ({ size }) });
+  if (ok) request.resolve(new Response(new Uint8Array(size)));
   else request.reject(new Error("offline"));
   return settle().then(settle);
 }
@@ -68,10 +68,26 @@ test("only an opened dish falls back to the site route when Cloudflare fails", a
   assert.equal(names().includes("/api/b"), false);
 });
 
-test("the look-ahead stops at its data limit but visible dishes still load", async () => {
-  loader.warmDishAssets([asset("a")], [asset("b")]);
-  await answer(`${DIRECT}a`, { size: 30_000_000 });
+test("only known sizes that fit the remaining look-ahead or visible budget are warmed", async () => {
+  loader.warmDishAssets([asset("unknown", 0)], [asset("too-big", 25_000_001), asset("a", 25_000_000), asset("b")]);
   assert.deepEqual(names(), ["a"]);
-  loader.warmDishAssets([asset("b")], []);
-  assert.deepEqual(names(), ["a", "b"]);
+  await answer(`${DIRECT}a`, { size: 25_000_000 });
+  loader.warmDishAssets([asset("c", 34_000_000), asset("d", 12_000_000), asset("e", 1_000_000)], []);
+  await answer(`${DIRECT}c`, { size: 34_000_000 });
+  assert.deepEqual(names(), ["a", "c", "e"]);
+  await answer(`${DIRECT}e`, { size: 1_000_000 });
+  const opened = loader.loadDishAsset(asset("d", 12_000_000));
+  assert.equal(requests.at(-1).init.priority, "high");
+  await answer(`${DIRECT}d`);
+  await opened;
+});
+
+test("an understated decoded size cannot fill the cache beyond the look-ahead budget", async () => {
+  loader.warmDishAssets([], [asset("a"), asset("b")]);
+  const pending = loader.peekDishAsset("/api/a");
+  const rejected = assert.rejects(pending, /budget/i);
+  await answer(`${DIRECT}a`, { size: 25_000_001 });
+  await rejected;
+  assert.equal(loader.peekDishAsset("/api/a"), undefined);
+  assert.deepEqual(names(), ["a"]);
 });

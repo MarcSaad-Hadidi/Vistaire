@@ -580,6 +580,8 @@ let openViewers = 0;
 type PreloadableDish = Parameters<typeof buildDemoDish3dManifest>[0] & {
   directWebModel3dUrl?: string;
   directArUsdzUrl?: string;
+  webModel3dBytes?: number;
+  arUsdzBytes?: number;
 };
 
 /** Files the 3D view, then Quick Look on iOS Safari, will need for a dish. */
@@ -594,10 +596,13 @@ function dishFiles(dish: PreloadableDish) {
   if (modelSrc) {
     files.push({
       href: modelSrc,
+      bytes: dish.webModel3dBytes,
       directUrl:
         modelSrc === dish.webModel3dUrl ? dish.directWebModel3dUrl : undefined,
     });
-    if (usdzSrc) files.push({ href: usdzSrc, directUrl: dish.directArUsdzUrl });
+    if (usdzSrc) {
+      files.push({ href: usdzSrc, directUrl: dish.directArUsdzUrl, bytes: dish.arUsdzBytes });
+    }
   }
   return { files, isAndroid: deviceForSelection(arBrowser) === "android" };
 }

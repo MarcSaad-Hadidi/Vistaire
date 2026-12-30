@@ -62,12 +62,12 @@ function faqEn(
     {
       question: "Does the guest need to install an app?",
       answer:
-        "No. Vistaire opens in the mobile browser after a QR scan, so the guest can read the menu without downloading anything."
+        "No. Vistaire opens in the mobile browser after a QR scan, so the guest can read the menu without installing an app."
     },
     {
       question: "Does Vistaire load 3D or AR immediately?",
       answer:
-        "No. They load only when a guest asks for them on a dish page."
+        "Model files may download in the background as guests browse. Guests choose when to open the 3D view or start AR."
     },
     {
       question: "Can the restaurant keep a printed menu?",
@@ -98,7 +98,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     h1: "QR menu without a PDF. It opens, guests choose.",
     eyebrow: "QR without PDF",
     directAnswer:
-      "A QR menu without a PDF opens a real mobile menu instead of a file guests have to pinch and zoom. With Vistaire, they browse readable categories, open a dish, see its photo, price and allergens, and explore selected dishes in 3D. There is nothing to download and no account to create.",
+      "A QR menu without a PDF opens a real mobile menu instead of a file guests have to pinch and zoom. With Vistaire, they browse readable categories, open a dish, see its photo, price and allergens, and explore selected dishes in 3D. There is no app to install and no account to create.",
     context: {
       heading: "A PDF is made for the printer",
       body: [
@@ -213,7 +213,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
         "The camera is enough. Point at the code, tap the link, and the menu is there."
       ],
       points: [
-        "Nothing to download",
+        "No app to install",
         "No account to create",
         "iPhone and Android"
       ]
