@@ -12,7 +12,9 @@ import type {
   DishModelViewerCopy,
   DishModelViewerProps
 } from "@/components/dish/DishModelViewer";
+import { sitePhotoFallback } from "@/components/menu/dishPhoto";
 import { getTrouvableCopy } from "@/components/menu/trouvableMenuControls";
+import { useDishModelPreload } from "@/components/dish/useDishModelPreload";
 import { isSafe3dAssetUrl } from "@/lib/dish3dManifest";
 import {
   getAllergenDisplayGroups,
@@ -21,6 +23,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import {
   buildPublicDishPath,
+  getPublicDishImageUrl,
   type PublicMenu,
   type PublicMenuContextQuery,
   type PublicMenuDish
@@ -445,6 +448,9 @@ export function SaugeNoireDishSheet({
     ...targetCustomAllergens
   ].join(", ") || (targetGroups.unknownCount > 0 ? copy.confirmAllergens : copy.noAllergens);
   const targetCanOpen3d = !isPreview && hasReal3d(dish);
+  useDishModelPreload(
+    targetCanOpen3d && renderMode === "reading-surface" ? dish : null
+  );
   const naturalHeight =
     renderMode === "reading-surface" || renderMode === "route-preview";
 
@@ -476,11 +482,12 @@ export function SaugeNoireDishSheet({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={`${dish.imageUrl}:${isPhysicalPageMedia ? "physical" : "canonical"}`}
-              src={isPhysicalPageMedia ? undefined : dish.imageUrl}
+              src={isPhysicalPageMedia ? undefined : getPublicDishImageUrl(dish, "display")}
               data-sauge-deferred-src={
-                isPhysicalPageMedia ? dish.imageUrl : undefined
+                isPhysicalPageMedia ? getPublicDishImageUrl(dish, "display") : undefined
               }
               alt={`Image du plat ${dish.name}`}
+              {...sitePhotoFallback(dish)}
               draggable={false}
               loading={isPhysicalPageMedia ? "lazy" : "eager"}
               fetchPriority={isPhysicalPageMedia ? "low" : "high"}

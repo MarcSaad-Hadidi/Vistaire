@@ -10,19 +10,19 @@ const renderedTest = test.extend({
 
 const routes = [
   {
-    path: "/guides/anatomie-menu-digital-premium",
-    fr: "/guides/anatomie-menu-digital-premium",
-    en: "/en/guides/premium-digital-menu-anatomy",
+    path: "/guides/anatomie-menu-digital-restaurant",
+    fr: "/guides/anatomie-menu-digital-restaurant",
+    en: "/en/guides/digital-restaurant-menu-anatomy",
     lang: "fr-CA",
-    h1: "L’anatomie d’un menu digital premium",
+    h1: "L’anatomie d’un menu digital de restaurant",
     experience: "guide-anatomy"
   },
   {
-    path: "/en/guides/premium-digital-menu-anatomy",
-    fr: "/guides/anatomie-menu-digital-premium",
-    en: "/en/guides/premium-digital-menu-anatomy",
+    path: "/en/guides/digital-restaurant-menu-anatomy",
+    fr: "/guides/anatomie-menu-digital-restaurant",
+    en: "/en/guides/digital-restaurant-menu-anatomy",
     lang: "en-CA",
-    h1: "The anatomy of a premium digital restaurant menu",
+    h1: "The anatomy of a digital restaurant menu",
     experience: "guide-anatomy"
   },
   {

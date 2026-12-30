@@ -49,8 +49,8 @@
       "/en/pricing-digital-restaurant-menu"
     ],
     "GUIDE-A": [
-      "/guides/anatomie-menu-digital-premium",
-      "/en/guides/premium-digital-menu-anatomy"
+      "/guides/anatomie-menu-digital-restaurant",
+      "/en/guides/digital-restaurant-menu-anatomy"
     ],
     "GUIDE-Q": [
       "/guides/menu-qr-mobile-sans-application",
@@ -972,7 +972,7 @@
         "/menu-digital-restaurant-haut-de-gamme",
         "/en/high-end-restaurant-digital-menu"
       ],
-      "path": "/images/marketing/geo-premium-room.webp",
+      "path": "/images/marketing/geo-botanical-room.webp",
       "restaurant": "sauge-noire",
       "family": "ambience",
       "width": 1448,
@@ -1003,7 +1003,7 @@
         "status": "Generated, optimized and visually reviewed",
         "category": "ambience",
         "restaurant": "sauge-noire",
-        "output": "/images/marketing/geo-premium-room.webp",
+        "output": "/images/marketing/geo-botanical-room.webp",
         "sceneBrief": "Sauge Noire inspired sophisticated dark private salon, velvet and botanical wall",
         "thumbnail": false,
         "sectionHeading": "Un menu digital pour restaurant haut de gamme.",
@@ -1268,7 +1268,7 @@
         "/menu-3d-ar-restaurant",
         "/en/3d-ar-restaurant-menu"
       ],
-      "path": "/images/marketing/ar-premium-dessert.webp",
+      "path": "/images/marketing/ar-signature-dessert.webp",
       "restaurant": "sauge-noire",
       "family": "phones",
       "width": 1448,
@@ -1498,7 +1498,7 @@
         "/menu-qr-sans-pdf",
         "/en/qr-menu-without-pdf"
       ],
-      "path": "/images/marketing/geo-qr-premium.webp",
+      "path": "/images/marketing/geo-qr-table.webp",
       "restaurant": "maison-elyse",
       "family": "phones",
       "width": 1447,
@@ -2276,8 +2276,8 @@
       "id": "guide-a-hero",
       "slot": "GUIDE-A:hero",
       "routes": [
-        "/guides/anatomie-menu-digital-premium",
-        "/en/guides/premium-digital-menu-anatomy"
+        "/guides/anatomie-menu-digital-restaurant",
+        "/en/guides/digital-restaurant-menu-anatomy"
       ],
       "path": "/images/marketing/guide-anatomy-menu.webp",
       "restaurant": "maison-elyse",
@@ -2402,7 +2402,7 @@
         "/menu-digital-restaurant-haut-de-gamme",
         "/en/high-end-restaurant-digital-menu"
       ],
-      "path": "/images/marketing/geo-premium-dish.webp",
+      "path": "/images/marketing/geo-signature-dish.webp",
       "restaurant": "maison-elyse",
       "family": "phones",
       "width": 1447,
@@ -4997,7 +4997,7 @@
         "/menu-digital-restaurant",
         "/en/digital-restaurant-menu"
       ],
-      "path": "/images/marketing/digital-premium-burger.webp",
+      "path": "/images/marketing/digital-signature-burger.webp",
       "restaurant": "trouvable",
       "family": "phones",
       "width": 1447,

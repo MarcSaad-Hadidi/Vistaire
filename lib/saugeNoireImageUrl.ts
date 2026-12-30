@@ -19,7 +19,9 @@ function configuredImageOrigins(): string[] {
   const configured = [
     process.env.NEXT_PUBLIC_SUPABASE_URL,
     // Existing deployments use this allowlist for their static media CDN.
-    process.env.NEXT_PUBLIC_VISTAIRE_3D_CDN_ORIGINS
+    process.env.NEXT_PUBLIC_VISTAIRE_3D_CDN_ORIGINS,
+    // Set by next.config.ts from the server's media host.
+    process.env.NEXT_PUBLIC_R2_MEDIA_BASE_URL
   ];
   return configured
     .flatMap((value) => (value ?? "").split(","))

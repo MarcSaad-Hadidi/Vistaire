@@ -30,6 +30,13 @@ import {
   type ArRuntimeSignal,
 } from "@/lib/ar/arExperience";
 import { configureModelViewerAssetDecoders } from "@/lib/modelViewerAssetDecoders";
+import type { PublicMenuDish } from "@/lib/menu/publicMenuCore";
+import {
+  loadDishAsset,
+  peekDishAsset,
+  warmDishAssets,
+  type DishAsset,
+} from "./dishAssetLoader";
 import { useModelTelemetry } from "./useModelTelemetry";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { getSafeCurrentPageUrl } from "@/lib/menu/arBrowserHandoff";
@@ -401,6 +408,44 @@ function deviceForSelection(
   return "desktop";
 }
 
+function selectDishAssets(
+  manifest: ReturnType<typeof buildDemoDish3dManifest>,
+  arBrowser: ReturnType<typeof classifyArBrowser>,
+  connection: ClientConnection,
+  prefersReducedMotion = false,
+) {
+  const input = {
+    manifest,
+    device: deviceForSelection(arBrowser),
+    browser: browserForSelection(arBrowser),
+    viewport: readClientViewport(),
+    connection,
+    prefersReducedMotion,
+    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
+  };
+  const modelSelection = selectImmersiveVariant({ ...input, userIntent: "view3d" });
+  const arSelection = selectImmersiveVariant({ ...input, userIntent: "ar" });
+  const androidArReady =
+    input.device === "android" &&
+    (arSelection.kind === "web" || arSelection.kind === "arLite") &&
+    Boolean(arSelection.url);
+  return {
+    modelSelection,
+    androidArReady,
+    // Scene Viewer reads the viewer's src. Keep it on the selected Android
+    // asset before the user clicks, without an async source swap during launch.
+    modelSrc: androidArReady
+      ? arSelection.url
+      : modelSelection.shouldLoadModel
+        ? modelSelection.url
+        : "",
+    usdzSrc:
+      arBrowser === "ios-safari" && arSelection.kind === "iosUsdz"
+        ? arSelection.url
+        : "",
+  };
+}
+
 function getCurrentPageUrl(): string {
   return getSafeCurrentPageUrl();
 }
@@ -530,19 +575,196 @@ function PremiumLoadingState({
   );
 }
 
+let openViewers = 0;
+
+type PreloadableDish = Parameters<typeof buildDemoDish3dManifest>[0] & {
+  directWebModel3dUrl?: string;
+  directArUsdzUrl?: string;
+  webModel3dBytes?: number;
+  arUsdzBytes?: number;
+};
+
+/** Files the 3D view, then Quick Look on iOS Safari, will need for a dish. */
+function dishFiles(dish: PreloadableDish) {
+  const arBrowser = classifyArBrowser(readLiveArClientSnapshot());
+  const { modelSrc, usdzSrc } = selectDishAssets(
+    buildDemoDish3dManifest(dish),
+    arBrowser,
+    readClientConnection(),
+  );
+  const files: DishAsset[] = [];
+  if (modelSrc) {
+    files.push({
+      href: modelSrc,
+      bytes: dish.webModel3dBytes,
+      directUrl:
+        modelSrc === dish.webModel3dUrl ? dish.directWebModel3dUrl : undefined,
+    });
+    if (usdzSrc) {
+      files.push({ href: usdzSrc, directUrl: dish.directArUsdzUrl, bytes: dish.arUsdzBytes });
+    }
+  }
+  return { files, isAndroid: deviceForSelection(arBrowser) === "android" };
+}
+
+/** Warms the files of the dishes on screen, then of the following ones. */
+export function warmDishModels(
+  visible: PublicMenuDish[],
+  next: PublicMenuDish[],
+) {
+  const { isAndroid } = dishFiles({ slug: "", model3dUrl: "", image: "" });
+  const filesOf = (dish: PublicMenuDish) =>
+    dishFiles({
+      ...dish,
+      arUsdzUrl: dish.arUsdzUrl || dish.usdzUrl,
+      image: "",
+    }).files;
+  // Android reads the real URL again, so the browser cache is enough there.
+  warmDishAssets(visible.flatMap(filesOf), next.flatMap(filesOf), !isAndroid);
+}
+
+/**
+ * Downloads the files of an opened dish. They are kept when the client leaves,
+ * so coming back to the dish does not wait again.
+ */
+export function preloadDishModel(dish: PreloadableDish): () => void {
+  const {
+    files: [model, usdz],
+    isAndroid,
+  } = dishFiles(dish);
+  // An open viewer already downloads these files itself.
+  if (!model || openViewers > 0) return () => {};
+
+  void ensureModelViewerLoaded().catch(() => {});
+
+  if (isAndroid) {
+    // Scene Viewer needs the real URL, so the viewer cannot use a blob. Same
+    // request mode as the viewer's own fetch, so Chromium reuses this one.
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "fetch";
+    link.crossOrigin = "anonymous";
+    link.href = model.href;
+    document.head.append(link);
+    return () => link.remove();
+  }
+
+  // WebKit downloads same-origin and redirected preload links a second time.
+  let left = false;
+  void loadDishAsset(model)
+    .catch(() => {})
+    .then(() => {
+      if (!left && usdz) return loadDishAsset(usdz);
+    })
+    .catch(() => {});
+  return () => {
+    left = true;
+  };
+}
+
+/** Source for the viewer: the page's own download when there is one. */
+function useViewerSrc(modelSrc: string, isRetry: boolean): string {
+  const [preload] = useState(() => ({
+    href: modelSrc,
+    blob: peekDishAsset(modelSrc),
+  }));
+  const [preloadedSrc, setPreloadedSrc] = useState("");
+  const shared =
+    !isRetry && preload.href === modelSrc ? preload.blob : undefined;
+
+  useEffect(() => {
+    openViewers += 1;
+    return () => {
+      openViewers -= 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!shared) return undefined;
+    let cancelled = false;
+    let objectUrl = "";
+    void shared.then(
+      (blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setPreloadedSrc(objectUrl);
+      },
+      () => {
+        if (!cancelled) setPreloadedSrc(modelSrc);
+      },
+    );
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [modelSrc, shared]);
+
+  return shared ? preloadedSrc : modelSrc;
+}
+
 function IosQuickLookArLink({
   href,
   className,
   label,
   onClick,
+  preload = false,
+  preloadingLabel = label,
 }: {
   href: string;
   className: string;
   label: string;
   onClick: () => void;
+  preload?: boolean;
+  preloadingLabel?: string;
 }) {
+  const linkRef = useRef<HTMLAnchorElement | null>(null);
+  // Empty while the USDZ downloads, then a blob URL (or href if it failed).
+  const [readyHref, setReadyHref] = useState(preload ? "" : href);
+  const [openRequested, setOpenRequested] = useState(false);
+
+  useEffect(() => {
+    if (!preload) return undefined;
+    let cancelled = false;
+    let objectUrl = "";
+    void loadDishAsset({ href }).then(
+      (blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setReadyHref(objectUrl);
+      },
+      () => {
+        if (!cancelled) setReadyHref(href);
+      },
+    );
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [href, preload]);
+
+  useEffect(() => {
+    if (readyHref && openRequested) linkRef.current?.click();
+  }, [readyHref, openRequested]);
+
+  const isWaiting = openRequested && !readyHref;
+
   return (
-    <a href={href} rel="ar" className={className} onClick={onClick}>
+    <a
+      ref={linkRef}
+      href={readyHref || href}
+      rel="ar"
+      className={className}
+      aria-busy={isWaiting}
+      onClick={(event) => {
+        if (!readyHref) {
+          event.preventDefault();
+          setOpenRequested(true);
+          return;
+        }
+        setOpenRequested(false);
+        onClick();
+      }}
+    >
       {/* Safari Quick Look exige un enfant img/picture sur les liens rel="ar". */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -551,7 +773,9 @@ function IosQuickLookArLink({
         aria-hidden="true"
         className="pointer-events-none absolute h-px w-px opacity-0"
       />
-      <span className="whitespace-nowrap">{label}</span>
+      <span className={isWaiting ? "whitespace-normal" : "whitespace-nowrap"}>
+        {isWaiting ? preloadingLabel : label}
+      </span>
     </a>
   );
 }
@@ -677,51 +901,25 @@ export function DishModelViewer({
   const manifest = useMemo(() => buildDemoDish3dManifest(dish), [dish]);
   const iosSrc = manifest.variants.iosUsdz?.url ?? "";
   const missingIosAr = isIos && !iosSrc;
-  const selectionDevice = deviceForSelection(arBrowser);
-  const selectionBrowser = browserForSelection(arBrowser);
   const baseConnection = readClientConnection();
   const effectiveConnection = slowNetworkConfirmed
     ? { ...baseConnection, effectiveType: "4g", saveData: false }
     : baseConnection;
-  const viewport = readClientViewport();
-  const modelSelection = selectImmersiveVariant({
+  const {
+    modelSelection,
+    androidArReady,
+    modelSrc,
+    usdzSrc: directIosQuickLookHref,
+  } = selectDishAssets(
     manifest,
-    device: selectionDevice,
-    browser: selectionBrowser,
-    viewport,
-    connection: effectiveConnection,
-    userIntent: "view3d",
+    arBrowser,
+    effectiveConnection,
     prefersReducedMotion,
-    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
-  });
-  const arSelection = selectImmersiveVariant({
-    manifest,
-    device: selectionDevice,
-    browser: selectionBrowser,
-    viewport,
-    connection: effectiveConnection,
-    userIntent: "ar",
-    prefersReducedMotion,
-    allowedExternalOrigins: ALLOWED_3D_CDN_ORIGINS,
-  });
-  const androidArReady =
-    (arSelection.kind === "web" || arSelection.kind === "arLite") &&
-    Boolean(arSelection.url);
-  // Scene Viewer reads this element's src. Keep it on the selected Android
-  // asset before the user clicks, without an async source swap during launch.
-  const modelSrc =
-    isAndroid && androidArReady
-      ? arSelection.url
-      : modelSelection.shouldLoadModel
-        ? modelSelection.url
-        : "";
+  );
+  const viewerSrc = useViewerSrc(modelSrc, modelAttempt > 0);
   const hasModel = Boolean(modelSrc);
   const shouldConfirmSlowNetwork =
     modelSelection.requiresConfirmation && !slowNetworkConfirmed;
-  const directIosQuickLookHref =
-    arBrowser === "ios-safari" && arSelection.kind === "iosUsdz"
-      ? arSelection.url
-      : "";
   const dishHasAndroidAr =
     isSafe3dAssetUrl(
       manifest.variants.web?.url ?? "",
@@ -1193,7 +1391,7 @@ export function DishModelViewer({
                 <model-viewer
                   key={`${modelSrc}-${modelAttempt}`}
                   ref={bindModelViewerRef}
-                  src={modelSrc}
+                  src={viewerSrc || undefined}
                   {...(iosSrc ? { "ios-src": iosSrc } : {})}
                   alt={copy.modelAlt(dish.name)}
                   aria-describedby={quietChrome ? undefined : helpId}
@@ -1237,7 +1435,10 @@ export function DishModelViewer({
                   ) : null}
                   {showIosQuickLookButton ? (
                     <IosQuickLookArLink
+                      key={directIosQuickLookHref}
                       href={directIosQuickLookHref}
+                      preload
+                      preloadingLabel={copy.loadingTitle}
                       label={copy.quickLookCta}
                       onClick={trackArIntent}
                       className="relative inline-flex min-h-11 max-w-full items-center justify-center whitespace-nowrap rounded-full border border-champagne/55 bg-champagne px-6 text-center text-sm font-semibold text-[#17100a] shadow-[0_14px_40px_rgba(0,0,0,0.34)] transition hover:bg-[#e3c785] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-[#10100e]"

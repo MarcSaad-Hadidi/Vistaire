@@ -936,7 +936,7 @@ test("signed upload retry gets a job-scoped runtime path", async () => {
   assert.notEqual(first.reportStoragePath, retry.reportStoragePath);
 });
 
-test("complete rejects report JSON that does not prove sourceStored false", async () => {
+test("complete rejects an invalid sourceStored report without mirroring it to Supabase", async (t) => {
   const env = { VISTAIRE_USDZ_JOB_TOKEN_SECRET: "x".repeat(48) };
   const token = createUsdzRuntimeJobToken({
     owner: { userId: "user_test", email: "owner@vistaire.test" },
@@ -983,42 +983,54 @@ test("complete rejects report JSON that does not prove sourceStored false", asyn
       grounded: true
     }
   };
+  const upload = t.mock.fn(async () => ({ data: {}, error: null }));
   const { client, removed } = mockAdminClient({
+    upload,
     download: async (path) => ({
-      data: new Blob([
-        path.endsWith(".usdz")
-          ? runtimeBytes
-          : Buffer.from(JSON.stringify(invalidReport))
-      ]),
+      data: new Blob([path.endsWith(".usdz") ? runtimeBytes : JSON.stringify(invalidReport)]),
       error: null
     })
   });
 
-  await assert.rejects(
-    () =>
-      completeUsdzRuntimeSignedUpload({
-        adminClient: client,
-        env,
-        input: {
-          jobId: token.jobId,
-          jobToken: token.token,
-          profile: "balanced",
-          sourceBytes: 8000,
-          sourceSha256: "b".repeat(64),
-          runtimeBytes: runtimeBytes.byteLength,
-          runtimeSha256,
-          reportBytes: Buffer.byteLength(JSON.stringify(invalidReport)),
-          geometryOptimization: "done",
-          warnings: [],
-          fails: [],
-          version,
-          runtimeStoragePath,
-          reportStoragePath
-        }
-      }),
-    /sourceStored/
-  );
+  const complete = () =>
+    completeUsdzRuntimeSignedUpload({
+      adminClient: client,
+      env,
+      input: {
+        jobId: token.jobId,
+        jobToken: token.token,
+        profile: "balanced",
+        sourceBytes: 8000,
+        sourceSha256: "b".repeat(64),
+        runtimeBytes: runtimeBytes.byteLength,
+        runtimeSha256,
+        reportBytes: Buffer.byteLength(JSON.stringify(invalidReport)),
+        geometryOptimization: "done",
+        warnings: [],
+        fails: [],
+        version,
+        runtimeStoragePath,
+        reportStoragePath
+      }
+    });
+  await assert.rejects(complete, /sourceStored/);
   assert.deepEqual(removed, [runtimeStoragePath, reportStoragePath]);
+
+  // Even a failed R2 rollback must not leave unvalidated replicas.
+  t.mock.property(process, "env", {
+    ...process.env,
+    R2_STORAGE_ENABLED: "true",
+    R2_S3_ENDPOINT: "https://fixture.invalid",
+    R2_S3_ACCESS_KEY_ID: "test-key",
+    R2_S3_SECRET_ACCESS_KEY: "test-secret"
+  });
+  const { S3Client, GetObjectCommand } = await import("@aws-sdk/client-s3");
+  t.mock.method(S3Client.prototype, "send", async (command) => {
+    if (!(command instanceof GetObjectCommand)) throw new Error("R2 rollback unavailable");
+    return { Body: (await client.storage.from().download(command.input.Key)).data };
+  });
+  await assert.rejects(complete, /sourceStored/);
+  assert.equal(upload.mock.callCount(), 0);
 });
 
 test("complete rejects stale worker reports without physical scale metrics", async () => {
@@ -1333,6 +1345,16 @@ test("complete publishes metrics from the uploaded report, not client JSON", asy
   assert.equal(updates[0].metadata.usdzOptimizationAttemptCount, 1);
   assert.equal(updates[0].metadata.usdzOptimizationSelectedRecipe, "balanced-fit");
   assert.equal(updates[0].metadata.usdzOptimizationRecipeFallbackApplied, true);
+});
+
+test("a new runtime is named as lightened and gets its Brotli twin before the dish is published", () => {
+  const runtimeSha256 = "0123456789ab".padEnd(64, "c");
+  const version = createUsdzRuntimeSignedAssetVersion({ profile: "balanced", runtimeSha256, jobId: "job" });
+  assert.match(version, /-lite-0123456789ab$/);
+  const flow = read("lib/owner/usdzRuntimeJsonFlow.ts");
+  const twin = flow.indexOf("await uploadUsdzBrotliTwin(");
+  assert.ok(twin > flow.indexOf("if (!gate.ok) throw new Error(gate.error);"));
+  assert.ok(twin < flow.indexOf(".update({ has_immersive_view: true"));
 });
 
 test("jobToken verification rejects tampering and expiry", () => {

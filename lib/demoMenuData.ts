@@ -515,7 +515,7 @@ const DISHES: Dish[] = [
     categorySlug: "cocktails",
     shortDescription: "Infusion froide, jus de raisin blanc, mousse d’agrumes.",
     description:
-      "Mocktail premium sans alcool : infusion Earl Grey glacée, jus de raisin blanc pressé, zestes d’agrumes confits et mousse légère bergamote. Rafraîchissant et gastronomique.",
+      "Mocktail sans alcool : infusion Earl Grey glacée, jus de raisin blanc pressé, zestes d’agrumes confits et mousse légère bergamote. Rafraîchissant et gastronomique.",
     price: 18,
     image: "/images/demo/dishes/elixir-bergamote-earl-grey.png",
     imageObjectPosition: "center 31%",
@@ -545,7 +545,7 @@ const RESTAURANT_EN: Restaurant = {
   ...RESTAURANT,
   tagline: "Contemporary French cuisine in the heart of Old Montreal.",
   description:
-    "A seasonal, precise menu shaped around local and international ingredients in an intimate Old Montreal dining room: a sample menu designed to show what a premium mobile restaurant menu can feel like.",
+    "A seasonal, precise menu shaped around local and international ingredients in an intimate Old Montreal dining room: a sample menu designed to show what a mobile restaurant menu can feel like.",
   location: "Old Montreal, Montreal, Quebec",
   cuisineType: "Contemporary Montreal French cuisine",
   contextLine:
@@ -779,7 +779,7 @@ const DISH_TRANSLATIONS_EN: Record<
     name: "Bergamot & Earl Grey elixir",
     shortDescription: "Cold infusion, white grape juice, citrus foam.",
     description:
-      "Premium alcohol-free mocktail with iced Earl Grey, pressed white grape juice, candied citrus zest and light bergamot foam.",
+      "Alcohol-free mocktail with iced Earl Grey, pressed white grape juice, candied citrus zest and light bergamot foam.",
     ingredients: [
       "Earl Grey tea",
       "Candied bergamot",

@@ -19,6 +19,7 @@ import {
   type DishAllergenDeclaration
 } from "./allergens.ts";
 import { capitalizeListItems } from "./listText.ts";
+import { r2PublicAssetUrl, shouldUseR2ForBucket, usdzBrotliTwinPath } from "../storage/r2Config.ts";
 
 export type PublicMenuDish = {
   id: string;
@@ -39,6 +40,10 @@ export type PublicMenuDish = {
   spiceLevel?: number;
   dietaryType?: string;
   imageUrl: string;
+  /** Public Cloudflare files behind the photo URLs, when they exist. */
+  directImageUrl?: string;
+  directThumbnailUrl?: string;
+  directCardUrl?: string;
   thumbnailUrl: string;
   cardUrl: string;
   hasPhoto: boolean;
@@ -50,11 +55,15 @@ export type PublicMenuDish = {
   hasAndroidAr: boolean;
   model3dUrl: string;
   webModel3dUrl: string;
+  /** Public Cloudflare file behind `webModel3dUrl`, used to preload it. */
+  directWebModel3dUrl?: string;
   webModel3dBytes: number;
   arModel3dUrl: string;
   arModel3dBytes: number;
   usdzUrl: string;
   arUsdzUrl: string;
+  /** Public Cloudflare file behind `arUsdzUrl`, used to preload it. */
+  directArUsdzUrl?: string;
   arUsdzBytes: number;
   posterUrl: string;
   modelAssetVersion?: string;
@@ -120,12 +129,24 @@ export type PublicMenuDish = {
 export type PublicDishImageSurface = "thumbnail" | "card" | "display";
 
 export function getPublicDishImageUrl(
-  dish: Pick<PublicMenuDish, "imageUrl" | "thumbnailUrl" | "cardUrl">,
+  dish: Pick<
+    PublicMenuDish,
+    | "imageUrl"
+    | "thumbnailUrl"
+    | "cardUrl"
+    | "directImageUrl"
+    | "directThumbnailUrl"
+    | "directCardUrl"
+  >,
   surface: PublicDishImageSurface
 ): string {
-  if (surface === "thumbnail") return dish.thumbnailUrl || dish.imageUrl;
-  if (surface === "card") return dish.cardUrl || dish.imageUrl;
-  return dish.imageUrl;
+  if (surface === "thumbnail") {
+    return dish.directThumbnailUrl || dish.thumbnailUrl || dish.imageUrl;
+  }
+  if (surface === "card" && (dish.directCardUrl || dish.cardUrl !== dish.imageUrl)) {
+    return dish.directCardUrl || dish.cardUrl || dish.imageUrl;
+  }
+  return dish.directImageUrl || dish.imageUrl;
 }
 
 /**
@@ -790,50 +811,70 @@ function getOptionalNumberFromSources(
 }
 
 const PHOTO_SHA256_PATTERN = /^[a-f0-9]{64}$/i;
-const CARD_DERIVATIVE_MAX_DIMENSION = 768;
+const DERIVATIVE_MAX_DIMENSIONS = { thumbnail: 320, card: 768 } as const;
 
-function hasValidV2CardDerivative(
+/** Storage path of a generated photo size, or "" when it is missing or invalid. */
+function v2DerivativePath(
   metadata: PublicMenuRow,
   restaurantId: string,
-  photoSha256: string
-): boolean {
+  photoSha256: string,
+  variant: keyof typeof DERIVATIVE_MAX_DIMENSIONS
+): string {
   const derivatives = getObject(metadata, ["photoDerivatives", "photo_derivatives"]);
-  const card = getObject(derivatives, ["card"]);
-  const sourceSha256 = getString(card, ["sourceSha256", "source_sha256"], "").toLowerCase();
-  const outputSha256 = getString(card, ["outputSha256", "output_sha256", "sha256"], "").toLowerCase();
-  const legacySha256 = getString(card, ["sha256"], "").toLowerCase();
-  const rawStoragePath = card.storagePath ?? card.storage_path;
+  const derivative = getObject(derivatives, [variant]);
+  const sourceSha256 = getString(derivative, ["sourceSha256", "source_sha256"], "").toLowerCase();
+  const outputSha256 = getString(derivative, ["outputSha256", "output_sha256", "sha256"], "").toLowerCase();
+  const legacySha256 = getString(derivative, ["sha256"], "").toLowerCase();
+  const rawStoragePath = derivative.storagePath ?? derivative.storage_path;
   const storagePath = typeof rawStoragePath === "string" ? rawStoragePath : "";
   const normalizedPhotoSha256 = photoSha256.toLowerCase();
-  const expectedStoragePath = `restaurants/${restaurantId}/photos/derivatives/${normalizedPhotoSha256}/dish-photo-v2/card-${outputSha256}.webp`;
-  const width = getNumber(card, ["width"], 0);
-  const height = getNumber(card, ["height"], 0);
-  const bytes = getNumber(card, ["bytes"], 0);
-  const generatedAt = getString(card, ["generatedAt", "generated_at"], "");
+  const expectedStoragePath = `restaurants/${restaurantId}/photos/derivatives/${normalizedPhotoSha256}/dish-photo-v2/${variant}-${outputSha256}.webp`;
+  const width = getNumber(derivative, ["width"], 0);
+  const height = getNumber(derivative, ["height"], 0);
+  const bytes = getNumber(derivative, ["bytes"], 0);
+  const generatedAt = getString(derivative, ["generatedAt", "generated_at"], "");
 
-  return (
-    card.schemaVersion === 2 &&
-    card.recipeId === "dish-photo-v2" &&
-    card.variant === "card" &&
+  const isValid =
+    derivative.schemaVersion === 2 &&
+    derivative.recipeId === "dish-photo-v2" &&
+    derivative.variant === variant &&
     Boolean(restaurantId) &&
     PHOTO_SHA256_PATTERN.test(photoSha256) &&
     sourceSha256 === normalizedPhotoSha256 &&
     PHOTO_SHA256_PATTERN.test(outputSha256) &&
     (!legacySha256 || legacySha256 === outputSha256) &&
     storagePath === expectedStoragePath &&
-    card.contentType === "image/webp" &&
-    card.format === "webp" &&
+    derivative.contentType === "image/webp" &&
+    derivative.format === "webp" &&
     Number.isInteger(width) &&
     width > 0 &&
-    width <= CARD_DERIVATIVE_MAX_DIMENSION &&
+    width <= DERIVATIVE_MAX_DIMENSIONS[variant] &&
     Number.isInteger(height) &&
     height > 0 &&
-    height <= CARD_DERIVATIVE_MAX_DIMENSION &&
+    height <= DERIVATIVE_MAX_DIMENSIONS[variant] &&
     Number.isInteger(bytes) &&
     bytes > 0 &&
     Number.isFinite(Date.parse(generatedAt)) &&
-    Boolean(getString(card, ["encoder"], ""))
-  );
+    Boolean(getString(derivative, ["encoder"], ""));
+  return isValid ? storagePath : "";
+}
+
+/** Public Cloudflare address of a published photo, or "" when it has none. */
+function directPhotoUrl(
+  metadata: PublicMenuRow,
+  siteUrl: string,
+  dishId: string,
+  storagePath: string
+): string {
+  const bucket = getString(metadata, ["photoStorageBucket"], "");
+  if (
+    !storagePath ||
+    !siteUrl.startsWith(`/api/public/menu-dishes/${dishId}/photo?v=`) ||
+    !shouldUseR2ForBucket(bucket)
+  ) {
+    return "";
+  }
+  return r2PublicAssetUrl(bucket, storagePath) ?? "";
 }
 
 function canonicalDishPhotoVariantUrl(
@@ -875,6 +916,32 @@ function versionCanonicalDishPhotoUrl(
   params.set("v", version);
   if (variant) params.set("variant", variant);
   return `${canonicalPath}?${params.toString()}`;
+}
+
+/** Public Cloudflare address of a published model, or "" when it has none. */
+function directModelUrl(
+  metadata: PublicMenuRow,
+  restaurantId: string,
+  routeUrl: string,
+  kind: "web" | "ar-ios"
+): string {
+  const [bucketKey, pathKey, extension] =
+    kind === "web"
+      ? ["webModel3dStorageBucket", "webModel3dStoragePath", "glb"]
+      : ["arUsdzStorageBucket", "arUsdzStoragePath", "usdz"];
+  const bucket = getString(metadata, [bucketKey], "");
+  const path = getString(metadata, [pathKey], "");
+  const prefix = `restaurants/${restaurantId}/models/${kind}/`;
+  const file = path.startsWith(prefix) ? path.slice(prefix.length) : "";
+  if (
+    !routeUrl.startsWith("/api/public/menu-dishes/") ||
+    !shouldUseR2ForBucket(bucket) ||
+    !new RegExp(`^[a-z0-9][a-z0-9._-]*\\.${extension}$`, "i").test(file)
+  ) {
+    return "";
+  }
+  // Lightened USDZ files ("-lite-<hash>") have a Brotli-compressed twin.
+  return r2PublicAssetUrl(bucket, usdzBrotliTwinPath(path) ?? path) ?? "";
 }
 
 function mapDishRow(
@@ -942,7 +1009,24 @@ function mapDishRow(
     photoSha256,
     "thumbnail"
   );
-  const cardUrl = hasValidV2CardDerivative(metadata, restaurantId, photoSha256)
+  const thumbnailPath = v2DerivativePath(metadata, restaurantId, photoSha256, "thumbnail");
+  const cardPath = v2DerivativePath(metadata, restaurantId, photoSha256, "card");
+  const originalPath = getString(metadata, ["photoStoragePath"], "");
+  const originalsPrefix = `restaurants/${restaurantId}/photos/originals/`;
+  // The site route owns the choice when a large size was generated.
+  const isDirectOriginal =
+    !getObject(metadata, ["photoDerivatives"]).display &&
+    originalPath.startsWith(originalsPrefix) &&
+    /^[a-z0-9][a-z0-9._-]*$/i.test(originalPath.slice(originalsPrefix.length));
+  const directImageUrl = directPhotoUrl(
+    metadata,
+    imageUrl,
+    dishId,
+    isDirectOriginal ? originalPath : ""
+  );
+  const directThumbnailUrl = directPhotoUrl(metadata, thumbnailUrl, dishId, thumbnailPath);
+  const directCardUrl = directPhotoUrl(metadata, imageUrl, dishId, cardPath);
+  const cardUrl = cardPath
     ? canonicalDishPhotoVariantUrl(dishId, photoSha256, "card")
     : imageUrl;
   const model3dUrl = getSafeStringFromSources(row, metadata, ["model3dUrl", "model3d_url"]);
@@ -961,6 +1045,8 @@ function mapDishRow(
       "iosUsdzUrl",
       "ios_usdz_url"
     ]) || usdzUrl;
+  const directWebModel3dUrl = directModelUrl(metadata, restaurantId, webModel3dUrl, "web");
+  const directArUsdzUrl = directModelUrl(metadata, restaurantId, arUsdzUrl, "ar-ios");
   const webModel3dBytes = normalizeModelAssetBytes(
     getNumberFromSources(row, metadata, [
       "webModel3dBytes",
@@ -1138,6 +1224,9 @@ function mapDishRow(
     imageUrl,
     thumbnailUrl,
     cardUrl,
+    ...(directImageUrl ? { directImageUrl } : {}),
+    ...(directThumbnailUrl ? { directThumbnailUrl } : {}),
+    ...(directCardUrl ? { directCardUrl } : {}),
     hasPhoto: Boolean(imageUrl),
     photoStatus:
       imageUrl
@@ -1154,11 +1243,13 @@ function mapDishRow(
     hasAndroidAr,
     model3dUrl,
     webModel3dUrl,
+    ...(directWebModel3dUrl ? { directWebModel3dUrl } : {}),
     webModel3dBytes,
     arModel3dUrl,
     arModel3dBytes,
     usdzUrl,
     arUsdzUrl,
+    ...(directArUsdzUrl ? { directArUsdzUrl } : {}),
     arUsdzBytes,
     posterUrl,
     ...(modelAssetVersion ? { modelAssetVersion } : {}),

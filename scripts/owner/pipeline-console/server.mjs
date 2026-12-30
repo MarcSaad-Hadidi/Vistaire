@@ -10,7 +10,8 @@
  *
  * Zéro dépendance (node:http uniquement).
  *
- *   node server.mjs   →  http://127.0.0.1:8130
+ *   node server.mjs           →  http://127.0.0.1:8130
+ *   node server.mjs --phone   →  aussi ouvrable depuis un téléphone du même Wi-Fi
  */
 
 import { spawn, execFile } from "node:child_process";
@@ -28,15 +29,17 @@ import {
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
+import { createSocket } from "node:dgram";
+import { once } from "node:events";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(ROOT, "public");
 const DATA = join(ROOT, "data");
 const CONFIG = JSON.parse(readFileSync(join(ROOT, "config.json"), "utf8"));
 
-const HOST = process.env.CONSOLE_HOST || CONFIG.host || "127.0.0.1";
+const HOST = process.argv.includes("--phone") ? "0.0.0.0" : process.env.CONSOLE_HOST || CONFIG.host || "127.0.0.1";
 const PORT = Number(process.env.CONSOLE_PORT || CONFIG.port || 8130);
-const URL_HOST = HOST.includes(":") ? `[${HOST}]` : HOST;
+const URL_HOST = HOST === "0.0.0.0" ? "127.0.0.1" : HOST.includes(":") ? `[${HOST}]` : HOST;
 const MAX_UPLOAD = 250 * 1024 * 1024;
 
 const VARIANTS_PY = resolve(ROOT, CONFIG.variantsScript || "./usdz_variants.py");
@@ -407,6 +410,21 @@ function runVariantsViaScript(job, variantsDir) {
   });
 }
 
+/** Le fichier déposé, sans optimisation : pour le juger sur un vrai téléphone. */
+function finishDirectJob(job) {
+  job.results = [{
+    variant: "direct",
+    label: "Fichier déposé",
+    file: basename(job.sourcePath),
+    bytes: job.sourceBytes,
+    reduction: 0,
+    url: `/api/files/${job.id}/original.usdz`,
+  }];
+  job.status = "done";
+  job.progress = 1;
+  persistJob(job);
+}
+
 function runSingleJob(job) {
   const jobDir = join(DATA, "jobs", job.id);
   const outPath = join(jobDir, "runtime.usdz");
@@ -517,10 +535,10 @@ async function handleRun(req, res) {
     sendJson(res, 400, { ok: false, error: "Un fichier .usdz est requis." });
     return;
   }
-  if (!["single", "variants"].includes(mode) || !PROFILES.includes(profile) || !DISH_KINDS.some((d) => d.id === dishKind)) {
+  if (!["single", "variants", "direct"].includes(mode) || !PROFILES.includes(profile) || !DISH_KINDS.some((d) => d.id === dishKind)) {
     return sendJson(res, 400, { ok: false, error: "Mode, profil ou type de plat invalide." });
   }
-  if (OPTIMIZER_MJS && !existsSync(OPTIMIZER_MJS)) {
+  if (mode !== "direct" && OPTIMIZER_MJS && !existsSync(OPTIMIZER_MJS)) {
     return sendJson(res, 400, { ok: false, error: "Optimiseur configuré introuvable." });
   }
   if (mode === "single" && !OPTIMIZER_MJS) {
@@ -560,11 +578,16 @@ async function handleRun(req, res) {
   emit(id, { type: "log", text: `Source : ${file.name} (${(file.size / 1048576).toFixed(1)} Mo)` });
   emit(id, {
     type: "log",
-    text: mode === "variants" ? "Mode : 4 variantes (r50 / r25 / r15 / r10)" : `Mode : profil unique (${profile})`,
+    text: {
+      variants: "Mode : 4 variantes (r50 / r25 / r15 / r10)",
+      single: `Mode : profil unique (${profile})`,
+      direct: "Mode : test sur téléphone, sans optimisation",
+    }[mode],
   });
   persistJob(job);
 
-  if (mode === "variants") runVariantsJob(job);
+  if (mode === "direct") finishDirectJob(job);
+  else if (mode === "variants") runVariantsJob(job);
   else runSingleJob(job);
 
   sendJson(res, 202, { ok: true, jobId: id });
@@ -642,6 +665,31 @@ function handleChoose(req, res, id) {
   });
 }
 
+/** Adresse de la console vue depuis un téléphone, avec son code QR. */
+async function handlePhone(req, res, jobId) {
+  let base = null;
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(req.headers.host || "")) {
+    base = `${req.headers["x-forwarded-proto"] === "https" ? "https" : "http"}://${req.headers.host}`;
+  } else if (HOST === "0.0.0.0") {
+    // « connect » en UDP n’envoie rien : il désigne la carte réseau réellement utilisée,
+    // et non une carte virtuelle (WSL, VirtualBox).
+    const probe = createSocket("udp4");
+    probe.connect(53, "1.1.1.1");
+    try {
+      await once(probe, "connect");
+      base = `http://${probe.address().address}:${server.address().port}`;
+    } catch {
+      /* ordinateur hors ligne */
+    } finally {
+      probe.close();
+    }
+  }
+  if (!base) return sendJson(res, 200, { ok: true, url: null });
+  const url = `${base}/?token=${encodeURIComponent(TOKEN)}${jobId ? `&job=${encodeURIComponent(jobId)}` : ""}`;
+  const { default: QRCode } = await import("qrcode");
+  return sendJson(res, 200, { ok: true, url, qr: await QRCode.toDataURL(url, { margin: 2, width: 260 }) });
+}
+
 function handleChoices(res) {
   try {
     const choices = JSON.parse(readFileSync(join(DATA, "choices.json"), "utf8"));
@@ -689,6 +737,7 @@ const server = createServer(async (req, res) => {
     if (stopping) return sendJson(res, 503, { ok: false, error: "Console en cours d’arrêt." });
 
     if (req.method === "GET" && path === "/api/health") return await handleHealth(res);
+    if (req.method === "GET" && path === "/api/phone") return await handlePhone(req, res, url.searchParams.get("job"));
     if (req.method === "GET" && path === "/api/choices") return handleChoices(res);
     if (req.method === "GET" && path === "/api/jobs") return handleJobs(res);
     if (req.method === "POST" && path === "/api/run") {
@@ -717,6 +766,7 @@ const server = createServer(async (req, res) => {
     if (["GET", "HEAD"].includes(req.method) && m) {
       const job = getJob(m[1]);
       if (!job || job.status !== "done") return sendJson(res, 404, { ok: false });
+      if (m[2] === "original.usdz") return sendFile(req, res, job.sourcePath, MIME[".usdz"]);
       const jobDir = join(DATA, "jobs", m[1]);
       const filePath = resolve(join(jobDir, decodeURIComponent(m[2])));
       const allowed = job.results.some((r) =>

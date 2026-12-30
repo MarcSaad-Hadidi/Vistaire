@@ -1,6 +1,8 @@
 "use client";
 
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
+import { sitePhotoFallback } from "@/components/menu/dishPhoto";
+import { useMenuModelPreload } from "@/components/menu/useMenuModelPreload";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -319,6 +321,7 @@ export function TrouvableDishVisual({
           alt=""
           loading="lazy"
           src={imageUrl}
+          {...sitePhotoFallback(dish)}
         />
       </span>
     );
@@ -472,6 +475,7 @@ export function TrouvablePremiumMenuExperience({
   );
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>(null);
   const analyticsRef = useVisibleMenuAnalytics(menu, displayMode === "public" && activeSheet !== "dish");
+  useMenuModelPreload(analyticsRef, menu.dishes, displayMode === "public");
   const [waiterTopic, setWaiterTopic] = useState<WaiterTopic>("recommendation");
   const [tableNumber, setTableNumber] = useState(query?.table?.slice(0, 24) ?? "");
   const [localMessage, setLocalMessage] = useState("");

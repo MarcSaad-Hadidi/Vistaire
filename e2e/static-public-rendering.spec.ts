@@ -31,8 +31,8 @@ const STATIC_ROUTE_PAIRS = [
   ["/prendre-rendez-vous", "/en/book-a-call"],
   ["/apercu-restaurateur", "/en/restaurant-preview"],
   [
-    "/guides/anatomie-menu-digital-premium",
-    "/en/guides/premium-digital-menu-anatomy"
+    "/guides/anatomie-menu-digital-restaurant",
+    "/en/guides/digital-restaurant-menu-anatomy"
   ],
   [
     "/guides/menu-qr-mobile-sans-application",
@@ -69,8 +69,8 @@ const REPRESENTATIVE_430_ROUTES = [
   "/en",
   "/a-propos",
   "/en/about",
-  "/guides/anatomie-menu-digital-premium",
-  "/en/guides/premium-digital-menu-anatomy"
+  "/guides/anatomie-menu-digital-restaurant",
+  "/en/guides/digital-restaurant-menu-anatomy"
 ] as const;
 
 const EXPECTED_DISCOVERY_LINKS = [

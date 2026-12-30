@@ -1355,15 +1355,15 @@ function LandingContent({ sceneStarted }) {
               chapterRef={ref("hero")}
               className="hero"
             >
-              <span className="hero-kicker">
-                {t("Pensé pour vos plats. Créé pour vos tables.")}
-              </span>
-              <h1 id="hero-title" className="hero-word">
-                VISTAIRE
+              <h1 id="hero-title" className="hero-kicker">
+                {t("Menu digital et QR code pour restaurant")}
               </h1>
+              <p className="hero-word" aria-hidden="true">
+                VISTAIRE
+              </p>
               <p className="hero-copy">
                 {t(
-                  "Donnez envie avant la première bouchée. Une carte mobile, visuelle et fidèle à votre restaurant.",
+                  "Donnez envie avant la première bouchée. Vos plats photographiés chez vous, sur une carte à votre image.",
                 )}
               </p>
               <div className="hero-glass">
@@ -1405,7 +1405,7 @@ function LandingContent({ sceneStarted }) {
                 </span>
                 <p>
                   {t(
-                    "Un simple geste ouvre tout l’univers de votre restaurant. Vos plats, vos prix, vos histoires. Une vraie carte, pensée pour le mobile.",
+                    "Le client scanne le QR code. Vos plats, vos photos et vos prix s’ouvrent dans sa main. Une vraie carte, faite pour le téléphone.",
                   )}
                 </p>
                 <Action href={link("/demo")}>
@@ -1435,7 +1435,7 @@ function LandingContent({ sceneStarted }) {
                 </h2>
                 <p>
                   {t(
-                    "Un menu qui s’ouvre instantanément. Une expérience fidèle à votre restaurant.",
+                    "Un scan, et la carte est là. Avec vos couleurs, vos photos, vos mots.",
                   )}
                 </p>
               </Heading>
@@ -1485,21 +1485,21 @@ function LandingContent({ sceneStarted }) {
                 eyebrow: t("Une carte claire"),
                 title: t("De l’envie à la première bouchée."),
                 description: t(
-                  "Des catégories lisibles, une navigation intuitive et une expérience rapide. Le menu s’ouvre dans le navigateur du client.",
+                  "Une catégorie, un plat, un prix. Rien à agrandir, rien à installer. Le menu s’ouvre dans le navigateur du client.",
                 ),
               },
               {
                 eyebrow: t("Des plats qui se racontent"),
                 title: t("Vos signatures, sous tous les angles."),
                 description: t(
-                  "La 3D apporte un vrai plus aux plats qui le méritent. Explorez leur présentation avant de les découvrir à table.",
+                  "Le client fait le tour du plat avant de le commander. La hauteur, le dressage, le détail que la photo ne montre pas.",
                 ),
               },
               {
                 eyebrow: t("Le bon choix, simplement"),
                 title: t("Les bonnes informations. Au bon endroit."),
                 description: t(
-                  "Prix, descriptions, langues et allergènes : votre carte aide chacun à choisir avec confiance.",
+                  "Le prix, les allergènes et la description sur la fiche de chaque plat, dans la langue du client.",
                 ),
               },
             ].map((feature, index) => (
@@ -1548,7 +1548,7 @@ function LandingContent({ sceneStarted }) {
               {" "}<br />
               <em>{t("de votre table.")}</em>
             </h2>
-            <p>{t("Des matières et des lignes choisies pour votre lieu.")}</p>
+            <p>{t("En bois ou en acrylique. Choisi pour votre table.")}</p>
           </Heading>
           <FocusFrame aria-hidden="true" />
           <Action dark onClick={() => setFlip(!flip)} aria-pressed={flip}>

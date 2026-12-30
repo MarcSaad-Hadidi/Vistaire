@@ -2,8 +2,8 @@ import type { RestaurateurPreviewLocale, RestaurateurPreviewMetricId } from "./t
 
 const fr = {
   introBadge: "Aperçu restaurateur",
-  h1: "Explorez le vrai fonctionnement du dashboard Vistaire.",
-  lead: "Suivez un parcours dans le Studio : lire les chiffres, explorer les graphiques, gérer les plats et préparer le service.",
+  h1: "Gérez votre menu digital, côté restaurant.",
+  lead: "Un plat n’est plus disponible ? Vous le signalez. Un plat attire les regards ? Vous le voyez. Le Studio Vistaire réunit vos plats et l’activité de votre carte. Il est compris avec l’option Pilotage.",
   demoLabel: "Données de démonstration",
   demoStatement: "Cette vidéo montre une démonstration avec des données fictives et des actions simulées. Aucune donnée client n’est affichée ni modifiée.",
   screenStatement: "L’écran affiche le dashboard de démonstration : ses chiffres sont fictifs. Aucune donnée client n’est affichée ni modifiée.",
@@ -79,17 +79,17 @@ const fr = {
   incompatibleSeries: "Les séries doivent partager les mêmes repères.",
   delta: "Écart",
   qrBadge: "Carte exemple",
-  qrTitle: "Scannez la carte publique de démonstration.",
-  qrBody: "Le QR dirige uniquement vers la carte publique Vistaire. Il ne donne jamais accès au dashboard privé.",
+  qrTitle: "Scannez. Voyez ce que voit le client.",
+  qrBody: "Ce QR code ouvre la carte exemple. L’espace du restaurateur reste privé.",
   qrAria: "QR code vers la carte exemple Vistaire",
-  finalTitle: "Reconnaissez le produit avant votre premier service.",
-  finalBody: "Découvrez comment le Studio rassemble les chiffres de votre carte et la disponibilité de vos plats. La vidéo est enregistrée dans un environnement de démonstration."
+  finalTitle: "Une carte pour vos clients. Un espace pour vous.",
+  finalBody: "Vos clients découvrent les plats. Vous suivez les ouvertures, les plats consultés et les disponibilités. La vidéo présente des données fictives."
 } as const;
 
 const en = {
   introBadge: "Restaurant preview",
-  h1: "Explore how the Vistaire dashboard really works.",
-  lead: "Follow a journey through Studio: read your metrics, explore charts, manage dishes and prepare for service.",
+  h1: "Manage your digital menu, from the restaurant’s side.",
+  lead: "A dish runs out? You mark it. A dish draws attention? You see it. The Vistaire Studio brings together your dishes and the activity of your menu. It comes with the Pilotage option.",
   demoLabel: "Demo data",
   demoStatement: "This video shows a demonstration with fictional data and simulated actions. No customer data is displayed or modified.",
   screenStatement: "The screen shows the demo dashboard: its figures are fictional. No customer data is displayed or modified.",
@@ -165,11 +165,11 @@ const en = {
   incompatibleSeries: "The series must share the same markers.",
   delta: "Difference",
   qrBadge: "Sample menu",
-  qrTitle: "Scan the public sample menu.",
-  qrBody: "The QR only opens the public Vistaire menu. It never provides access to the private dashboard.",
+  qrTitle: "Scan. See what guests see.",
+  qrBody: "This QR code opens the sample menu. The restaurant’s own space stays private.",
   qrAria: "QR code to the Vistaire sample menu",
-  finalTitle: "Recognize the product before your first service.",
-  finalBody: "Discover how Studio brings your menu activity and dish availability together. This video was recorded in a demonstration environment."
+  finalTitle: "A menu for your guests. A space for you.",
+  finalBody: "Your guests discover the dishes. You follow menu opens, viewed dishes and availability. The video shows fictional data."
 };
 
 export const RESTAURATEUR_PREVIEW_COPY = { fr, en } as const;

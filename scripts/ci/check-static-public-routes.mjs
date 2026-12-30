@@ -14,7 +14,7 @@ export const NAMED_STATIC_PUBLIC_ROUTES = Object.freeze([
   "/menu-qr-code-restaurant",
   "/menu-3d-ar-restaurant",
   "/tarifs-menu-digital-restaurant",
-  "/guides/anatomie-menu-digital-premium",
+  "/guides/anatomie-menu-digital-restaurant",
   "/guides/menu-qr-mobile-sans-application",
   "/guides/3d-restaurant-utile-vs-gadget",
   "/apercu-restaurateur",
@@ -27,7 +27,7 @@ export const NAMED_STATIC_PUBLIC_ROUTES = Object.freeze([
   "/en/qr-code-restaurant-menu",
   "/en/3d-ar-restaurant-menu",
   "/en/pricing-digital-restaurant-menu",
-  "/en/guides/premium-digital-menu-anatomy",
+  "/en/guides/digital-restaurant-menu-anatomy",
   "/en/guides/mobile-qr-menu-without-app",
   "/en/guides/restaurant-3d-useful-vs-gimmick",
   "/en/restaurant-preview"

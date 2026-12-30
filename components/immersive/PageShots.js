@@ -79,7 +79,7 @@ const SHOTS = {
   "guide-journey-scan": { view: [-0.25, 0.3], stand: { at: [-0.45, 0.3], scale: 0.95, yaw: 0.3 }, phone: { at: [0.9, 1.1], scale: 0.8, yaw: -0.45, lift: 0.25, tilt: -0.3 } },
   "guide-journey-read": { view: [0.2, 0.05], phone: { at: [0, 1.3], scale: 1.25, yaw: -0.15, turn: 0.3, tilt: -0.25 } },
   "guide-journey-table": { view: [0.6, 0.55], dish: { at: [0, 0.5] }, phone: { at: [-1.55, 0.9], scale: 0.65, flat: true, yaw: 0.2 }, stand: { at: [1.4, -0.2], scale: 0.8, yaw: -0.5 } },
-  // Guide, premium menu anatomy: the plan, the screen, the plate.
+  // Guide, menu anatomy: the plan, the screen, the plate.
   "guide-anatomy-plan": { view: [0, 1.4], phone: { at: [-1.4, 0.6], scale: 0.8, flat: true }, dish: { at: [0.6, 0.5], scale: 0.9 } },
   "guide-anatomy-screen": { view: [-0.3, 0.12], phone: { at: [0, 1.1], scale: 1.3, yaw: 0.3, turn: -0.4 } },
   "guide-anatomy-plate": { view: [0.4, 0.2], dish: { at: [0, 0.8], scale: 1.15, turn: 1 }, phone: { at: [-1.5, 0.2], scale: 0.75, yaw: 0.5 } },
@@ -136,6 +136,18 @@ const SHOTS = {
   "geo-12-2": { view: [-0.7, 0.15], dish: { at: [0.55, 0.6], scale: 0.9 }, phone: { at: [-1.05, 0.7], scale: 0.85, yaw: 0.55 } },
   "geo-12-3": { view: [0.35, 1.25], phone: { at: [0, 0.7], flat: true, yaw: -0.2 } },
   "geo-12-4": { view: [0.9, 0.3], phone: { at: [1.05, 0.7], scale: 0.85, yaw: -0.6 }, dish: { at: [-0.65, 0.5], scale: 0.9 } },
+  "geo-13-1": { view: [0.35, 0.3], dish: { at: [-0.7, 0.6], scale: 0.95, turn: 0.4 }, phone: { at: [0.95, 0.7], scale: 0.85, yaw: -0.45 } },
+  "geo-13-2": { view: [-0.4, 0.45], dish: { at: [0, 0.6], scale: 1.2, turn: -0.6 } },
+  "geo-13-3": { view: [0.2, 0.15], phone: { at: [0, 1.1], scale: 1.2, yaw: -0.2, turn: 0.4 } },
+  "geo-13-4": { view: [-0.8, 0.4], phone: { at: [-0.95, 0.7], scale: 0.85, yaw: 0.5 }, dish: { at: [0.7, 0.5], scale: 0.9 } },
+  "geo-14-1": { view: [0.35, 0.2], stand: { at: [0, 0.5], scale: 1.15, yaw: -0.4, turn: 0.45 } },
+  "geo-14-2": { view: [-0.5, 0.3], stand: { at: [-0.75, 0.4], scale: 0.95, yaw: 0.35 }, dish: { at: [0.9, 0.7], scale: 0.8 } },
+  "geo-14-3": { view: [0.45, 0.25], stand: { at: [0.75, 0.4], scale: 0.95, yaw: -0.35 }, phone: { at: [-0.85, 0.7], scale: 0.85, yaw: 0.45 } },
+  "geo-14-4": { view: [0, 0.5], stand: { at: [0, 0.4], scale: 1.1, yaw: 0.2 } },
+  "geo-15-1": { view: [-0.3, 0.25], phone: { at: [-0.8, 0.7], scale: 0.9, yaw: 0.45 }, stand: { at: [0.8, 0.4], scale: 0.9, yaw: -0.35 } },
+  "geo-15-2": { view: [0.5, 0.35], phone: { at: [0, 0.9], scale: 1.15, yaw: -0.25, turn: 0.3 } },
+  "geo-15-3": { view: [-0.35, 0.3], dish: { at: [0, 0.6], scale: 1.2, turn: 0.7 } },
+  "geo-15-4": { view: [0.7, 0.45], stand: { at: [-0.8, 0.4], scale: 0.9, yaw: 0.35 }, dish: { at: [0.8, 0.6], scale: 0.85 } },
 };
 
 export const isPageShot = (section) => Object.hasOwn(SHOTS, section);

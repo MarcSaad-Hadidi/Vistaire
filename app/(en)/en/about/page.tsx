@@ -7,7 +7,7 @@ import { socialImages, absoluteUrl, buildBreadcrumbJsonLd, buildWebPageJsonLd } 
 const canonicalPath = "/en/about";
 const title = "About Vistaire";
 const description =
-  "Vistaire turns a restaurant QR code into a premium mobile-first digital menu for high-end restaurants.";
+  "Vistaire is a Montreal studio creating digital and QR code menus for restaurants, from dish photography to the stand on the table.";
 
 export const metadata: Metadata = {
   title,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: absoluteUrl(canonicalPath),
     title,
     description:
-      "A premium digital menu that extends the restaurant experience without replacing service.",
+      "A digital menu that extends the restaurant experience without replacing service.",
     locale: LOCALE_OPEN_GRAPH.en,
     type: "website"
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "A premium digital menu that extends the restaurant experience without replacing service."
+      "A digital menu that extends the restaurant experience without replacing service."
   }
 };
 

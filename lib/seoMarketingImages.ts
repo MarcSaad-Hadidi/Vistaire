@@ -75,7 +75,7 @@ export const SEO_MARKETING_IMAGES: Record<string, { src: string; alt: { fr: stri
     }
   },
   "G11:hero": {
-    "src": "/images/marketing/geo-premium-room.webp",
+    "src": "/images/marketing/geo-botanical-room.webp",
     "alt": {
       "fr": "Salon feutré aux sièges verts et au décor botanique, inspiré de Sauge Noire",
       "en": "Quiet salon with green seats and botanical decor inspired by Sauge Noire"
@@ -103,7 +103,7 @@ export const SEO_MARKETING_IMAGES: Record<string, { src: string; alt: { fr: stri
     }
   },
   "AR:premium": {
-    "src": "/images/marketing/ar-premium-dessert.webp",
+    "src": "/images/marketing/ar-signature-dessert.webp",
     "alt": {
       "fr": "Chocolat fumé Sauge Noire accompagné de sa vraie fiche sur téléphone",
       "en": "Sauge Noire smoked chocolate dessert beside its authentic phone dish page"
@@ -117,7 +117,7 @@ export const SEO_MARKETING_IMAGES: Record<string, { src: string; alt: { fr: stri
     }
   },
   "G1:premium": {
-    "src": "/images/marketing/geo-qr-premium.webp",
+    "src": "/images/marketing/geo-qr-table.webp",
     "alt": {
       "fr": "Carte Maison Élyse ouverte sur téléphone au-dessus d’une table dressée",
       "en": "Maison Élyse menu open on a phone above a set dining table"
@@ -173,7 +173,7 @@ export const SEO_MARKETING_IMAGES: Record<string, { src: string; alt: { fr: stri
     }
   },
   "G11:proof": {
-    "src": "/images/marketing/geo-premium-dish.webp",
+    "src": "/images/marketing/geo-signature-dish.webp",
     "alt": {
       "fr": "Téléphone présentant la fiche du homard bleu de Maison Élyse, à côté du plat",
       "en": "Phone showing the Maison Élyse blue lobster page beside the matching dish"
@@ -313,7 +313,7 @@ export const SEO_MARKETING_IMAGES: Record<string, { src: string; alt: { fr: stri
     }
   },
   "DIGITAL:premium": {
-    "src": "/images/marketing/digital-premium-burger.webp",
+    "src": "/images/marketing/digital-signature-burger.webp",
     "alt": {
       "fr": "Burger signature Trouvable servi au comptoir avec sa fiche sur téléphone",
       "en": "Trouvable signature burger served at the counter with its dish page on a phone"

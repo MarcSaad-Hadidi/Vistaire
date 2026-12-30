@@ -9,8 +9,9 @@ Design constraints (P0):
   runtime + report to caller-provided temp paths.
 - It refuses to write into `public/` or a repo-tracked tree.
 - It cleans its own extraction workspace in a `finally` block.
-- Geometry decimation is NOT faked: it is reported as "skipped" with a reason,
-  because reliable USD mesh decimation is not implemented here.
+- Geometry reduction is NOT faked: it runs in Blender and is reported as "skipped"
+  with a reason when it did not happen. The last step keeps the lightest runtime
+  that renders the same as the full one.
 
 It uses Pixar OpenUSD (`pxr`) for extraction/packaging and Pillow for texture
 re-encoding. Data maps (normal / roughness / metallic / occlusion) are resized
@@ -48,7 +49,10 @@ except Exception as exc:  # pragma: no cover - environment guard
     sys.exit(3)
 
 try:
-    from PIL import Image  # type: ignore
+    from PIL import Image, ImageFile  # type: ignore
+
+    # The default JPEG buffer is too small for very detailed 2K textures.
+    ImageFile.MAXBLOCK = 2**25
 except Exception as exc:  # pragma: no cover - environment guard
     print(
         json.dumps(
@@ -140,6 +144,7 @@ class Report:
     removed_objects: list[str] = field(default_factory=list)
     optimized_objects: list[dict] = field(default_factory=list)
     physical_scale: dict = field(default_factory=dict)
+    lightening: dict = field(default_factory=dict)
     layer_optimization: str = "skipped"
     root_layer_entry: str = ""
     internal_files: list[dict] = field(default_factory=list)
@@ -196,6 +201,7 @@ def report_to_dict(report: Report) -> dict:
         "removedObjects": report.removed_objects,
         "optimizedObjects": report.optimized_objects,
         "physicalScale": report.physical_scale,
+        "lightening": report.lightening,
         "layerOptimization": report.layer_optimization,
         "rootLayerEntry": report.root_layer_entry,
         "internalFiles": report.internal_files,
@@ -413,7 +419,8 @@ def run_blender_geometry_pass(
         return root_layer
 
     script = Path(__file__).with_name("blender_usdz_geometry_optimizer.py")
-    optimized_root = root_layer.parent / "__vistaire_geometry_optimized.usdc"
+    # Never the name of the root layer: OpenUSD still holds that file open and would read stale data.
+    optimized_root = root_layer.parent / f"{root_layer.stem}-geometry.usdc"
     metrics_path = workspace / "geometry-metrics.json"
     command = [
         blender,
@@ -514,6 +521,62 @@ def run_blender_geometry_pass(
     return root_layer
 
 
+def lighten_runtime(output: Path, workspace: Path, report: Report) -> None:
+    """Replaces the packaged runtime with a lighter one that looks the same, if there is one."""
+    lightened = workspace / "lightened.usdz"
+    metrics_path = workspace / "lighten-metrics.json"
+    command = [
+        str(resolve_blender()),
+        "--background",
+        "--factory-startup",
+        "--python-exit-code",
+        "1",
+        "--python",
+        str(Path(__file__).with_name("blender_usdz_lighten.py")),
+        "--",
+        "--input",
+        str(output),
+        "--output",
+        str(lightened),
+        "--metrics",
+        str(metrics_path),
+    ]
+    try:
+        completed = subprocess.run(
+            command,
+            check=False,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=env_int("VISTAIRE_USDZ_BLENDER_TIMEOUT_SECONDS", 900),
+        )
+        if completed.returncode != 0:
+            raise RuntimeError(" / ".join((completed.stderr or completed.stdout).strip().splitlines()[-3:]))
+        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        if metrics["status"] != "done":
+            report.warnings.append(f"Allegement USDZ ignore: {metrics['reason']}")
+            return
+        if Usd.Stage.Open(str(lightened)) is None:
+            raise RuntimeError("runtime allege illisible")
+        shutil.copyfile(lightened, output)
+    except Exception as exc:
+        report.warnings.append(f"Allegement USDZ impossible, runtime complet conserve: {exc}")
+        return
+    report.lightening = metrics
+    report.optimization_applied = True
+    # Meshes that could not be rewritten keep their triangles, so subtract the difference.
+    report.triangle_count_after -= metrics["trianglesBefore"] - metrics["trianglesAfter"]
+    if report.triangle_count_after >= report.triangle_count_before:
+        return  # Lighter through vertices, rounding or textures only.
+    report.geometry_optimization = "done"
+    report.geometry_optimization_reason = "Blender headless cleanup and visually checked lightening applied."
+    if report.triangle_count_before > 0:
+        report.geometry_reduction_percent = round(
+            (1 - report.triangle_count_after / report.triangle_count_before) * 100, 2
+        )
+
+
 def relative_asset_path(path: Path, extracted: Path) -> str:
     return path.resolve().relative_to(extracted.resolve()).as_posix()
 
@@ -611,6 +674,26 @@ def resize_texture(info: TextureInfo, profile: dict[str, float | int], extracted
                 ".jpg",
                 ".jpeg",
             )
+            # High-quality 4:4:4 JPEG keeps roughness/metallic/occlusion values and is far
+            # smaller than PNG. Normal maps stay lossless; 16-bit or alpha maps too.
+            jpeg_path = info.path.with_suffix(".jpg")
+            is_scalar_png = (
+                info.role in DATA_ROLES - {"normal"}
+                and suffix == ".png"
+                and not jpeg_path.exists()
+                and (image.mode in {"L", "RGB"} or (image.mode == "RGBA" and image.getextrema()[3] == (255, 255)))
+            )
+            if is_scalar_png:
+                working.convert("RGB").save(
+                    jpeg_path, format="JPEG", quality=92, subsampling=0, optimize=True
+                )
+                if jpeg_path.stat().st_size < info.original_bytes:
+                    info.final_size = working.size
+                    info.final_path = jpeg_path
+                    info.final_bytes = jpeg_path.stat().st_size
+                    info.changed = True
+                    return
+                jpeg_path.unlink()
             if not needs_resize and not should_convert_to_jpeg:
                 # Leave untouched to avoid recompressing data maps and shifting values.
                 info.final_size = image.size
@@ -802,8 +885,9 @@ def optimize(
     try:
         extracted = workspace / "extracted"
         extracted.mkdir(parents=True, exist_ok=True)
-        if not UsdUtils.ExtractUsdzPackage(str(source), str(extracted), True, False, True):
-            fail(report, f"Extraction USDZ impossible: {source}", "extract")
+        # Not UsdUtils.ExtractUsdzPackage: its arguments differ between OpenUSD versions.
+        with zipfile.ZipFile(source) as archive:
+            archive.extractall(extracted)
 
         root_layer = find_root_layer(extracted, root_layer_entry)
         stage = Usd.Stage.Open(str(root_layer))
@@ -825,20 +909,6 @@ def optimize(
 
         if report.triangle_count_before <= int(profile["targetTriangles"]) and report.geometry_optimization == "skipped":
             report.geometry_optimization_reason = "Triangle count already within profile target; physical scale pass still ran."
-
-        if (
-            report.target_triangles > 0
-            and report.triangle_count_after > report.target_triangles
-            and report.geometry_optimization != "done"
-        ):
-            report.fails.append(
-                "Triangle budget depasse sans optimisation Blender reussie "
-                f"({report.triangle_count_after} > {report.target_triangles})."
-            )
-        elif report.target_triangles > 0 and report.triangle_count_after > report.target_triangles:
-            report.fails.append(
-                f"Triangle budget depasse apres optimisation ({report.triangle_count_after} > {report.target_triangles})."
-            )
 
         roles = classify_textures(stage, extracted)
         inspect_materials(stage, report)
@@ -903,9 +973,24 @@ def optimize(
         if not UsdUtils.CreateNewUsdzPackage(str(root_layer), str(output)):
             fail(report, f"Creation du package USDZ runtime impossible: {output}", "package")
 
-        packaged = Usd.Stage.Open(str(output))
-        if packaged is None:
+        # Keep no reference: Windows cannot replace a file that a stage still holds open.
+        if Usd.Stage.Open(str(output)) is None:
             fail(report, f"Runtime USDZ illisible apres packaging: {output}", "verify")
+
+        lighten_runtime(output, workspace, report)
+        if (
+            report.target_triangles > 0
+            and report.triangle_count_after > report.target_triangles
+            and report.geometry_optimization != "done"
+        ):
+            report.fails.append(
+                "Triangle budget depasse sans optimisation Blender reussie "
+                f"({report.triangle_count_after} > {report.target_triangles})."
+            )
+        elif report.target_triangles > 0 and report.triangle_count_after > report.target_triangles:
+            report.fails.append(
+                f"Triangle budget depasse apres optimisation ({report.triangle_count_after} > {report.target_triangles})."
+            )
 
         report.runtime_bytes = output.stat().st_size
         report.runtime_sha256 = sha256_file(output)

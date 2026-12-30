@@ -266,6 +266,7 @@ def optimize_meshes(
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.mesh.delete_loose()
+        bpy.ops.mesh.select_all(action="SELECT")  # delete_loose clears the selection the weld needs
         bpy.ops.mesh.remove_doubles(threshold=merge_distance, use_sharp_edge_from_normals=True)
         bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -282,7 +283,8 @@ def optimize_meshes(
             if current <= target_triangles:
                 break
 
-    for obj in [item for item in bpy.context.scene.objects if item.type == "MESH"]:
+    # Only a decimated mesh needs new shading. The others keep the normals of the source.
+    for obj in [item for item in bpy.context.scene.objects if item.type == "MESH" and decimate_passes_applied]:
         bpy.context.view_layer.objects.active = obj
         obj.select_set(True)
         try:

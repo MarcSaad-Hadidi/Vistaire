@@ -41,10 +41,10 @@ const EN = {
   "Découvrir Vistaire": "Discover Vistaire",
   "Une carte qui vous ressemble.": "A menu that feels like you.",
   "Fermer le menu": "Close the menu",
-  "Pensé pour vos plats. Créé pour vos tables.":
-    "Designed for your dishes. Created for your tables.",
-  "Donnez envie avant la première bouchée. Une carte mobile, visuelle et fidèle à votre restaurant.":
-    "Make them crave the first bite. A mobile, visual menu that stays true to your restaurant.",
+  "Menu digital et QR code pour restaurant":
+    "Digital and QR code menus for restaurants",
+  "Donnez envie avant la première bouchée. Vos plats photographiés chez vous, sur une carte à votre image.":
+    "Make them crave the first bite. Your dishes, photographed on site, on a menu in your image.",
   "Votre cuisine.": "Your cuisine.",
   "Votre univers.": "Your world.",
   "Une autre": "Another",
@@ -55,16 +55,16 @@ const EN = {
   "Ce n’est pas": "More than",
   "juste un": "just a",
   "01 · Du scan à la découverte": "01 · From scanning to discovery",
-  "Un simple geste ouvre tout l’univers de votre restaurant. Vos plats, vos prix, vos histoires. Une vraie carte, pensée pour le mobile.":
-    "One simple gesture opens your restaurant’s world. Your dishes, your prices, your stories. A real menu, designed for mobile.",
+  "Le client scanne le QR code. Vos plats, vos photos et vos prix s’ouvrent dans sa main. Une vraie carte, faite pour le téléphone.":
+    "Guests scan the QR code. Your dishes, photos and prices open in their hand. A real menu, made for the phone.",
   "Essayez l’expérience": "Try the experience",
   "Scan. Découvrez. Choisissez.": "Scan. Discover. Choose.",
   "Sans compte. Sans application.": "No account. No app.",
   "02 · Au creux de la main": "02 · In the palm of your hand",
   "Votre carte.": "Your menu.",
   "À portée de main.": "At your fingertips.",
-  "Un menu qui s’ouvre instantanément. Une expérience fidèle à votre restaurant.":
-    "A menu that opens instantly. An experience that stays true to your restaurant.",
+  "Un scan, et la carte est là. Avec vos couleurs, vos photos, vos mots.":
+    "One scan, and the menu is there. With your colours, your photos, your words.",
   "Choisir une expérience mobile": "Choose a mobile experience",
   "Chaque détail compte": "Every detail matters",
   "Une carte claire": "A clear menu",
@@ -75,19 +75,19 @@ const EN = {
     "Your signature dishes, from every angle.",
   "Les bonnes informations. Au bon endroit.":
     "The right information. In the right place.",
-  "Des catégories lisibles, une navigation intuitive et une expérience rapide. Le menu s’ouvre dans le navigateur du client.":
-    "Clear categories, intuitive navigation and a fast experience. The menu opens in your guest’s browser.",
-  "La 3D apporte un vrai plus aux plats qui le méritent. Explorez leur présentation avant de les découvrir à table.":
-    "3D adds something meaningful to the dishes that deserve it. Explore their presentation before discovering them at the table.",
-  "Prix, descriptions, langues et allergènes : votre carte aide chacun à choisir avec confiance.":
-    "Prices, descriptions, languages and allergens: your menu helps every guest choose with confidence.",
+  "Une catégorie, un plat, un prix. Rien à agrandir, rien à installer. Le menu s’ouvre dans le navigateur du client.":
+    "A category, a dish, a price. Nothing to zoom, nothing to install. The menu opens in your guest’s browser.",
+  "Le client fait le tour du plat avant de le commander. La hauteur, le dressage, le détail que la photo ne montre pas.":
+    "Guests turn the dish around before they order it. The height, the plating, the detail a photo does not show.",
+  "Le prix, les allergènes et la description sur la fiche de chaque plat, dans la langue du client.":
+    "Price, allergens and description on every dish page, in the guest’s language.",
   "Manipuler le plat": "Explore the dish",
   "Découvrir la carte": "Discover the menu",
   "Votre restaurant. Votre signature.": "Your restaurant. Your signature.",
   "La signature": "The signature",
   "de votre table.": "of your table.",
-  "Des matières et des lignes choisies pour votre lieu.":
-    "Materials and lines chosen for your space.",
+  "En bois ou en acrylique. Choisi pour votre table.":
+    "In wood or acrylic. Chosen for your table.",
   "Voir le QR code": "See the QR code",
   "Retourner le support": "Turn the stand over",
   "Voir avant de savourer": "See it before you savour it",
@@ -261,8 +261,8 @@ const EN = {
     "Sculpted wood with a rounded upper corner.",
   "Format compact en bois, plusieurs finitions.":
     "Compact wooden format, available in several finishes.",
-  "Bois premium, insert QR noir amovible.":
-    "Premium wood with a removable black QR insert.",
+  "Bois, insert QR noir amovible.":
+    "Wood with a removable black QR insert.",
   "Menu personnalisé à l’identité du restaurant":
     "A menu tailored to your restaurant’s identity",
   "Intégration de votre carte": "Integration of your menu",

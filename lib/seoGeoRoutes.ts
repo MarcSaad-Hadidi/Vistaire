@@ -73,5 +73,23 @@ export const SEO_GEO_ROUTE_PAIRS = [
     en: "/en/fine-dining-restaurant-digital-menu",
     priority: 0.78,
     updatedAt: SEO_GEO_CONTENT_UPDATED_AT
+  },
+  {
+    fr: "/creation-menu-restaurant",
+    en: "/en/restaurant-menu-design",
+    priority: 0.83,
+    updatedAt: SEO_GEO_CONTENT_UPDATED_AT
+  },
+  {
+    fr: "/support-menu-qr-code-restaurant",
+    en: "/en/restaurant-qr-code-menu-stands",
+    priority: 0.82,
+    updatedAt: SEO_GEO_CONTENT_UPDATED_AT
+  },
+  {
+    fr: "/menu-qr-code-gratuit-ou-payant",
+    en: "/en/free-vs-paid-qr-code-menu",
+    priority: 0.81,
+    updatedAt: SEO_GEO_CONTENT_UPDATED_AT
   }
 ] as const satisfies readonly SeoGeoRoutePair[];

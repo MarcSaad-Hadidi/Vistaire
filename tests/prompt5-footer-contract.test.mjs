@@ -9,7 +9,7 @@ test("footer guide navigation follows the requested reading order", async () => 
   assert.deepEqual(
     getEditorialGuideNavigation("fr").map((item) => item.href),
     [
-      "/guides/anatomie-menu-digital-premium",
+      "/guides/anatomie-menu-digital-restaurant",
       "/guides/3d-restaurant-utile-vs-gadget",
       "/guides/menu-qr-mobile-sans-application"
     ]

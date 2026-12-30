@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(socialImage),
-        alt: "Support QR Vistaire Acrylique sur une table de restaurant premium"
+        alt: "Support QR Vistaire Acrylique sur une table de restaurant"
       }
     ]
   },

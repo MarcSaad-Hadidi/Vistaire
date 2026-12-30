@@ -19,12 +19,12 @@ export const PLANNED_SEO_GEO_PAGES = [
   {
     path: "/menu-digital-restaurant-plateau",
     reason:
-      "À publier seulement avec contenu distinct sur bistros, cafés premium et carte bilingue."
+      "À publier seulement avec contenu distinct sur bistros, cafés et carte bilingue."
   },
   {
     path: "/menu-digital-restaurant-westmount",
     reason:
-      "À publier seulement avec contenu distinct et utile pour restaurants premium de Westmount."
+      "À publier seulement avec contenu distinct et utile pour restaurants de Westmount."
   },
   {
     path: "/menu-digital-restaurant-outremont",
@@ -112,7 +112,7 @@ const SEARCH_INTENT_MATRIX_DRAFT: SearchIntentMatrixEntryDraft[] = [
     target: "/menu-digital-restaurant",
     pageType: "existing-pillar",
     contentAngle:
-      "Page pilier pour la définition et la valeur globale d'une carte digitale premium.",
+      "Page pilier pour la définition et la valeur globale d'une carte digitale.",
     duplicationRisk: "low",
     priority: "P0"
   },
@@ -253,19 +253,49 @@ const SEARCH_INTENT_MATRIX_DRAFT: SearchIntentMatrixEntryDraft[] = [
     priority: "P1"
   },
   {
-    cluster: "Premium / gastronomie",
+    cluster: "Haut de gamme / gastronomie",
     naturalQueries: [
       "menu digital restaurant haut de gamme",
       "carte digitale restaurant gastronomique",
-      "menu interactif restaurant premium"
+      "menu interactif restaurant"
     ],
     commercialIntent: "very-high",
     target:
       "/menu-digital-restaurant-haut-de-gamme + /menu-digital-restaurant-gastronomique",
     pageType: "published",
     contentAngle:
-      "Deux verticals distincts : image premium générale et précision gastronomique.",
+      "Deux verticals distincts : image de marque générale et précision gastronomique.",
     duplicationRisk: "medium",
+    priority: "P0"
+  },
+  {
+    cluster: "Création de menu",
+    naturalQueries: ["création menu restaurant", "conception menu restaurant", "menu restaurant en ligne", "restaurant menu design"],
+    commercialIntent: "very-high",
+    target: "/creation-menu-restaurant",
+    pageType: "published",
+    contentAngle: "Service de création complet : photos, maquette, validation, mise en ligne et prix.",
+    duplicationRisk: "low",
+    priority: "P0"
+  },
+  {
+    cluster: "Supports de menu et QR code",
+    naturalQueries: ["support menu restaurant", "support QR code restaurant", "porte menu restaurant bois", "qr code menu stand"],
+    commercialIntent: "very-high",
+    target: "/support-menu-qr-code-restaurant",
+    pageType: "published",
+    contentAngle: "Objet physique sur la table : matières, formats, quantités et prix par collection.",
+    duplicationRisk: "low",
+    priority: "P0"
+  },
+  {
+    cluster: "Menu QR code gratuit",
+    naturalQueries: ["menu QR code gratuit", "créer un QR code pour menu restaurant gratuit", "free qr code menu"],
+    commercialIntent: "high",
+    target: "/menu-qr-code-gratuit-ou-payant",
+    pageType: "published",
+    contentAngle: "Réponse honnête : méthode gratuite, limites, puis valeur du service complet.",
+    duplicationRisk: "low",
     priority: "P0"
   },
   {

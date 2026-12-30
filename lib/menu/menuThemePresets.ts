@@ -187,7 +187,7 @@ export const MENU_THEME_PRESETS: MenuThemePreset[] = [
   },
   {
     id: "premium-gastronomic",
-    name: "Premium Gastronomic",
+    name: "Gastronomic",
     description: "Sombre, gastronomique, champagne, avec fiches detail editorialisees.",
     palette: {
       background: "#0d0805",

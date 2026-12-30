@@ -27,6 +27,9 @@ const GEO_SCRIPTS: Record<string, { n: number; composition: string; scene: Cinem
   "/menu-digital-restaurant-brossard": { n: 10, composition: "brossard-destination-arrival", scene: { dish: "poutine", phoneDemo: "trouvable" } },
   "/menu-digital-restaurant-haut-de-gamme": { n: 11, composition: "high-end-brand-manifesto", scene: { dish: "huitres", phoneDemo: "sauge-noire", collection: "signature" } },
   "/menu-digital-restaurant-gastronomique": { n: 12, composition: "gastronomy-paced-narrative", scene: { dish: "souffle", phoneDemo: "maison-elyse" } },
+  "/creation-menu-restaurant": { n: 13, composition: "menu-creation-studio", scene: { dish: "chocolat-fume", phoneDemo: "sauge-noire" } },
+  "/support-menu-qr-code-restaurant": { n: 14, composition: "table-stand-collection", scene: { dish: "huitres", phoneDemo: "maison-elyse", collection: "sculpte" } },
+  "/menu-qr-code-gratuit-ou-payant": { n: 15, composition: "free-or-paid-scale", scene: { dish: "sushi", phoneDemo: "trouvable", collection: "acrylique" } },
 };
 
 // Where a page's own slots show the same dish twice, borrow a distinct photograph.
@@ -35,6 +38,9 @@ const PHOTO_OVERRIDES: Record<string, Partial<Record<"hero" | "proof" | "premium
   G5: { premium: "DIGITAL:premium" },
   G7: { hero: "DIGITAL:proof" },
   G12: { proof: "PDF:detail" },
+  G13: { hero: "G6:hero", proof: "DIGITAL:hero", premium: "G6:proof" },
+  G14: { hero: "PRICING:collection:sculpte", proof: "PRICING:collection:acrylique", premium: "PRICING:collection:signature" },
+  G15: { hero: "QR:hero", proof: "G1:proof", premium: "PRICING:collection:carre" },
 };
 
 // The page's three restaurant photographs (G<n>:hero|proof|premium slots).

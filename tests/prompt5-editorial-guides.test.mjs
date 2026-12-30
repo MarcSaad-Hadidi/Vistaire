@@ -6,16 +6,16 @@ import { join } from "node:path";
 
 const expectedGuides = [
   {
-    key: "premium-menu-anatomy",
+    key: "menu-anatomy",
     locale: "fr",
-    path: "/guides/anatomie-menu-digital-premium",
-    alternatePath: "/en/guides/premium-digital-menu-anatomy"
+    path: "/guides/anatomie-menu-digital-restaurant",
+    alternatePath: "/en/guides/digital-restaurant-menu-anatomy"
   },
   {
-    key: "premium-menu-anatomy",
+    key: "menu-anatomy",
     locale: "en",
-    path: "/en/guides/premium-digital-menu-anatomy",
-    alternatePath: "/guides/anatomie-menu-digital-premium"
+    path: "/en/guides/digital-restaurant-menu-anatomy",
+    alternatePath: "/guides/anatomie-menu-digital-restaurant"
   },
   {
     key: "mobile-qr-without-app",
@@ -55,8 +55,8 @@ test("publishes six substantial localized editorial guides with unique metadata"
     EDITORIAL_GUIDE_ROUTE_PAIRS.map(({ fr, en }) => ({ fr, en })),
     [
       {
-        fr: "/guides/anatomie-menu-digital-premium",
-        en: "/en/guides/premium-digital-menu-anatomy"
+        fr: "/guides/anatomie-menu-digital-restaurant",
+        en: "/en/guides/digital-restaurant-menu-anatomy"
       },
       {
         fr: "/guides/menu-qr-mobile-sans-application",
@@ -179,7 +179,7 @@ test("registers exact reciprocal canonical, hreflang and sitemap pairs", async (
 test("builds an honest Article graph without invented author or date fields", async () => {
   const { getEditorialGuide } = await import("../lib/editorialGuides.ts");
   const { buildArticleJsonLd } = await import("../lib/seo.ts");
-  const guide = getEditorialGuide("premium-menu-anatomy", "en");
+  const guide = getEditorialGuide("menu-anatomy", "en");
   const article = buildArticleJsonLd({
     path: guide.path,
     headline: guide.h1,
@@ -192,13 +192,13 @@ test("builds an honest Article graph without invented author or date fields", as
   assert.deepEqual(article, {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": "https://www.vistaire.ca/en/guides/premium-digital-menu-anatomy#article",
-    url: "https://www.vistaire.ca/en/guides/premium-digital-menu-anatomy",
-    headline: "The anatomy of a premium digital restaurant menu",
+    "@id": "https://www.vistaire.ca/en/guides/digital-restaurant-menu-anatomy#article",
+    url: "https://www.vistaire.ca/en/guides/digital-restaurant-menu-anatomy",
+    headline: "The anatomy of a digital restaurant menu",
     description: guide.metadataDescription,
     inLanguage: "en-CA",
     mainEntityOfPage: {
-      "@id": "https://www.vistaire.ca/en/guides/premium-digital-menu-anatomy#webpage"
+      "@id": "https://www.vistaire.ca/en/guides/digital-restaurant-menu-anatomy#webpage"
     },
     publisher: {
       "@id": "https://www.vistaire.ca/#organization"

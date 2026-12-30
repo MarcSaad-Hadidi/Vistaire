@@ -33,7 +33,10 @@ test("publishes the first SEO/GEO/AEO batch without planned doorway pages", asyn
     "/menu-digital-restaurant-laval",
     "/menu-digital-restaurant-brossard",
     "/menu-digital-restaurant-haut-de-gamme",
-    "/menu-digital-restaurant-gastronomique"
+    "/menu-digital-restaurant-gastronomique",
+    "/creation-menu-restaurant",
+    "/support-menu-qr-code-restaurant",
+    "/menu-qr-code-gratuit-ou-payant"
   ]);
   assert.deepEqual(englishPaths, [
     "/en/qr-menu-without-pdf",
@@ -47,12 +50,15 @@ test("publishes the first SEO/GEO/AEO batch without planned doorway pages", asyn
     "/en/digital-restaurant-menu-laval",
     "/en/digital-restaurant-menu-brossard",
     "/en/high-end-restaurant-digital-menu",
-    "/en/fine-dining-restaurant-digital-menu"
+    "/en/fine-dining-restaurant-digital-menu",
+    "/en/restaurant-menu-design",
+    "/en/restaurant-qr-code-menu-stands",
+    "/en/free-vs-paid-qr-code-menu"
   ]);
   assert.equal(new Set(paths).size, paths.length);
   assert.equal(new Set(englishPaths).size, englishPaths.length);
-  assert.equal(SEO_GEO_PAGES.length, 12);
-  assert.equal(SEO_GEO_PAGES_EN.length, 12);
+  assert.equal(SEO_GEO_PAGES.length, 15);
+  assert.equal(SEO_GEO_PAGES_EN.length, 15);
 
   for (const planned of PLANNED_SEO_GEO_PAGES) {
     assert.equal(paths.includes(planned.path), false, `${planned.path} stays planned`);

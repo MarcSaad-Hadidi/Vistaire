@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(socialImage),
-        alt: "Vistaire Acrylic QR display on a premium restaurant table"
+        alt: "Vistaire Acrylic QR display on a restaurant table"
       }
     ]
   },

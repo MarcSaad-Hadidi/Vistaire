@@ -11,7 +11,7 @@ import { socialImages,
 const canonicalPath = "/contact";
 const title = "Nous contacter";
 const description =
-  "Contactez Vistaire pour créer une carte digitale premium pour restaurant haut de gamme.";
+  "Contactez Vistaire, à Montréal, pour créer le menu digital et QR code de votre restaurant, photos comprises.";
 
 export const metadata: Metadata = {
   title,

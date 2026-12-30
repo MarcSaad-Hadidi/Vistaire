@@ -24,7 +24,8 @@ import { validateUsdzWorkerV3Report } from "./usdzRuntimeJsonFlow.ts";
 const PROJECT_ROOT = process.cwd();
 const CLI_RELATIVE_PATH = "scripts/owner/optimize-restaurant-usdz.mjs";
 const CLI_PATH = join(PROJECT_ROOT, CLI_RELATIVE_PATH);
-const CLI_TIMEOUT_MS = 8 * 60 * 1000;
+// The lightening renders every candidate: several minutes for a heavy dish.
+const CLI_TIMEOUT_MS = 20 * 60 * 1000;
 
 type OwnerIdentity = {
   userId: string;

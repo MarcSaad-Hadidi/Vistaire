@@ -1,4 +1,4 @@
-import { storageBucket } from "../storage/backend.ts";
+import { mirrorSignedUpload, storageBucket, uploadUsdzBrotliTwin } from "../storage/backend.ts";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -404,7 +404,8 @@ export function createUsdzRuntimeSignedAssetVersion(args: {
   const seed = createHmac("sha256", args.jobId)
     .update(`${args.profile}:${args.runtimeSha256}`)
     .digest("hex");
-  return createModelAssetVersion(seed);
+  // "-lite-<sha12>" announces the Brotli copy made by completeUsdzRuntimeSignedUpload.
+  return `${createModelAssetVersion(seed)}-lite-${args.runtimeSha256.slice(0, 12).toLowerCase()}`;
 }
 
 export function createUsdzRuntimeJobToken(args: {
@@ -832,6 +833,9 @@ export async function completeUsdzRuntimeSignedUpload(args: {
       optimizationExpected: true
     });
     if (!gate.ok) throw new Error(gate.error);
+    await uploadUsdzBrotliTwin(args.adminClient.storage, MODEL_BUCKET, args.input.runtimeStoragePath, runtimeBytes);
+    await mirrorSignedUpload(args.adminClient.storage, MODEL_BUCKET, args.input.runtimeStoragePath, runtimeBytes, "model/vnd.usdz+zip");
+    await mirrorSignedUpload(args.adminClient.storage, MODEL_BUCKET, args.input.reportStoragePath, reportBytes, "application/json");
 
     const patch = buildUsdzRuntimeMetadataPatch(
       {

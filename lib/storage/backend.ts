@@ -9,8 +9,10 @@ import {
   type PutObjectCommandInput
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { promisify } from "node:util";
+import { brotliCompress } from "node:zlib";
 
-import { isR2Bucket, r2StorageEnabled } from "./r2Config.ts";
+import { isR2Bucket, r2StorageEnabled, usdzBrotliTwinPath } from "./r2Config.ts";
 
 /**
  * Adaptateur de backend objet : expose une interface compatible avec le bucket
@@ -24,6 +26,10 @@ import { isR2Bucket, r2StorageEnabled } from "./r2Config.ts";
  * Si R2_STORAGE_ENABLED=true mais que les variables R2_S3_* sont absentes,
  * chaque opération échoue bruyamment (503) au lieu de basculer silencieusement
  * sur Supabase : on ne veut jamais écrire sur le mauvais backend.
+ *
+ * Supabase garde une copie de secours : chaque écriture R2 réussie y est
+ * recopiée au mieux. Les lectures publiques n'y passent que si R2 échoue
+ * (voir lib/publicDishAssetRedirect.ts).
  */
 
 export type StorageErrorShape = {
@@ -42,6 +48,8 @@ export type StorageResult<T> = {
 export type StorageUploadOptions = {
   contentType?: string;
   cacheControl?: string;
+  /** R2 only: Supabase does not keep it, so such an object is not copied there. */
+  contentEncoding?: string;
   upsert?: boolean;
 };
 
@@ -183,11 +191,69 @@ const NOT_FOUND_ERROR: StorageErrorShape = {
   statusCode: 404
 };
 
+/** Existence check budget: past it, readers move on to the Supabase copy. */
+const R2_INFO_TIMEOUT_MS = 4_000;
+
+/** Best-effort write to the Supabase copy: never fails the R2 operation. */
+async function mirrorToSupabase(
+  storage: SupabaseStorageLike,
+  bucket: string,
+  write: (handle: StorageBucketHandle) => Promise<StorageResult<unknown>>
+): Promise<void> {
+  try {
+    const { error } = await write(storage.from(bucket) as StorageBucketHandle);
+    if (error) throw new Error(error.message);
+  } catch (error) {
+    console.error("Supabase fallback copy not updated", {
+      bucket,
+      message: error instanceof Error ? error.message : "Unknown error"
+    });
+  }
+}
+
+/** Copies an object that was uploaded straight to R2 through a signed URL. */
+export async function mirrorSignedUpload(
+  storage: SupabaseStorageLike,
+  bucket: string,
+  path: string,
+  body: Uint8Array,
+  contentType: string
+): Promise<void> {
+  if (!isR2Bucket(bucket) || !r2StorageEnabled()) return;
+  await mirrorToSupabase(storage, bucket, (copy) =>
+    copy.upload(path, body, { contentType, upsert: true })
+  );
+}
+
+/** Publishes the Brotli copy of a lightened USDZ. Menus only request it on R2. */
+export async function uploadUsdzBrotliTwin(
+  storage: SupabaseStorageLike,
+  bucket: string,
+  path: string,
+  body: Uint8Array
+): Promise<void> {
+  const twinPath = usdzBrotliTwinPath(path);
+  if (!twinPath || !isR2Bucket(bucket) || !r2StorageEnabled()) return;
+  const { error } = await storageBucket(storage, bucket).upload(
+    twinPath,
+    await promisify(brotliCompress)(body),
+    {
+      contentType: "model/vnd.usdz+zip",
+      contentEncoding: "br",
+      cacheControl: "public, max-age=31536000, immutable",
+      upsert: true
+    }
+  );
+  if (error) throw new Error("Upload Storage impossible pour la copie Brotli USDZ.");
+}
+
 class R2BucketHandle implements StorageBucketHandle {
   private readonly bucket: string;
+  private readonly storage: SupabaseStorageLike;
 
-  constructor(bucket: string) {
+  constructor(bucket: string, storage: SupabaseStorageLike) {
     this.bucket = bucket;
+    this.storage = storage;
   }
 
   async upload(
@@ -202,6 +268,7 @@ class R2BucketHandle implements StorageBucketHandle {
         Key: path,
         Body: body instanceof Blob ? new Uint8Array(await body.arrayBuffer()) : body,
         ...(options?.contentType ? { ContentType: options.contentType } : {}),
+        ...(options?.contentEncoding ? { ContentEncoding: options.contentEncoding } : {}),
         ...(options?.cacheControl ? {
           CacheControl: /^\d+$/.test(options.cacheControl)
             ? `max-age=${options.cacheControl}`
@@ -211,6 +278,11 @@ class R2BucketHandle implements StorageBucketHandle {
         ...(options?.upsert !== true ? { IfNoneMatch: "*" } : {})
       };
       await client.send(new PutObjectCommand(input));
+      if (!options?.contentEncoding) {
+        await mirrorToSupabase(this.storage, this.bucket, (copy) =>
+          copy.upload(path, body, { ...options, upsert: true })
+        );
+      }
       return { data: { path }, error: null };
     } catch (error) {
       return { data: null, error: toStorageError(error) };
@@ -244,9 +316,10 @@ class R2BucketHandle implements StorageBucketHandle {
     try {
       const client = getS3Client();
       const cleanPaths = paths.map((p) => p.trim()).filter(Boolean);
+      const twins = cleanPaths.flatMap((p) => usdzBrotliTwinPath(p) ?? []);
       // DeleteObjects accepte 1000 clés max par appel ; l'opération est
       // idempotente (les clés absentes sont un succès, comme côté Supabase).
-      for (const group of chunk(cleanPaths, 1000)) {
+      for (const group of chunk([...new Set([...cleanPaths, ...twins])], 1000)) {
         const result = await client.send(
           new DeleteObjectsCommand({
             Bucket: this.bucket,
@@ -257,6 +330,7 @@ class R2BucketHandle implements StorageBucketHandle {
           throw new Error(`Storage deletion failed: ${result.Errors.map((item) => item.Code || "UnknownError").join(", ")}`);
         }
       }
+      await mirrorToSupabase(this.storage, this.bucket, (copy) => copy.remove(cleanPaths));
       return { data: cleanPaths.map((name) => ({ name })), error: null };
     } catch (error) {
       return { data: null, error: toStorageError(error) };
@@ -267,7 +341,8 @@ class R2BucketHandle implements StorageBucketHandle {
     try {
       const client = getS3Client();
       const head = await client.send(
-        new HeadObjectCommand({ Bucket: this.bucket, Key: path })
+        new HeadObjectCommand({ Bucket: this.bucket, Key: path }),
+        { abortSignal: AbortSignal.timeout(R2_INFO_TIMEOUT_MS) }
       );
       const size = head.ContentLength ?? 0;
       const contentType = (head.ContentType ?? "").split(";")[0].trim().toLowerCase();
@@ -380,7 +455,7 @@ export function storageBucket(
   bucket: string
 ): StorageBucketHandle {
   if (isR2Bucket(bucket) && r2StorageEnabled()) {
-    return new R2BucketHandle(bucket);
+    return new R2BucketHandle(bucket, storage);
   }
   return storage.from(bucket) as StorageBucketHandle;
 }

@@ -70,8 +70,8 @@ test("builds a focused sitemap for public Vistaire surfaces", () => {
     "https://www.vistaire.ca/en/book-a-call",
     "https://www.vistaire.ca/apercu-restaurateur",
     "https://www.vistaire.ca/en/restaurant-preview",
-    "https://www.vistaire.ca/guides/anatomie-menu-digital-premium",
-    "https://www.vistaire.ca/en/guides/premium-digital-menu-anatomy",
+    "https://www.vistaire.ca/guides/anatomie-menu-digital-restaurant",
+    "https://www.vistaire.ca/en/guides/digital-restaurant-menu-anatomy",
     "https://www.vistaire.ca/guides/menu-qr-mobile-sans-application",
     "https://www.vistaire.ca/en/guides/mobile-qr-menu-without-app",
     "https://www.vistaire.ca/guides/3d-restaurant-utile-vs-gadget",
@@ -100,6 +100,12 @@ test("builds a focused sitemap for public Vistaire surfaces", () => {
     "https://www.vistaire.ca/en/high-end-restaurant-digital-menu",
     "https://www.vistaire.ca/menu-digital-restaurant-gastronomique",
     "https://www.vistaire.ca/en/fine-dining-restaurant-digital-menu",
+    "https://www.vistaire.ca/creation-menu-restaurant",
+    "https://www.vistaire.ca/en/restaurant-menu-design",
+    "https://www.vistaire.ca/support-menu-qr-code-restaurant",
+    "https://www.vistaire.ca/en/restaurant-qr-code-menu-stands",
+    "https://www.vistaire.ca/menu-qr-code-gratuit-ou-payant",
+    "https://www.vistaire.ca/en/free-vs-paid-qr-code-menu",
     "https://www.vistaire.ca/developers",
     "https://www.vistaire.ca/en/developers"
   ]);
@@ -108,8 +114,8 @@ test("builds a focused sitemap for public Vistaire surfaces", () => {
   }
   assert.equal(urls.some((url) => url.includes("/demo/dishes/")), false);
   const guidePaths = new Set([
-    "/guides/anatomie-menu-digital-premium",
-    "/en/guides/premium-digital-menu-anatomy",
+    "/guides/anatomie-menu-digital-restaurant",
+    "/en/guides/digital-restaurant-menu-anatomy",
     "/guides/menu-qr-mobile-sans-application",
     "/en/guides/mobile-qr-menu-without-app",
     "/guides/3d-restaurant-utile-vs-gadget",

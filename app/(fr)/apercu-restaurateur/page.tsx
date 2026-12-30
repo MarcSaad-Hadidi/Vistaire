@@ -60,7 +60,7 @@ export default async function RestaurateurDashboardPreviewPage() {
           buildPageServiceJsonLd({
             path: canonicalPath,
             name: "Interface restaurateur Vistaire",
-            serviceType: "Démonstration du dashboard restaurateur pour menu digital premium",
+            serviceType: "Démonstration du dashboard restaurateur pour menu digital",
             description
           }),
           buildBreadcrumbJsonLd([

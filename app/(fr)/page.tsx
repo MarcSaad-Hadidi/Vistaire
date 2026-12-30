@@ -12,21 +12,21 @@ import { buildPageAlternates, LOCALE_OPEN_GRAPH } from "@/lib/i18n";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Menu digital QR premium pour restaurants haut de gamme",
+  title: "Menu digital et QR code pour restaurant à Montréal | Vistaire",
   description: DEFAULT_SITE_DESCRIPTION,
   alternates: buildPageAlternates("/"),
   openGraph: {
     type: "website",
     images: socialImages("DIGITAL:hero", "fr").openGraph,
     url: absoluteUrl("/"),
-    title: "Vistaire | Menu digital QR premium pour restaurants haut de gamme",
+    title: "Menu digital et QR code pour restaurant à Montréal | Vistaire",
     description: DEFAULT_SITE_DESCRIPTION,
     locale: LOCALE_OPEN_GRAPH.fr
   },
   twitter: {
     images: socialImages("DIGITAL:hero", "fr").twitter,
     card: "summary_large_image",
-    title: "Vistaire | Menu digital QR premium pour restaurants haut de gamme",
+    title: "Menu digital et QR code pour restaurant à Montréal | Vistaire",
     description: DEFAULT_SITE_DESCRIPTION
   }
 };
@@ -38,7 +38,7 @@ export default function Home() {
         data={[
           buildWebPageJsonLd({
             path: "/",
-            name: "Vistaire | Menu digital QR premium pour restaurants haut de gamme",
+            name: "Menu digital et QR code pour restaurant à Montréal | Vistaire",
             description: DEFAULT_SITE_DESCRIPTION
           }),
           buildVistaireServiceJsonLd()

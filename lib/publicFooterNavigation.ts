@@ -15,6 +15,8 @@ export function getPublicFooterNavigation(locale: Locale) {
       links: [
         page("/menu-digital-restaurant", "Menu digital restaurant", "Digital restaurant menu"),
         page("/menu-qr-code-restaurant", "Menu QR code", "QR code menu"),
+        page("/creation-menu-restaurant", "Création de menu", "Menu design"),
+        page("/support-menu-qr-code-restaurant", "Supports de menu", "Menu stands"),
         page("/menu-3d-ar-restaurant", "3D et réalité augmentée", "3D and augmented reality"),
         page("/tarifs-menu-digital-restaurant", "Tarifs", "Pricing"),
         page("/apercu-restaurateur", "Aperçu restaurateur", "Restaurant preview"),
@@ -47,6 +49,7 @@ export function getPublicFooterNavigation(locale: Locale) {
       title: label("Besoins", "Solutions"),
       links: [
         page("/menu-pdf-vs-menu-digital", "PDF vs menu digital", "PDF vs digital menu"),
+        page("/menu-qr-code-gratuit-ou-payant", "QR code gratuit ou payant", "Free or paid QR code"),
         page("/menu-qr-sans-pdf", "QR sans PDF", "QR without PDF"),
         page("/menu-digital-sans-application", "Sans application", "No app required"),
         page("/remplacer-menu-pdf-restaurant", "Remplacer un menu PDF", "Replace a PDF menu"),

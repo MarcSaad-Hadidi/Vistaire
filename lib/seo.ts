@@ -14,9 +14,11 @@ export const CONTACT_PHONE_TEL = "+15147152421";
 export const CONTACT_LOCATION_LABEL = "Montréal, Québec, Canada";
 export const CONTACT_REGION_LABEL = "Montréal, Québec";
 export const DEFAULT_SITE_DESCRIPTION =
-  "Vistaire transforme le QR code de votre restaurant en carte digitale premium : fiches plats, photos, allergènes et plats en 3D. Conçu à Montréal.";
+  "Vistaire crée le menu digital et QR code de votre restaurant : photos prises sur place, plats en 3D, supports en bois ou acrylique. Conçu à Montréal.";
+export const ENGLISH_SITE_DESCRIPTION =
+  "Vistaire creates your restaurant's digital and QR code menu: dishes photographed on site, 3D dishes, stands in wood or acrylic. Made in Montreal.";
 
-export const PUBLIC_SITEMAP_UPDATED_AT = "2026-06-22T21:26:34.000Z";
+export const PUBLIC_SITEMAP_UPDATED_AT = "2026-12-30T10:00:00.000Z";
 
 const SITE_URL_ENV_KEYS = [
   "NEXT_PUBLIC_SITE_URL",
@@ -125,8 +127,24 @@ const SERVICE_OFFER_CATALOG: JsonLdObject = {
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        name: "Carte digitale QR premium",
-        serviceType: "Menu digital QR premium pour restaurants"
+        name: "Menu digital et menu QR code",
+        serviceType: "Menu digital et QR code pour restaurants"
+      }
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Création de menu restaurant",
+        serviceType: "Conception de menu en ligne avec photos prises au restaurant"
+      }
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Supports de menu QR code",
+        serviceType: "Supports de table en bois ou en acrylique pour restaurants"
       }
     },
     {
@@ -149,8 +167,8 @@ const SERVICE_OFFER_CATALOG: JsonLdObject = {
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        name: "3D/AR sélective pour plats signatures",
-        serviceType: "Présentation immersive sélective"
+        name: "Plats en 3D et en réalité augmentée",
+        serviceType: "Présentation de plats en 3D pour restaurants"
       }
     },
     {
@@ -401,7 +419,7 @@ export function buildOrganizationJsonLd(env?: SiteUrlEnv): JsonLdObject {
     telephone: CONTACT_PHONE_TEL,
     address: ORGANIZATION_ADDRESS_JSON_LD,
     description:
-      "Vistaire conçoit des expériences de menu digital QR premium pour restaurants haut de gamme à Montréal, au Québec et au Canada.",
+      "Vistaire est un studio montréalais qui crée des menus digitaux et des menus QR code pour restaurants : photographie des plats sur place, plats en 3D, supports de table en bois ou en acrylique, hébergement et maintenance.",
     areaServed: AREA_SERVED_JSON_LD,
     contactPoint: {
       "@type": "ContactPoint",
@@ -415,6 +433,11 @@ export function buildOrganizationJsonLd(env?: SiteUrlEnv): JsonLdObject {
       "menu digital restaurant",
       "menu QR code restaurant",
       "carte digitale restaurant",
+      "menu numérique restaurant",
+      "menu interactif restaurant",
+      "création de menu restaurant",
+      "support de menu QR code",
+      "photographie culinaire",
       "remplacement de menu PDF",
       "fiches plats visuelles",
       "3D et réalité augmentée pour restaurant"
@@ -452,10 +475,10 @@ export function buildProfessionalServiceJsonLd(env?: SiteUrlEnv): JsonLdObject {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_TEL,
     description:
-      "Vistaire est un service professionnel de menu digital QR premium pour restaurants haut de gamme, restaurants indépendants et cartes issues de menus PDF.",
+      "Vistaire crée le menu digital et QR code des restaurants, de la photo des plats aux supports de table, à Montréal, au Québec et au Canada.",
     address: ORGANIZATION_ADDRESS_JSON_LD,
     areaServed: AREA_SERVED_JSON_LD,
-    serviceType: "Menu digital QR premium pour restaurants",
+    serviceType: "Création de menus digitaux et de menus QR code pour restaurants",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -472,15 +495,22 @@ export function buildProfessionalServiceJsonLd(env?: SiteUrlEnv): JsonLdObject {
   };
 }
 
-export function buildVistaireServiceJsonLd(env?: SiteUrlEnv): JsonLdObject {
+export function buildVistaireServiceJsonLd(
+  env?: SiteUrlEnv,
+  locale: Locale = "fr"
+): JsonLdObject {
+  const english = locale === "en";
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${absoluteUrl("/", env)}#service`,
-    name: "Carte digitale immersive Vistaire",
-    serviceType: "Menu digital QR premium pour restaurants haut de gamme",
+    name: english ? "Vistaire digital and QR code menus" : "Menu digital et QR code Vistaire",
+    serviceType: english
+      ? "Digital menu and QR code menu for restaurants"
+      : "Menu digital et menu QR code pour restaurants",
     url: absoluteUrl("/", env),
-    description: DEFAULT_SITE_DESCRIPTION,
+    description: english ? ENGLISH_SITE_DESCRIPTION : DEFAULT_SITE_DESCRIPTION,
     mainEntityOfPage: {
       "@id": `${absoluteUrl("/", env)}#webpage`
     },
@@ -490,8 +520,9 @@ export function buildVistaireServiceJsonLd(env?: SiteUrlEnv): JsonLdObject {
     areaServed: AREA_SERVED_JSON_LD,
     audience: {
       "@type": "BusinessAudience",
-      audienceType:
-        "Restaurants haut de gamme, restaurants indépendants et restaurants avec menu QR ou PDF"
+      audienceType: english
+        ? "Independent, fine dining and high-end restaurants, bistros and cafés"
+        : "Restaurants indépendants, gastronomiques et haut de gamme, bistros et cafés"
     },
     hasOfferCatalog: SERVICE_OFFER_CATALOG
   };
@@ -568,6 +599,8 @@ export function buildPageServiceJsonLd(
   },
   env?: SiteUrlEnv
 ): JsonLdObject {
+  const english = service.path.startsWith("/en/");
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -582,8 +615,9 @@ export function buildPageServiceJsonLd(
     areaServed: AREA_SERVED_JSON_LD,
     audience: {
       "@type": "BusinessAudience",
-      audienceType:
-        "Restaurants haut de gamme, restaurants indépendants et restaurants avec menu QR ou PDF"
+      audienceType: english
+        ? "Independent, fine dining and high-end restaurants, bistros and cafés"
+        : "Restaurants indépendants, gastronomiques et haut de gamme, bistros et cafés"
     },
     hasOfferCatalog: SERVICE_OFFER_CATALOG
   };

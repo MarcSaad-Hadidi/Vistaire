@@ -20,6 +20,7 @@ import {
 import { SaugeNoireBotanical } from "./SaugeNoireBotanical";
 import { useSaugeNoirePhysicalPageMedia } from "./SaugeNoirePageMediaContext";
 import styles from "./SaugeNoireBookMenu.module.css";
+import { sitePhotoFallback } from "@/components/menu/dishPhoto";
 import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
 
 export type SaugeNoirePageCopy = {
@@ -648,6 +649,7 @@ function PhotoSlot({ dish, large = false }: { dish: PublicMenuDish; large?: bool
             isPhysicalPageMedia ? cardImageUrl : undefined
           }
           alt=""
+          {...sitePhotoFallback(dish)}
           loading={isPhysicalPageMedia ? "lazy" : large ? "eager" : "lazy"}
           fetchPriority={
             isPhysicalPageMedia ? "low" : large ? "high" : "low"

@@ -34,8 +34,8 @@ test("declares a complete bilingual FR/EN route map", async () => {
       ["/prendre-rendez-vous", "/en/book-a-call"],
       ["/apercu-restaurateur", "/en/restaurant-preview"],
       [
-        "/guides/anatomie-menu-digital-premium",
-        "/en/guides/premium-digital-menu-anatomy"
+        "/guides/anatomie-menu-digital-restaurant",
+        "/en/guides/digital-restaurant-menu-anatomy"
       ],
       [
         "/guides/menu-qr-mobile-sans-application",
@@ -63,6 +63,9 @@ test("declares a complete bilingual FR/EN route map", async () => {
         "/menu-digital-restaurant-gastronomique",
         "/en/fine-dining-restaurant-digital-menu"
       ],
+      ["/creation-menu-restaurant", "/en/restaurant-menu-design"],
+      ["/support-menu-qr-code-restaurant", "/en/restaurant-qr-code-menu-stands"],
+      ["/menu-qr-code-gratuit-ou-payant", "/en/free-vs-paid-qr-code-menu"],
       ["/developers", "/en/developers"]
     ]
   );
@@ -163,8 +166,8 @@ test("publishes bilingual sitemap entries with hreflang alternates", async () =>
     "/en/book-a-call",
     "/tarifs-menu-digital-restaurant",
     "/en/pricing-digital-restaurant-menu",
-    "/guides/anatomie-menu-digital-premium",
-    "/en/guides/premium-digital-menu-anatomy",
+    "/guides/anatomie-menu-digital-restaurant",
+    "/en/guides/digital-restaurant-menu-anatomy",
     "/guides/menu-qr-mobile-sans-application",
     "/en/guides/mobile-qr-menu-without-app",
     "/guides/3d-restaurant-utile-vs-gadget",

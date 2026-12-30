@@ -61,7 +61,7 @@ export default async function RestaurantPreviewPageEn() {
           buildPageServiceJsonLd({
             path: canonicalPath,
             name: "Vistaire restaurant preview",
-            serviceType: "Restaurant dashboard demonstration for a premium digital menu",
+            serviceType: "Restaurant dashboard demonstration for a digital restaurant menu",
             description
           }),
           buildBreadcrumbJsonLd([

@@ -4,8 +4,9 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { unzipSync, zipSync, strToU8 } from "fflate";
+import sharp from "sharp";
 
 import { validateUsdzBasic } from "../scripts/3d/shared/validators/usdz-basic.mjs";
 
@@ -885,5 +886,284 @@ test("USDZ variants reject invalid geometry/packages and clean partial batches",
     if (mode === "variants-over-budget") assert.match(stderrJson.variants.at(-1).error, /budget.*16777216/);
     assert.equal(reportJson, null, mode);
     assert.deepEqual(variantFiles, [], mode);
+  }
+});
+
+// A wavy sheet whose triangles share no point, like an exporter that splits every seam.
+// "gap" (meters) also pulls the triangles slightly apart, like an old decimation did.
+function tornSheetUsda(size, texture = "", gap = 0) {
+  const points = [];
+  const uvs = [];
+  const normals = [];
+  const at = (x, y) => {
+    points.push(`(${(x / size - 0.5) * 0.26 + gap * (points.length % 3)}, ${(y / size - 0.5) * 0.26}, ${0.01 * Math.sin(x / 9) * Math.cos(y / 9)})`);
+    uvs.push(`(${x / size}, ${y / size})`);
+    const slope = (0.01 * size) / 9 / 0.26;
+    normals.push(`(${-slope * Math.cos(x / 9) * Math.cos(y / 9)}, ${slope * Math.sin(x / 9) * Math.sin(y / 9)}, 1)`);
+  };
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      for (const [dx, dy] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) at(x + dx, y + dy);
+    }
+  }
+  const triangles = size * size * 2;
+  return `#usda 1.0
+(
+    defaultPrim = "Dish"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+def Xform "Dish"
+{
+    def Mesh "Sheet"
+    {
+        uniform token subdivisionScheme = "none"
+        point3f[] points = [${points.join(", ")}]
+        int[] faceVertexCounts = [${Array(triangles).fill(3).join(", ")}]
+        int[] faceVertexIndices = [${points.map((_, index) => index).join(", ")}]
+        normal3f[] normals = [${normals.join(", ")}] (interpolation = "faceVarying")
+        texCoord2f[] primvars:st = [${uvs.join(", ")}] (interpolation = "faceVarying")
+${texture && "        rel material:binding = </Dish/Mat>"}
+    }
+${texture && `
+    def Material "Mat"
+    {
+        token outputs:surface.connect = </Dish/Mat/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Dish/Mat/Color.outputs:rgb>
+            float inputs:roughness = 0.8
+            token outputs:surface
+        }
+        def Shader "Color"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @${texture}@
+            float2 inputs:st.connect = </Dish/Mat/Reader.outputs:result>
+            float3 outputs:rgb
+        }
+        def Shader "Reader"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+    }`}
+}
+`;
+}
+
+function runBlenderScript(script, args) {
+  const result = spawnSync(
+    process.env.VISTAIRE_USDZ_BLENDER || "blender",
+    ["--background", "--factory-startup", "--python-exit-code", "1", "--python", script, "--", ...args],
+    { encoding: "utf8" }
+  );
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+}
+
+const BLENDER_SKIP = !blenderAvailable() ? "Blender not available" : false;
+
+test("Blender optimizer welds split seams before decimating", { skip: BLENDER_SKIP }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-weld-"));
+  try {
+    const input = join(dir, "torn.usda");
+    const output = join(dir, "welded.usda");
+    writeFileSync(input, tornSheetUsda(20));
+    runBlenderScript("scripts/owner/blender_usdz_geometry_optimizer.py", [
+      "--input", input, "--output", output, "--metrics", join(dir, "metrics.json"),
+      "--target-triangles", "0", "--dish-kind", "plate"
+    ]);
+    const points = /point3f\[\] points = \[(.*?)\]/s.exec(readFileSync(output, "utf8"))[1].match(/\(/g).length;
+    assert.equal(points, 21 * 21);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening keeps the look and never returns a heavier or broken file", { skip: BLENDER_SKIP }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-lighten-"));
+  try {
+    const input = join(dir, "input.usdz");
+    const output = join(dir, "output.usdz");
+    const metrics = join(dir, "metrics.json");
+    const lighten = "scripts/owner/blender_usdz_lighten.py";
+    const pixels = Buffer.alloc(512 * 512 * 3);
+    for (let i = 0; i < pixels.length; i += 1) {
+      const [x, y] = [Math.floor(i / 3) % 512, Math.floor(i / 1536)];
+      pixels[i] = 130 + 50 * Math.sin(x / 40) + 40 * Math.cos(y / 60) + ((i * 7919) % 3);
+    }
+    const png = await sharp(pixels, { raw: { width: 512, height: 512, channels: 3 } }).png().toBuffer();
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(80, "color.png", 0.00002)), "color.png": png }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    const report = JSON.parse(readFileSync(metrics, "utf8"));
+    assert.equal(report.status, "done");
+    // Only possible when the slightly open seams are closed first: else each triangle stands alone.
+    assert.ok(report.trianglesAfter < report.trianglesBefore / 2);
+    assert.ok(Math.max(...report.newColorPixels) <= 50);
+    assert.ok(Math.min(...report.similarity.slice(0, 4)) >= 0.99 && Math.min(...report.similarity.slice(4)) >= 0.965);
+    assert.ok(readFileSync(output).length < readFileSync(input).length);
+    assert.equal(validateUsdzBasic({ filePath: output, label: "lightened", productionUrl: false }).ok, true);
+
+    // A PNG color map becomes a much lighter JPEG, and the package points to it.
+    rmSync(output);
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(20, "color.png")), "color.png": png }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    const packaged = unzipSync(readFileSync(output));
+    const textures = Object.keys(packaged).filter((name) => /\.(png|jpg)$/.test(name));
+    assert.deepEqual(textures.map((name) => name.split(".").pop()), ["jpg"]);
+    assert.ok(packaged[textures[0]].length < png.length / 2);
+    const { textureSimilarity } = JSON.parse(readFileSync(metrics, "utf8"));
+    assert.ok(Math.min(...textureSimilarity.slice(0, 4)) >= 0.999 && Math.min(...textureSimilarity.slice(4)) >= 0.9975);
+    assert.equal(validateUsdzBasic({ filePath: output, label: "textured", productionUrl: false }).ok, true);
+
+    // The cube has no texture coordinates: nothing may be rewritten.
+    rmSync(output);
+    writeFileSync(input, zipSync({ "model.usda": strToU8(MINIMAL_USDA) }, { level: 0 }));
+    runBlenderScript(lighten, ["--input", input, "--output", output, "--metrics", metrics]);
+    assert.equal(JSON.parse(readFileSync(metrics, "utf8")).status, "skipped");
+    assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening keeps the lightest clean candidate and repairs the cracked ones", { skip: BLENDER_SKIP }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-search-"));
+  try {
+    const script = join(dir, "search.py");
+    // Every candidate from step 10 looks the same, but steps 10, 15 and 20 have cracks.
+    writeFileSync(script, `
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, sys.argv[-1])
+import blender_usdz_lighten as lighten
+import numpy as np
+
+folder = Path(${JSON.stringify(dir)})
+source = folder / "source.usdz"
+source.write_bytes(b"0" * 9999)
+
+def build(mesh, candidate, ratio, spots):
+    global protected
+    protected = bool(spots)
+    candidate.write_bytes(b"0")
+    return 100, 50
+
+lighten.prepare = lambda *_: None
+lighten.build = build
+lighten.render = lambda candidate, *_: ([int(candidate.stem.split("-")[1])] * len(lighten.VIEWS), None)
+lighten.similarity = lambda _, step: 1.0 if step >= 10 else 0.5
+lighten.read_surface = lambda: None
+# A dish with tiny cracks of its own keeps a few marked pixels whatever is protected.
+lighten.new_colors = lambda _, step: np.arange(99) < (own if protected or step not in (10, 15, 20) else 99)
+for spots, own, step in (([], 0, 11), ([(0, 0, 0)], 0, 10), ([(0, 0, 0)], 20, 10)):
+    lighten.broken_spots = lambda *_: spots
+    result = lighten.lighten_geometry(source, [0] * len(lighten.VIEWS), None, folder)
+    assert result[1]["ratio"] == lighten.RATIOS[step], result[1]
+`);
+    runBlenderScript(script, [resolve("scripts/owner")]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening rejects textures that lose color detail of equal brightness", { skip: BLENDER_SKIP }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-chroma-"));
+  try {
+    const input = join(dir, "input.usdz");
+    const metrics = join(dir, "metrics.json");
+    // Random hues whose brightness and channel mean never change: a grey comparison sees a flat image.
+    const pixels = Buffer.alloc(128 * 128 * 3);
+    let seed = 1;
+    for (let i = 0; i < pixels.length; i += 3) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+      const swing = 12 * (((seed >>> 16) % 256) / 128 - 1);
+      [1, -0.391, -0.609].forEach((weight, channel) => {
+        pixels[i + channel] = Math.round(130 + swing * weight);
+      });
+    }
+    const png = await sharp(pixels, { raw: { width: 128, height: 128, channels: 3 } }).png().toBuffer();
+    writeFileSync(input, zipSync({ "model.usda": strToU8(tornSheetUsda(20, "color.png")), "color.png": png }, { level: 0 }));
+    runBlenderScript("scripts/owner/blender_usdz_lighten.py", ["--input", input, "--output", join(dir, "output.usdz"), "--metrics", metrics]);
+    // Below 90 the JPEG halves the color resolution.
+    assert.ok((JSON.parse(readFileSync(metrics, "utf8")).textureQualities?.color ?? 100) >= 90);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("USDZ lightening that keeps every triangle does not report a geometry reduction", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, () => {
+  // The CLI rejects a runtime reported as "done" with an unchanged triangle count.
+  const script = `
+import json, shutil, sys, tempfile
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0, "scripts/owner")
+import optimize_restaurant_usdz as worker
+
+def fake_blender(command, **_):
+    option = lambda name: Path(command[command.index(name) + 1])
+    shutil.copyfile(option("--input"), option("--output"))
+    option("--metrics").write_text(json.dumps({"status": "done", "trianglesBefore": 12, "trianglesAfter": after}))
+    return SimpleNamespace(returncode=0)
+
+worker.subprocess.run = fake_blender
+worker.Usd = SimpleNamespace(Stage=SimpleNamespace(Open=lambda _: True))
+with tempfile.TemporaryDirectory() as folder:
+    output = Path(folder) / "runtime.usda"
+    output.write_text("#usda 1.0")
+    for after in (12, 6):
+        report = worker.Report("light", "light-max", 1, triangle_count_before=12, triangle_count_after=12)
+        worker.lighten_runtime(output, Path(folder), report)
+        print(report.geometry_optimization, report.optimization_applied, report.triangle_count_after)
+`;
+  const lines = execFileSync(PYTHON, ["-B", "-c", script], { encoding: "utf8" }).trim().split(/\r?\n/);
+  assert.deepEqual(lines, ["skipped True 12", "done True 6"]);
+});
+
+test("USDZ runtime optimizer encodes a very detailed data texture", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, () => {
+  // Pillow fails when an optimized JPEG is larger than its buffer (one byte per pixel).
+  const script = `
+import os, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, "scripts/owner")
+import optimize_restaurant_usdz as worker
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "roughness.png"
+    worker.Image.frombytes("RGB", (512, 512), os.urandom(512 * 512 * 3)).save(path)
+    info = worker.TextureInfo(path, "roughness", path.stat().st_size)
+    worker.resize_texture(info, {"baseColorMax": 768, "normalMax": 768, "ormMax": 768, "jpegQuality": 80}, Path(folder))
+    print(info.final_path.name)
+`;
+  assert.equal(execFileSync(PYTHON, ["-B", "-c", script], { encoding: "utf8" }).trim(), "roughness.jpg");
+});
+
+test("USDZ runtime optimizer accepts a source that it produced before", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-usdz-again-"));
+  try {
+    // Older runtimes hold a root layer with this name: Blender must not write over it while it is open.
+    // The large texture makes the optimizer edit and save that layer.
+    writeFileSync(join(dir, "sheet.usda"), tornSheetUsda(150, "color.png"));
+    await sharp({ create: { width: 1200, height: 1200, channels: 3, background: "#a63" } }).png().toFile(join(dir, "color.png"));
+    const source = join(dir, "source.usdz");
+    execFileSync(PYTHON, [
+      "-c",
+      "import sys; from pxr import Sdf, UsdUtils; Sdf.Layer.FindOrOpen(sys.argv[1]).Export(sys.argv[2]); UsdUtils.CreateNewUsdzPackage(sys.argv[2], sys.argv[3])",
+      join(dir, "sheet.usda"), join(dir, "__vistaire_geometry_optimized.usdc"), source
+    ]);
+    const output = join(dir, "runtime.usdz");
+    const stdout = execFileSync(
+      process.execPath,
+      [CLI, "--source", source, "--output", output, "--report", join(dir, "report.json"), "--profile", "light", "--dish-kind", "drink"],
+      { encoding: "utf8" }
+    );
+    assert.equal(JSON.parse(stdout.trim().split("\n").pop()).physicalScale.status, "normalized");
+    assert.equal(validateUsdzBasic({ filePath: output, productionUrl: false }).ok, true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -97,6 +97,37 @@ Do not replace a production USDZ unless the candidate is visually lossless:
 - no blind texture downscaling;
 - no geometry simplification without old-vs-new visual QA.
 
+`npm run owner:usdz-optimize` applies this rule automatically. After packaging,
+`scripts/owner/blender_usdz_lighten.py` removes duplicate vertex data, closes
+hairline seams, simplifies the meshes, rounds vertex values and re-encodes the
+textures. It renders the runtime before and after from seven views, three of them
+close-ups. It keeps the lightest candidate that stays above its similarity limits
+and shows no open crack (`newColorPixels`). Where a candidate cracks, the next one keeps
+the mesh unchanged around that spot. If none passes, the full runtime is kept
+and the report has a warning. The report field `lightening` holds the measured
+values. A heavy dish takes several minutes. A real iPhone review is still required.
+
+`npm run owner:glb-optimize -- <source.glb> <output.glb>` does the same for a viewer
+GLB, with Draco compression. Raw textures become WebP 1024, like in the current menus.
+Textures that already are WebP 1024 or smaller stay unchanged. The visual check
+starts after this conversion: compare a raw export by eye. It needs Blender
+(`VISTAIRE_USDZ_BLENDER`) and only writes the local output file. Start from the
+original GLB, not from one that is already lightened. When the metrics say
+`skipped`, no output is written: keep the source.
+
+## Brotli Copy
+
+A USDZ published by the local worker is named `<dish>-<version>-lite-<sha12>.usdz`.
+The server also stores a Brotli copy under `models/ar-ios-fast/`, which menus
+download directly from Cloudflare. The site route and the Supabase fallback use the
+uncompressed file in `models/ar-ios/`. Removing that file removes its copy.
+
+For new uploads, decompressing the Brotli copy must reproduce the runtime bytes.
+The 64 dishes optimized in [PR #378](https://github.com/MarcSaad-Hadidi/Vistaire/pull/378)
+use separately optimized Quick Look files under `ar-ios-fast/` (67 MB compressed).
+Their filename hash identifies the canonical file under `ar-ios/`. Preserve those
+published variants when auditing hashes. Use new versioned paths for replacements.
+
 ## Safe Pipeline
 
 1. Keep the original production assets untouched.

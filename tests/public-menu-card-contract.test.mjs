@@ -205,3 +205,49 @@ test("projects the card contract into shared landing menu render data", () => {
     `${canonicalPhotoUrl()}?v=${sourceSha256}&variant=card`
   );
 });
+
+test("serves published photos straight from Cloudflare and keeps the site route as fallback", () => {
+  const originalPath = `restaurants/${restaurantId}/photos/originals/tartare.webp`;
+  const row = {
+    id: dishId,
+    restaurant_id: restaurantId,
+    name: "Tartare de saumon",
+    image_url: canonicalPhotoUrl(),
+    metadata: {
+      ...v2CardMetadata(),
+      photoStorageBucket: "vistaire-media",
+      photoStoragePath: originalPath
+    }
+  };
+  const build = (metadata = {}) =>
+    buildSupabasePublicMenu("resto-marc", restaurant, [
+      { ...row, metadata: { ...row.metadata, ...metadata } }
+    ]).dishes[0];
+  const previous = process.env.R2_STORAGE_ENABLED;
+  try {
+    delete process.env.R2_STORAGE_ENABLED;
+    assert.equal(getPublicDishImageUrl(build(), "card"), build().cardUrl);
+
+    process.env.R2_STORAGE_ENABLED = "true";
+    const dish = build();
+    assert.equal(
+      getPublicDishImageUrl(dish, "card"),
+      `https://cdn.vistaire.ca/${row.metadata.photoDerivatives.card.storagePath}`
+    );
+    assert.equal(
+      dish.directImageUrl,
+      `https://cdn.vistaire.ca/${originalPath}`
+    );
+    // The fallback, and a size that was never generated, keep the site route.
+    assert.equal(dish.imageUrl, canonicalDisplayPhotoUrl());
+    assert.equal(getPublicDishImageUrl(dish, "thumbnail"), dish.thumbnailUrl);
+    assert.equal(
+      build({ photoStoragePath: "restaurants/other/photos/originals/a.webp" })
+        .directImageUrl,
+      undefined
+    );
+  } finally {
+    if (previous === undefined) delete process.env.R2_STORAGE_ENABLED;
+    else process.env.R2_STORAGE_ENABLED = previous;
+  }
+});

@@ -554,7 +554,8 @@
 }
 :where([data-immersive-vistaire]) .eyebrow,
 :where([data-immersive-vistaire]) .hero-kicker {
-  font-size: 11px;
+  font-family: inherit;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -662,6 +663,7 @@
   align-self: start;
 }
 :where([data-immersive-vistaire]) .hero-word {
+  font-family: "Vistaire Editorial", Georgia, serif;
   position: absolute;
   top: 138px;
   left: var(--pad);
@@ -2045,7 +2047,7 @@
   :where([data-immersive-vistaire]) .hero-kicker {
     grid-column: 1;
     grid-row: 2;
-    font-size: 8px;
+    font-size: 11px;
     text-align: center;
   }
   :where([data-immersive-vistaire]) .hero-copy {

@@ -4,7 +4,7 @@ import type {
   SeoGeoQueryEvidence
 } from "./seoGeoTypes.ts";
 
-export const SEO_GEO_CONTENT_UPDATED_AT = "2026-06-22T21:26:34.000Z";
+export const SEO_GEO_CONTENT_UPDATED_AT = "2026-12-30T10:00:00.000Z";
 
 export const SEO_GEO_EDITORIAL_QUERY_EVIDENCE = {
   status: "editorial-hypothesis",

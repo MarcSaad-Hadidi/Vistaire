@@ -23,7 +23,7 @@ export const STATIC_PUBLIC_NAMED_PAGE_ENTRIES = Object.freeze([
   "app/(fr)/(seo)/menu-qr-code-restaurant/page.tsx",
   "app/(fr)/(seo)/menu-3d-ar-restaurant/page.tsx",
   "app/(fr)/(seo)/tarifs-menu-digital-restaurant/page.tsx",
-  "app/(fr)/guides/anatomie-menu-digital-premium/page.tsx",
+  "app/(fr)/guides/anatomie-menu-digital-restaurant/page.tsx",
   "app/(fr)/guides/menu-qr-mobile-sans-application/page.tsx",
   "app/(fr)/guides/3d-restaurant-utile-vs-gadget/page.tsx",
   "app/(fr)/apercu-restaurateur/page.tsx",
@@ -36,7 +36,7 @@ export const STATIC_PUBLIC_NAMED_PAGE_ENTRIES = Object.freeze([
   "app/(en)/en/qr-code-restaurant-menu/page.tsx",
   "app/(en)/en/3d-ar-restaurant-menu/page.tsx",
   "app/(en)/en/pricing-digital-restaurant-menu/page.tsx",
-  "app/(en)/en/guides/premium-digital-menu-anatomy/page.tsx",
+  "app/(en)/en/guides/digital-restaurant-menu-anatomy/page.tsx",
   "app/(en)/en/guides/mobile-qr-menu-without-app/page.tsx",
   "app/(en)/en/guides/restaurant-3d-useful-vs-gimmick/page.tsx",
   "app/(en)/en/restaurant-preview/page.tsx"
