@@ -4,10 +4,10 @@ import {
 } from "@/components/guides/VistaireEditorialGuide";
 import { getEditorialGuide } from "@/lib/editorialGuides";
 
-const guide = getEditorialGuide("premium-menu-anatomy", "en");
+const guide = getEditorialGuide("menu-anatomy", "fr");
 
 export const metadata = buildEditorialGuideMetadata(guide);
 
-export default function PremiumDigitalMenuAnatomyPage() {
+export default function AnatomieMenuDigitalRestaurantPage() {
   return <VistaireEditorialGuide guide={guide} />;
 }

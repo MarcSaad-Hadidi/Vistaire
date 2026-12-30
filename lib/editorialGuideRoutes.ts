@@ -1,5 +1,5 @@
 export type EditorialGuideKey =
-  | "premium-menu-anatomy"
+  | "menu-anatomy"
   | "mobile-qr-without-app"
   | "restaurant-3d-decision";
 
@@ -16,12 +16,12 @@ export type EditorialGuideRoutePair = {
 
 export const EDITORIAL_GUIDE_ROUTE_PAIRS: EditorialGuideRoutePair[] = [
   {
-    key: "premium-menu-anatomy",
-    fr: "/guides/anatomie-menu-digital-premium",
-    en: "/en/guides/premium-digital-menu-anatomy",
+    key: "menu-anatomy",
+    fr: "/guides/anatomie-menu-digital-restaurant",
+    en: "/en/guides/digital-restaurant-menu-anatomy",
     labels: {
-      fr: "L’anatomie d’un menu digital premium",
-      en: "The anatomy of a premium digital menu"
+      fr: "L’anatomie d’un menu digital de restaurant",
+      en: "The anatomy of a digital restaurant menu"
     },
     changeFrequency: "monthly",
     priority: 0.75
@@ -69,7 +69,7 @@ export function getEditorialGuideRoute(
 
 export function getEditorialGuideNavigation(locale: EditorialGuideLocale) {
   const footerOrder: EditorialGuideKey[] = [
-    "premium-menu-anatomy",
+    "menu-anatomy",
     "restaurant-3d-decision",
     "mobile-qr-without-app"
   ];

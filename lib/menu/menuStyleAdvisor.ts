@@ -321,7 +321,7 @@ export function buildFallbackMenuStyleAdvice(
   } else if (includesAny(text, ["premium", "elyse", "gastronomic", "gastronomique"])) {
     theme = "premium-gastronomic";
     blueprint = input.dishCount <= 18 ? "tasting-journey" : "editorial-magazine";
-    reason = "Le positionnement premium merite une structure editoriale et guidee.";
+    reason = "Le positionnement gastronomique merite une structure editoriale et guidee.";
   }
 
   const warnings = [

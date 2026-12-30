@@ -21,8 +21,8 @@ async function openScene(page: Page, path = "/") {
 }
 
 for (const [path, links] of [
-  ["/", ["/menu-digital-restaurant", "/menu-qr-code-restaurant", "/menu-3d-ar-restaurant", "/menu-pdf-vs-menu-digital", "/apercu-restaurateur", "/demo", "/contact", "/prendre-rendez-vous", "/guides/anatomie-menu-digital-premium"]],
-  ["/en", ["/en/digital-restaurant-menu", "/en/qr-code-restaurant-menu", "/en/3d-ar-restaurant-menu", "/en/pdf-vs-digital-menu", "/en/restaurant-preview", "/en/vistaire-menu", "/en/contact", "/en/book-a-call", "/en/guides/premium-digital-menu-anatomy"]],
+  ["/", ["/menu-digital-restaurant", "/menu-qr-code-restaurant", "/menu-3d-ar-restaurant", "/menu-pdf-vs-menu-digital", "/apercu-restaurateur", "/demo", "/contact", "/prendre-rendez-vous", "/guides/anatomie-menu-digital-restaurant"]],
+  ["/en", ["/en/digital-restaurant-menu", "/en/qr-code-restaurant-menu", "/en/3d-ar-restaurant-menu", "/en/pdf-vs-digital-menu", "/en/restaurant-preview", "/en/vistaire-menu", "/en/contact", "/en/book-a-call", "/en/guides/digital-restaurant-menu-anatomy"]],
 ] as const) {
   test(`${path} ends at one immersive footer and retains localized public destinations`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -60,7 +60,7 @@ for (const viewport of [
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await openScene(page);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("VISTAIRE");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Menu digital et QR code pour restaurant");
     await expect(page.locator('.fallback-film, .world-fallback, [role="alertdialog"]')).toHaveCount(0);
     for (const theme of ["dark", "light"]) {
       if (theme === "light") {
@@ -110,9 +110,9 @@ for (const path of ["/", "/en"]) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     const html = await response.text();
-    expect(html).toMatch(/<h1\b[^>]*>VISTAIRE<\/h1>/);
+    expect(html).toMatch(path === "/en" ? /<h1\b[^>]*>Digital and QR code menus for restaurants<\/h1>/ : /<h1\b[^>]*>Menu digital et QR code pour restaurant<\/h1>/);
     expect(html).toContain(path === "/en" ? '/en/book-a-call' : '/prendre-rendez-vous');
-    expect(html).toContain(path === "/en" ? '/en/guides/premium-digital-menu-anatomy' : '/guides/anatomie-menu-digital-premium');
+    expect(html).toContain(path === "/en" ? '/en/guides/digital-restaurant-menu-anatomy' : '/guides/anatomie-menu-digital-restaurant');
   });
 }
 

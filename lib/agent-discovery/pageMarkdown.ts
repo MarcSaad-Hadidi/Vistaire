@@ -224,7 +224,7 @@ export function buildLlmsFullText(): string {
   return [
     `# ${SITE_NAME} : contenu complet`,
     "",
-    `> Version texte intégrale des pages publiques de ${SITE_NAME}, menu digital premium pour restaurants (${CONTACT_LOCATION_LABEL}).`,
+    `> Version texte intégrale des pages publiques de ${SITE_NAME}, menu digital et QR code pour restaurants (${CONTACT_LOCATION_LABEL}).`,
     "",
     ...[...BY_PATH.keys()].flatMap((path) => [buildPageMarkdown(path) ?? "", ""]),
   ].join("\n");

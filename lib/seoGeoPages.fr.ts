@@ -16,27 +16,27 @@ const coreLinks = {
 const defaultIncluded = [
   {
     title: "QR code",
-    text: "Un accès simple à imprimer ou placer sur table, sans forcer le client à installer une application."
+    text: "Un code à vos couleurs. Le client le scanne avec son appareil photo, sans application."
   },
   {
     title: "Carte mobile",
-    text: "Des catégories, prix et descriptions pensés pour une lecture rapide sur téléphone."
+    text: "Vos catégories, vos plats et vos prix, à la bonne taille sur chaque téléphone."
   },
   {
     title: "Fiches plats",
-    text: "Des pages courtes pour les plats qui demandent photo, récit, allergènes ou options."
+    text: "Une page par plat, avec sa photo, sa description, son prix et ses options."
   },
   {
-    title: "Photos et fallback",
-    text: "Des visuels fournis ou validés, avec une présentation propre même lorsqu'un asset 3D n'est pas disponible."
+    title: "Photos prises sur place",
+    text: "Vistaire vient photographier vos plats au restaurant, tels qu'ils sont servis."
   },
   {
     title: "Allergènes",
-    text: "Des informations visibles au bon endroit, sans remplacer le dialogue avec l'équipe de salle."
+    text: "Les allergènes que vous déclarez, affichés sur la fiche du plat."
   },
   {
-    title: "3D/AR sélective",
-    text: "Une couche immersive uniquement pour les plats compatibles et utiles à montrer en volume."
+    title: "Jusqu'à 5 plats en 3D",
+    text: "Le client fait tourner le plat, puis le voit sur sa table si son téléphone le permet."
   }
 ] as const;
 
@@ -60,48 +60,52 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Menu QR sans PDF pour restaurant | Vistaire",
     metadataDescription:
-      "Créez un menu QR sans PDF pour restaurant : carte mobile premium, fiches plats, prix, allergènes, photos et 3D/AR sélective.",
-    h1: "Un menu QR sans PDF, pensé pour la table.",
+      "Menu QR sans PDF pour restaurant : le client scanne et lit une carte faite pour son téléphone, avec photos, prix, allergènes et plats en 3D.",
+    h1: "Menu QR sans PDF. La carte s'ouvre, le client choisit.",
     eyebrow: "QR sans PDF",
     directAnswer:
-      "Un menu QR sans PDF ouvre une vraie carte mobile au lieu d'un fichier à zoomer. Vistaire relie le QR code à une expérience premium : catégories lisibles, fiches plats, prix, allergènes, photos et 3D/AR sélective quand elle apporte une valeur réelle.",
+      "Un menu QR sans PDF ouvre une vraie carte mobile au lieu d'un fichier à zoomer. Avec Vistaire, le client parcourt des catégories lisibles, ouvre la fiche d'un plat, voit sa photo, son prix et ses allergènes, puis découvre certains plats en 3D. Rien à télécharger.",
     context: {
-      heading: "Pourquoi éviter le PDF derrière le QR code ?",
+      heading: "Un PDF est fait pour l'imprimante",
       body: [
-        "Le QR code règle l'accès, mais pas la qualité de lecture. Si le client arrive sur un PDF, il doit souvent pincer, zoomer et retrouver la bonne section pendant le service.",
-        "Une carte mobile dédiée permet de présenter la cuisine dans un rythme plus naturel : choix par catégorie, fiches courtes, visuels utiles et informations clés au même endroit."
+        "Sur un téléphone, une page A4 devient minuscule. Le client agrandit, glisse, perd sa place, puis demande une carte papier.",
+        "Une carte faite pour le téléphone suit l'ordre du repas. Une catégorie, un plat, une photo, un prix. La main fait le reste."
       ],
       points: [
-        "moins de zoom et de friction sur téléphone",
-        "une carte qui reste lisible en lumière de salle",
-        "des plats signatures mieux mis en scène qu'une page fixe"
+        "Texte lisible sans agrandir",
+        "Une photo pour les plats qui comptent",
+        "Le même QR code quand la carte change"
       ]
     },
     productProof: {
       heading: "Ce que le client voit après le scan",
       body:
-        "Le scan mène vers un menu Vistaire, pas vers un document. Le client peut parcourir les catégories, ouvrir une fiche plat, lire les allergènes, comparer les prix et découvrir les contenus immersifs disponibles sans quitter le navigateur.",
-      points: ["QR imprimable", "carte mobile", "fiches plats", "fallback photo"]
+        "Votre nom, vos catégories, vos plats. Il ouvre une fiche, lit les allergènes, change de langue et découvre certains plats en 3D. Tout se passe dans son navigateur.",
+      points: [
+        "Catégories claires",
+        "Fiches plats",
+        "Plusieurs langues"
+      ]
     },
     comparison: {
-      heading: "Menu QR PDF ou menu QR Vistaire ?",
-      basicLabel: "QR vers PDF",
-      vistaireLabel: "QR vers Vistaire",
+      heading: "QR code vers un PDF ou vers un menu digital ?",
+      basicLabel: "QR code vers un PDF",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
           label: "Lecture",
-          basic: "Une page fixe à zoomer, souvent dense.",
-          vistaire: "Une carte structurée pour l'écran du téléphone."
+          basic: "Une page à agrandir et à déplacer.",
+          vistaire: "Un texte à la bonne taille, dès l'ouverture."
         },
         {
-          label: "Image",
-          basic: "Le fichier peut paraître pratique mais peu premium.",
-          vistaire: "L'expérience prolonge l'ambiance et les plats du restaurant."
+          label: "Photos",
+          basic: "Fixées dans la mise en page.",
+          vistaire: "Sur la fiche de chaque plat, en grand."
         },
         {
-          label: "Évolution",
-          basic: "Chaque changement demande un nouveau fichier à republier.",
-          vistaire: "La carte peut évoluer autour des plats, photos et détails utiles."
+          label: "Mise à jour",
+          basic: "Un fichier à refaire et à publier de nouveau.",
+          vistaire: "Un prix ou un plat se change, le QR code reste."
         }
       ]
     },
@@ -112,36 +116,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Peut-on faire un menu QR code sans PDF ?",
+        question: "Peut-on faire un menu QR code sans PDF ?",
         answer:
-          "Oui. Le QR code peut ouvrir une page de menu mobile dédiée, avec catégories, fiches plats, prix et allergènes."
+          "Oui. Le QR code contient une adresse web. Elle peut ouvrir une carte faite pour le téléphone au lieu d'un fichier."
       },
       {
-        question: "Est-ce mieux qu'un QR code vers un PDF ?",
+        question: "Faut-il réimprimer le QR code quand la carte change ?",
         answer:
-          "Pour une expérience à table, oui : la lecture mobile est plus claire et la présentation peut rester premium."
+          "Non. L'adresse reste la même. Seul le contenu du menu est modifié."
       },
       {
-        question: "Le client doit-il installer une application ?",
+        question: "Peut-on partir de notre PDF actuel ?",
         answer:
-          "Non. Vistaire s'ouvre dans le navigateur mobile après scan du QR code."
+          "Oui. Vistaire reprend vos plats, vos prix et vos descriptions, puis recompose la carte pour le téléphone."
       },
       {
-        question: "Peut-on garder le PDF en secours ?",
+        question: "Peut-on garder un PDF ou une carte imprimée ?",
         answer:
-          "Oui. Un PDF peut rester une archive interne ou un support imprimé, sans être l'expérience principale scannée par le client."
+          "Oui. Les deux peuvent exister ensemble. Certains clients préfèrent le papier, et c'est très bien ainsi."
       },
       {
-        question: "La 3D est-elle chargée dès l'ouverture ?",
+        question: "Combien coûte un menu QR sans PDF ?",
         answer:
-          "Non. Les contenus 3D/AR restent sélectifs et s'ouvrent seulement après action du client."
+          "Avec Vistaire, à partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les photos prises au restaurant sont comprises."
       }
     ],
     service: {
       name: "Menu QR sans PDF Vistaire",
-      serviceType: "Menu QR code mobile premium sans PDF pour restaurants",
+      serviceType: "Menu QR code sans PDF pour restaurants",
       description:
-        "Création d'une carte mobile premium accessible par QR code, sans imposer un PDF à zoomer."
+        "Création d'une carte mobile ouverte par QR code, sans PDF à agrandir."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.sampleMenu,
@@ -162,48 +166,52 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Menu digital sans application | Vistaire",
     metadataDescription:
-      "Un menu digital sans application pour restaurant : QR code, navigateur mobile, fiches plats, allergènes, photos et expérience premium.",
-    h1: "Un menu digital sans application à installer.",
+      "Un menu digital sans application pour restaurant : un scan, et la carte s'ouvre dans le navigateur avec photos, prix, allergènes et plats en 3D.",
+    h1: "Menu digital sans application. On scanne, c'est ouvert.",
     eyebrow: "Sans application",
     directAnswer:
-      "Un menu digital sans application s'ouvre directement dans le navigateur du client après scan du QR code. Vistaire privilégie cette approche pour réduire la friction à table : pas de compte, pas de téléchargement, seulement une carte mobile claire, visuelle et adaptée au restaurant.",
+      "Un menu digital sans application est une page web que le client ouvre en scannant un QR code avec l'appareil photo de son téléphone. Il n'y a rien à installer et aucun compte à créer. Avec Vistaire, il trouve les catégories, les fiches plats, les prix, les allergènes, plusieurs langues et certains plats en 3D.",
     context: {
-      heading: "Pourquoi le sans-application compte en salle",
+      heading: "Personne n'installe une application pour choisir un plat",
       body: [
-        "Au restaurant, le client veut choisir vite et confortablement. Lui demander d'installer une application crée une étape inutile, surtout pour une consultation ponctuelle à table.",
-        "Vistaire garde la logique web : le QR code ouvre une expérience mobile, tandis que le restaurant conserve une présentation plus riche qu'une simple page de texte."
+        "Un client assis à table a faim. Un téléchargement, un mot de passe ou une permission de trop, et il repose son téléphone.",
+        "L'appareil photo suffit. Il vise le code, touche le lien, et la carte est là."
       ],
       points: [
-        "scan QR puis ouverture navigateur",
-        "pas de compte client obligatoire",
-        "navigation courte pour choisir pendant le service"
+        "Rien à télécharger",
+        "Aucun compte à créer",
+        "iPhone et Android"
       ]
     },
     productProof: {
-      heading: "Une expérience web qui reste premium",
+      heading: "Une page web, le soin d'une vraie carte",
       body:
-        "Le client accède à la carte, aux catégories, aux fiches plats, aux prix et aux allergènes sans passer par un app store. Les contenus visuels et 3D/AR restent intégrés au parcours lorsque le plat et l'appareil le permettent.",
-      points: ["sans téléchargement", "mobile-first", "fiches visuelles", "CTA clair"]
+        "Vos couleurs, vos photos, vos mots. Le menu s'ouvre comme un site, se lit comme une carte et se partage par un simple lien, avant même la réservation.",
+      points: [
+        "Ouverture dans le navigateur",
+        "Lien à partager",
+        "Une fiche par plat"
+      ]
     },
     comparison: {
-      heading: "Application dédiée ou carte web Vistaire ?",
+      heading: "Application ou menu dans le navigateur ?",
       basicLabel: "Application",
-      vistaireLabel: "Vistaire web",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
           label: "Accès",
-          basic: "Téléchargement, permission ou compte possible.",
-          vistaire: "Ouverture directe dans le navigateur après scan."
+          basic: "Une boutique, un téléchargement, parfois un compte.",
+          vistaire: "Un scan, puis la carte."
         },
         {
-          label: "Usage",
-          basic: "Adaptée aux usages récurrents, moins à une table ponctuelle.",
-          vistaire: "Pensée pour la décision courte pendant le repas."
+          label: "Visite ponctuelle",
+          basic: "Beaucoup d'étapes pour un seul repas.",
+          vistaire: "Utile dès la première visite."
         },
         {
-          label: "Perception",
-          basic: "Peut paraître lourde pour simplement lire une carte.",
-          vistaire: "Reste discrète et centrée sur les plats."
+          label: "Mise à jour",
+          basic: "Le client doit parfois installer une nouvelle version.",
+          vistaire: "Chacun voit la carte du moment."
         }
       ]
     },
@@ -214,29 +222,29 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Un menu digital peut-il fonctionner sans application ?",
+        question: "Comment ouvrir un menu digital sans application ?",
         answer:
-          "Oui. Vistaire fonctionne comme une page web mobile ouverte après scan du QR code."
+          "Le client pointe l'appareil photo de son téléphone vers le QR code, puis touche le lien affiché. Le menu s'ouvre dans son navigateur."
       },
       {
-        question: "Le client doit-il créer un compte ?",
+        question: "Le menu fonctionne-t-il sur iPhone et sur Android ?",
         answer:
-          "Non. L'objectif est de consulter la carte rapidement à table."
+          "Oui, avec un navigateur récent. La réalité augmentée dépend ensuite de l'appareil."
       },
       {
-        question: "Est-ce moins premium qu'une application ?",
+        question: "Le client doit-il créer un compte ?",
         answer:
-          "Non. La qualité vient de la carte, des visuels et des fiches plats, pas du fait d'imposer un téléchargement."
+          "Non. Il lit la carte sans donner son nom ni son courriel."
       },
       {
-        question: "Le menu marche-t-il sur iPhone et Android ?",
+        question: "Que faire si un client n'a pas de téléphone ?",
         answer:
-          "La carte web est conçue pour les navigateurs mobiles modernes. Les options AR dépendent ensuite de l'appareil."
+          "Gardez quelques cartes imprimées en salle, ou laissez l'équipe présenter les plats. Le menu digital ne remplace pas l'accueil."
       },
       {
-        question: "Peut-on partager le menu en dehors du restaurant ?",
+        question: "Peut-on partager le menu en dehors du restaurant ?",
         answer:
-          "Oui. Le lien public peut être partagé, tout en restant pensé d'abord pour la consultation à table."
+          "Oui. Le même lien peut aller sur votre site, votre fiche Google ou vos réseaux sociaux."
       }
     ],
     service: {
@@ -264,48 +272,53 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Remplacer un menu PDF restaurant | Vistaire",
     metadataDescription:
-      "Remplacez un menu PDF de restaurant par une carte digitale premium : QR code, fiches plats, prix, allergènes, photos et 3D sélective.",
-    h1: "Remplacer un menu PDF par une vraie carte digitale.",
+      "Remplacez le menu PDF de votre restaurant par une carte digitale : même QR code sur la table, photos prises sur place, prix, allergènes et plats en 3D.",
+    h1: "Remplacer un menu PDF par une carte qui se lit à table.",
     eyebrow: "PDF vers Vistaire",
     directAnswer:
-      "Pour remplacer un menu PDF de restaurant, il ne suffit pas de changer le lien du QR code. Il faut restructurer la carte pour le mobile : catégories, prix lisibles, fiches plats, allergènes, photos et contenus immersifs utiles. Vistaire accompagne cette transformation sans promettre de résultats non mesurés.",
+      "Pour remplacer un menu PDF de restaurant, il ne suffit pas de changer le lien du QR code. Il faut recomposer la carte pour le téléphone : catégories, prix lisibles, fiches plats, allergènes et photos. Vistaire part de votre PDF, photographie les plats et prépare la nouvelle carte, que vous validez avant sa mise en ligne.",
     context: {
-      heading: "Le problème n'est pas seulement le fichier",
+      heading: "Changer le lien ne suffit pas",
       body: [
-        "Un PDF reproduit souvent la carte imprimée. Sur téléphone, cette mise en page devient fragile : zoom, colonnes petites, allergènes dispersés et visuels limités.",
-        "Le passage à Vistaire consiste à reconstruire l'expérience autour de la décision du client à table, pas à copier-coller le document dans une page web."
+        "Une carte pensée pour le papier garde ses colonnes et ses petits caractères, même sur un téléphone. Il faut la recomposer, pas la recopier.",
+        "Votre PDF reste un bon point de départ. Il contient déjà les plats, les prix et l'ordre de la carte."
       ],
       points: [
-        "reprendre les informations fiables du menu existant",
-        "prioriser les catégories et plats signatures",
-        "garder un fallback propre pour les visuels incomplets"
+        "Reprendre les plats et les prix",
+        "Regrouper les catégories",
+        "Photographier les plats en premier"
       ]
     },
     productProof: {
-      heading: "Une migration progressive",
+      heading: "Quatre étapes, avec vous",
       body:
-        "Vistaire peut démarrer à partir du menu existant, puis enrichir les plats importants avec photos, descriptions courtes, allergènes et contenus 3D/AR sélectionnés. La carte garde une structure claire même si tous les visuels ne sont pas prêts au lancement.",
-      points: ["audit du PDF", "structure mobile", "fiches enrichies", "mise en ligne"]
+        "Vous envoyez le PDF. Nous relevons ce qui doit changer, photographions les plats au restaurant et composons la carte. Vous validez la maquette. Le nouveau menu est mis en ligne.",
+      points: [
+        "Lecture du PDF",
+        "Photos sur place",
+        "Maquette validée",
+        "Mise en ligne"
+      ]
     },
     comparison: {
-      heading: "PDF remplacé ou PDF simplement hébergé ?",
-      basicLabel: "PDF hébergé",
-      vistaireLabel: "Vistaire",
+      heading: "Garder le PDF ou le remplacer ?",
+      basicLabel: "PDF en ligne",
+      vistaireLabel: "Menu digital Vistaire",
       rows: [
         {
-          label: "Structure",
-          basic: "La même page fixe apparaît sur mobile.",
-          vistaire: "La carte est reconstruite en catégories et fiches."
+          label: "Sur téléphone",
+          basic: "La page imprimée, en petit.",
+          vistaire: "Une carte recomposée pour l'écran."
         },
         {
-          label: "Détails",
-          basic: "Les allergènes et descriptions restent noyés dans le fichier.",
-          vistaire: "Chaque fiche peut afficher les informations utiles au bon endroit."
+          label: "Allergènes",
+          basic: "Une légende en bas de page.",
+          vistaire: "Sur la fiche du plat."
         },
         {
-          label: "Évolution",
-          basic: "Le PDF complet doit être remplacé à chaque version.",
-          vistaire: "Les informations peuvent évoluer de façon plus ciblée."
+          label: "Changement de prix",
+          basic: "Un document à refaire.",
+          vistaire: "Une ligne à modifier."
         }
       ]
     },
@@ -316,36 +329,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Comment remplacer un menu PDF par un menu digital ?",
+        question: "Comment remplacer un menu PDF par un menu digital ?",
         answer:
-          "Il faut reprendre le contenu fiable du PDF, le structurer pour mobile, créer les fiches plats et publier un lien QR clair."
+          "Relevez les plats, les prix et les allergènes à jour. Regroupez-les en catégories. Photographiez les plats. Créez les fiches, vérifiez-les sur téléphone, puis reliez le menu à un QR code."
       },
       {
-        question: "Faut-il refaire toutes les photos ?",
+        question: "Faut-il refaire toutes les photos ?",
         answer:
-          "Non. Vistaire peut intégrer les photos disponibles et prévoir des placeholders ou fallbacks propres."
+          "Vistaire photographie les plats au restaurant pendant la mise en place. Vos photos actuelles peuvent servir si elles montrent les vrais plats."
       },
       {
-        question: "Peut-on garder le PDF existant ?",
+        question: "Combien de temps faut-il ?",
         answer:
-          "Oui, comme archive ou support imprimé. La carte mobile devient l'expérience principale."
+          "Généralement environ deux semaines après la validation des maquettes et la réception des éléments nécessaires."
       },
       {
-        question: "Combien de temps prend la transformation ?",
+        question: "Que devient notre ancien QR code ?",
         answer:
-          "Le délai dépend du nombre de plats, de la qualité des contenus et des validations visuelles ou 3D."
+          "S'il pointe vers une adresse que vous contrôlez, elle peut être redirigée. Sinon, un nouveau QR code est préparé avec le menu."
       },
       {
-        question: "La transformation garantit-elle plus de ventes ?",
+        question: "Pouvons-nous garder le PDF ?",
         answer:
-          "Non. Vistaire améliore la présentation et la lecture, sans promettre un résultat commercial chiffré non prouvé."
+          "Oui, pour l'impression ou les événements. Assurez-vous seulement que les prix sont les mêmes partout."
       }
     ],
     service: {
       name: "Remplacement de menu PDF Vistaire",
       serviceType: "Transformation de menu PDF en carte digitale restaurant",
       description:
-        "Service de restructuration d'un menu PDF en expérience mobile premium avec QR code et fiches plats."
+        "Transformation d'un menu PDF en carte digitale avec QR code, photos et fiches plats."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.pdf,
@@ -371,86 +384,91 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Alternative menu PDF restaurant | Vistaire",
     metadataDescription:
-      "Vistaire est une alternative premium au menu PDF restaurant : carte mobile, QR code, fiches plats, photos, allergènes et 3D/AR sélective.",
-    h1: "L'alternative premium au menu PDF restaurant.",
+      "Une alternative au menu PDF pour restaurant : une carte qui se lit sans zoomer, avec photos, fiches plats, prix, allergènes et le même QR code.",
+    h1: "L'alternative au menu PDF, pensée pour le téléphone.",
     eyebrow: "Alternative au PDF",
     directAnswer:
-      "La bonne alternative à un menu PDF de restaurant dépend du niveau d'expérience voulu. Une page simple peut suffire pour une carte courte. Vistaire s'adresse aux restaurants qui veulent une présentation premium : carte mobile, fiches plats, photos, allergènes et QR code sans fichier à zoomer.",
+      "La bonne alternative à un menu PDF dépend de votre carte. Une page web simple peut suffire si elle est courte. Si vos plats méritent d'être montrés, une carte digitale avec fiches, photos, prix et allergènes se lit mieux à table. Vistaire la crée avec vous, photos comprises.",
     context: {
-      heading: "Quand une alternative au PDF devient utile",
+      heading: "Trois façons de remplacer un PDF",
       body: [
-        "Le PDF est acceptable quand la carte est très simple et que la lecture mobile n'est pas centrale. Ses limites apparaissent dès que le restaurant veut mettre en valeur les plats, les allergènes ou les visuels.",
-        "Vistaire se positionne pour les maisons qui veulent une carte plus désirable sans basculer vers un outil froid de commande ou de réservation."
+        "Une page de votre site suffit pour une carte courte. Un créateur en ligne convient si vous avez le temps de tout préparer. Un service complet s'en occupe pour vous.",
+        "La bonne question est simple : qui prendra les photos, écrira les fiches et tiendra la carte à jour ?"
       ],
       points: [
-        "carte plus confortable à lire sur téléphone",
-        "présentation cohérente avec une salle premium",
-        "informations utiles sans surcharger la page"
+        "Une page simple pour une carte courte",
+        "Un créateur en ligne pour tout faire soi-même",
+        "Un service complet pour être accompagné"
       ]
     },
     productProof: {
-      heading: "Une alternative centrée sur le plat",
+      heading: "Le plat d'abord",
       body:
-        "L'expérience ne transforme pas le menu en logiciel. Elle met en avant les catégories, les plats, les prix, les détails utiles et les signatures visuelles, avec une 3D/AR réservée aux contenus réellement compatibles.",
-      points: ["food-first", "sans commande forcée", "structure premium", "QR code"]
+        "Un menu Vistaire montre la cuisine avant la technique. Une photo prise chez vous, une description courte, un prix clair. La 3D s'ajoute aux plats qui le méritent.",
+      points: [
+        "Photos sur place",
+        "Prix lisibles",
+        "Allergènes déclarés",
+        "Supports de table"
+      ]
     },
     comparison: {
-      heading: "PDF, page simple ou Vistaire ?",
-      basicLabel: "Alternative basique",
-      vistaireLabel: "Vistaire",
+      heading: "Page simple ou menu Vistaire ?",
+      basicLabel: "Page simple",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
-          label: "Confort",
-          basic: "Une liste peut être lisible mais peu inspirante.",
-          vistaire: "La lecture reste claire tout en valorisant les plats."
+          label: "Préparation",
+          basic: "À écrire et à mettre en page vous-même.",
+          vistaire: "Composée pour vous, puis validée avec vous."
         },
         {
-          label: "Contenu",
-          basic: "Peu de place pour les fiches, photos et détails.",
-          vistaire: "Chaque plat important peut avoir son contexte."
+          label: "Photos",
+          basic: "Les vôtres, si vous en avez.",
+          vistaire: "Prises au restaurant, comprises."
         },
         {
-          label: "Style",
-          basic: "Le rendu peut vite devenir générique.",
-          vistaire: "L'interface garde une ambiance restaurant haut de gamme."
+          label: "Sur la table",
+          basic: "Un code à imprimer.",
+          vistaire: "Un support en bois ou en acrylique, selon la collection."
         }
       ]
     },
     included: [...defaultIncluded],
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
-      alt: "Alternative premium à un menu PDF avec fiche plat Vistaire"
+      alt: "Fiche plat Vistaire, une alternative au menu PDF d'un restaurant"
     },
     faq: [
       {
-        question: "Quelle alternative choisir à un menu PDF ?",
+        question: "Quelle est la meilleure alternative à un menu PDF ?",
         answer:
-          "Pour une carte premium, privilégiez une vraie page mobile avec catégories, fiches plats, prix et allergènes."
+          "Pour une carte courte, une page web simple. Pour des plats à montrer, plusieurs langues et des allergènes par plat, un menu digital complet se lit mieux."
       },
       {
-        question: "Une page web simple suffit-elle ?",
+        question: "Un menu PDF est-il gênant sur téléphone ?",
         answer:
-          "Parfois oui, pour une carte courte. Vistaire vise les restaurants qui veulent une expérience plus visuelle et travaillée."
+          "Souvent, oui. Le client doit agrandir la page et la déplacer pour lire un plat, son prix et sa description."
       },
       {
-        question: "Vistaire est-il un système de commande ?",
+        question: "Peut-on créer un menu QR code gratuit ?",
         answer:
-          "Non. Vistaire est d'abord une expérience de carte digitale, centrée sur la présentation du menu."
+          "Oui. Un générateur gratuit peut ouvrir un PDF ou une page simple. Vistaire s'adresse aux restaurants qui veulent aussi les photos, les supports et l'entretien."
       },
       {
-        question: "Peut-on créer un menu QR code gratuit ?",
+        question: "Vistaire prend-il les commandes ou les paiements ?",
         answer:
-          "Oui, des options gratuites existent pour pointer vers un PDF ou une page basique. Vistaire vise plutôt une carte premium accompagnée."
+          "Non. Vistaire présente votre carte. La commande et le paiement restent avec votre équipe et vos outils actuels."
       },
       {
-        question: "Pourquoi ne pas garder seulement le PDF ?",
+        question: "Quand vaut-il mieux garder le PDF ?",
         answer:
-          "Le PDF reste utile pour l'impression, mais il est souvent moins confortable sur téléphone à table."
+          "Quand la carte tient sur une page, change rarement et se lit surtout imprimée."
       }
     ],
     service: {
       name: "Alternative au menu PDF Vistaire",
-      serviceType: "Alternative premium au menu PDF pour restaurants",
+      serviceType: "Alternative au menu PDF pour restaurants",
       description:
         "Carte digitale mobile pour remplacer l'expérience PDF par une présentation plus claire et visuelle."
     },
@@ -478,48 +496,53 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Fiche plat digitale restaurant | Vistaire",
     metadataDescription:
-      "Créez des fiches plats digitales pour restaurant : photos, prix, descriptions courtes, allergènes, options et 3D/AR sélective.",
-    h1: "Des fiches plats digitales qui donnent envie de choisir.",
+      "La fiche plat digitale réunit photo, description, prix, allergènes et vue 3D d'un plat sur une page. Vistaire la prépare et photographie vos plats.",
+    h1: "La fiche plat digitale. Un plat, une page, une envie.",
     eyebrow: "Fiches plats",
     directAnswer:
-      "Une fiche plat digitale présente un plat au-delà de son nom : photo, prix, description courte, allergènes, options et parfois 3D/AR. Vistaire l'utilise pour les créations qui méritent plus de contexte, tout en gardant la carte rapide à parcourir pendant le service.",
+      "Une fiche plat digitale est la page d'un plat dans un menu en ligne. Elle réunit sa photo, son nom, sa description, son prix, ses allergènes et ses options. Le client l'ouvre depuis la carte, sur son téléphone. Vistaire prépare ces fiches avec vous et photographie les plats dans votre restaurant.",
     context: {
-      heading: "Pourquoi créer des fiches plats ?",
+      heading: "Une ligne ne raconte pas un plat",
       body: [
-        "Sur une carte mobile, tous les plats n'ont pas besoin d'une longue page. Mais les signatures, desserts, cocktails et plats complexes gagnent à être expliqués clairement.",
-        "La fiche plat Vistaire sert ce moment : elle donne assez d'information pour choisir sans ralentir tout le parcours du menu."
+        "« Ravioles, chèvre, miel. » Le serveur sait ce que c'est. Le client, pas toujours.",
+        "La fiche répond avant qu'il pose la question : à quoi ça ressemble, ce qu'il y a dedans, combien ça coûte."
       ],
       points: [
-        "présenter les signatures sans alourdir les catégories",
-        "rendre prix, allergènes et options faciles à trouver",
-        "réserver l'immersion aux plats qui en bénéficient"
+        "Une photo du vrai plat",
+        "Trois lignes suffisent",
+        "Le prix, toujours visible"
       ]
     },
     productProof: {
-      heading: "Une page courte, mais complète",
+      heading: "Que mettre sur une fiche plat ?",
       body:
-        "Chaque fiche peut réunir visuel, description, prix, allergènes, badges, options et accès 3D/AR sélectif. Si un asset n'est pas validé, la fiche reste lisible avec un fallback photo ou une présentation sobre.",
-      points: ["photo", "prix", "allergènes", "3D sélective"]
+        "Un nom clair, une courte description, un prix, les allergènes déclarés et les options. Ajoutez une photo quand elle aide. Ouvrez la 3D quand la forme du plat mérite qu'on en fasse le tour.",
+      points: [
+        "Nom et description",
+        "Prix et options",
+        "Allergènes",
+        "Photo ou 3D"
+      ]
     },
     comparison: {
-      heading: "Ligne de menu ou fiche plat ?",
-      basicLabel: "Ligne simple",
-      vistaireLabel: "Fiche Vistaire",
+      heading: "Une ligne ou une fiche ?",
+      basicLabel: "Ligne de menu",
+      vistaireLabel: "Fiche plat Vistaire",
       rows: [
         {
-          label: "Compréhension",
-          basic: "Le client lit un nom et quelques mots.",
-          vistaire: "Le client voit le plat, son contexte et les détails utiles."
+          label: "Le plat",
+          basic: "Un nom, quelques ingrédients.",
+          vistaire: "Une photo, une description, un prix."
         },
         {
-          label: "Allergènes",
-          basic: "Les informations peuvent être loin du plat.",
-          vistaire: "Les allergènes sont associés à la fiche concernée."
+          label: "Les allergènes",
+          basic: "Dans une légende, ou à demander.",
+          vistaire: "Sur la page du plat."
         },
         {
-          label: "Immersion",
-          basic: "Aucun espace pour la 3D ou l'AR.",
-          vistaire: "L'immersion apparaît seulement quand elle clarifie le plat."
+          label: "Le volume",
+          basic: "À imaginer.",
+          vistaire: "À voir en 3D pour les plats choisis."
         }
       ]
     },
@@ -530,36 +553,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Qu'est-ce qu'une fiche plat digitale ?",
+        question: "Qu'est-ce qu'une fiche plat digitale ?",
         answer:
-          "C'est une page courte dédiée à un plat, avec photo, prix, description, allergènes et options utiles."
+          "C'est la page d'un plat dans un menu en ligne, avec sa photo, sa description, son prix, ses allergènes et ses options."
       },
       {
-        question: "Tous les plats doivent-ils avoir une fiche ?",
+        question: "Quelle est la différence avec une fiche technique de cuisine ?",
         answer:
-          "Non. Les fiches sont surtout utiles pour les signatures, plats complexes ou créations visuelles."
+          "La fiche technique sert à la brigade : quantités, coûts, étapes. La fiche plat digitale s'adresse au client et l'aide à choisir."
       },
       {
-        question: "Peut-on afficher les allergènes par plat ?",
+        question: "Quelle longueur pour la description d'un plat ?",
         answer:
-          "Oui. Vistaire peut afficher les allergènes au niveau de la fiche, avec un texte clair et prudent."
+          "Une à trois phrases. Le produit principal, la cuisson, puis ce qui rend le plat différent."
       },
       {
-        question: "La fiche peut-elle contenir de la 3D ?",
+        question: "Chaque plat doit-il avoir une photo ?",
         answer:
-          "Oui, seulement pour les plats compatibles et après validation de l'asset."
+          "Non. Commencez par les signatures, les desserts et les plats difficiles à imaginer. Une fiche sans photo reste complète."
       },
       {
-        question: "Que faire si un plat n'a pas de photo ?",
+        question: "La fiche peut-elle montrer le plat en 3D ?",
         answer:
-          "La fiche peut utiliser une présentation sobre ou un fallback, sans ajouter d'image trompeuse."
+          "Oui, pour les plats choisis avec vous. Vistaire comprend jusqu'à cinq plats en 3D."
       }
     ],
     service: {
       name: "Fiches plats digitales Vistaire",
       serviceType: "Fiches plats mobiles pour menus digitaux de restaurants",
       description:
-        "Création de fiches plats visuelles avec prix, allergènes, photos et immersion sélective."
+        "Une page par plat dans le menu en ligne : photo, description, prix, allergènes et vue 3D pour les plats choisis."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.sampleMenu,
@@ -585,48 +608,52 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Menu restaurant avec photos | Vistaire",
     metadataDescription:
-      "Un menu restaurant avec photos peut rester premium : visuels food-first, fiches plats, prix lisibles, allergènes et fallback propre.",
-    h1: "Un menu restaurant avec photos, sans perdre l'élégance.",
+      "Menu de restaurant avec photos : Vistaire photographie vos plats sur place, puis les présente avec leur prix, leur description et leurs allergènes.",
+    h1: "Un menu de restaurant avec photos. Vos vrais plats, rien d'autre.",
     eyebrow: "Photos et plats",
     directAnswer:
-      "Un menu restaurant avec photos aide le client à comprendre et désirer les plats, à condition que les images soient utiles et cohérentes. Vistaire privilégie des visuels food-first, des fiches plats sobres et des fallbacks propres plutôt qu'une galerie lourde ou décorative.",
+      "Un menu de restaurant avec photos aide le client à choisir, à condition que les images montrent les vrais plats. Vistaire vient les photographier au restaurant, dans une même lumière, puis les place sur des fiches simples avec le prix, la description et les allergènes. La prise de vue fait partie de la mise en place.",
     context: {
-      heading: "La photo doit servir le choix",
+      heading: "On choisit d'abord avec les yeux",
       body: [
-        "Une photo peut rendre un plat plus clair, mais trop d'images faibles peuvent abîmer la perception d'un restaurant premium. Le choix des visuels doit donc rester sélectif.",
-        "Vistaire met les photos au service des fiches plats : elles accompagnent le prix, la description et les informations utiles sans transformer la carte en catalogue."
+        "Une bonne photo dit la cuisson, la taille et la matière. Trop d'images inégales font l'effet inverse. Mieux vaut quelques plats bien montrés.",
+        "La photo ne doit rien promettre que l'assiette ne tient pas. Nous photographions donc les plats chez vous, tels qu'ils sont servis."
       ],
       points: [
-        "photos utiles pour signatures et plats visuels",
-        "pas d'image trompeuse ou décorative inutile",
-        "poids et affichage contrôlés pour le mobile"
+        "Une même lumière pour toute la carte",
+        "Aucune image de banque de photos",
+        "Les signatures en premier"
       ]
     },
     productProof: {
-      heading: "Des visuels intégrés à la carte",
+      heading: "La séance se passe au restaurant",
       body:
-        "Les photos existantes peuvent être intégrées lorsqu'elles sont cohérentes avec le niveau du restaurant. Lorsqu'une photo manque, Vistaire garde une fiche propre plutôt que d'ajouter un asset lourd ou générique.",
-      points: ["photos décrites pour chaque plat", "formats web", "priorité aux signatures", "fallback"]
+        "Nous choisissons les plats avec vous et convenons d'un moment qui respecte votre service. Les images sont ensuite préparées pour le téléphone et placées sur chaque fiche.",
+      points: [
+        "Séance sur place",
+        "Images préparées pour le web",
+        "Fiches avec prix et allergènes"
+      ]
     },
     comparison: {
-      heading: "Galerie de photos ou carte visuelle ?",
-      basicLabel: "Galerie",
-      vistaireLabel: "Vistaire",
+      heading: "Photos dispersées ou carte illustrée ?",
+      basicLabel: "Photos dispersées",
+      vistaireLabel: "Carte Vistaire",
       rows: [
         {
-          label: "Rôle",
-          basic: "Les images décorent sans toujours aider le choix.",
-          vistaire: "Chaque visuel soutient un plat ou une fiche précise."
+          label: "Regard",
+          basic: "Plusieurs lumières, plusieurs styles.",
+          vistaire: "Une même lumière et un même regard."
         },
         {
-          label: "Performance",
-          basic: "Beaucoup d'images peuvent ralentir le parcours.",
-          vistaire: "Les visuels sont intégrés avec prudence dans la lecture mobile."
+          label: "Vérité",
+          basic: "Parfois une image générique.",
+          vistaire: "Le plat servi chez vous."
         },
         {
-          label: "Premium",
-          basic: "Un mélange de qualités peut affaiblir l'image.",
-          vistaire: "La direction visuelle reste cohérente et food-first."
+          label: "Utilité",
+          basic: "Une galerie à part.",
+          vistaire: "La photo à côté du prix et de la description."
         }
       ]
     },
@@ -637,36 +664,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Faut-il mettre une photo sur chaque plat ?",
+        question: "Faut-il mettre des photos sur un menu de restaurant ?",
         answer:
-          "Non. Les photos sont surtout utiles pour les plats signatures, desserts, cocktails et créations visuelles."
+          "Oui, si elles montrent les vrais plats et se ressemblent entre elles. Elles aident surtout pour les signatures, les desserts et les plats peu connus."
       },
       {
-        question: "Peut-on utiliser les photos existantes du restaurant ?",
+        question: "Combien de plats faut-il photographier ?",
         answer:
-          "Oui, si elles sont assez cohérentes avec l'image du lieu et adaptées au web."
+          "Commencez par ceux que vous voulez faire connaître. Une dizaine de belles images vaut mieux qu'une carte entière de photos inégales."
       },
       {
-        question: "Que faire sans photos professionnelles ?",
+        question: "Qui prend les photos ?",
         answer:
-          "Vistaire peut garder une fiche sobre et recommander les plats à photographier en priorité."
+          "Vistaire, dans votre restaurant. La prise de vue est comprise dans la mise en place."
       },
       {
-        question: "Les photos ralentissent-elles le menu ?",
+        question: "Peut-on utiliser nos photos existantes ?",
         answer:
-          "Elles peuvent le faire si elles sont lourdes. Vistaire privilégie des assets web raisonnables et sélectifs."
+          "Oui, si elles vont ensemble et montrent les plats que vous servez aujourd'hui."
       },
       {
-        question: "Les photos remplacent-elles les descriptions ?",
+        question: "Les photos ralentissent-elles le menu ?",
         answer:
-          "Non. Une photo complète la fiche, mais le prix, les allergènes et le texte court restent importants."
+          "Pas si elles sont préparées pour le web. Vistaire adapte leur format et leur poids au téléphone."
       }
     ],
     service: {
       name: "Menu restaurant avec photos Vistaire",
       serviceType: "Carte digitale visuelle avec photos de plats",
       description:
-        "Intégration de photos utiles dans un menu digital premium avec fiches plats et fallback propre."
+        "Photographie des plats au restaurant et intégration dans un menu digital avec fiches plats."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.sampleMenu,
@@ -691,48 +718,52 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Menu restaurant allergènes | Vistaire",
     metadataDescription:
-      "Affichez les allergènes dans un menu digital restaurant : fiches plats, mentions claires, QR code, photos et expérience mobile premium.",
-    h1: "Un menu restaurant avec allergènes lisibles.",
+      "Affichez les allergènes dans votre menu digital : une fiche par plat, des mentions claires, un QR code sur la table et une équipe qui confirme.",
+    h1: "Allergènes au menu. Clairs, sur chaque plat.",
     eyebrow: "Allergènes",
     directAnswer:
-      "Un menu restaurant avec allergènes doit rendre l'information facile à trouver sans remplacer la vigilance de l'équipe. Vistaire peut afficher les allergènes par fiche plat, garder les prix et descriptions lisibles, et présenter une carte mobile plus claire qu'un PDF dense.",
+      "Pour afficher les allergènes sur un menu de restaurant, indiquez-les sur la fiche de chaque plat, avec des mots simples et les mêmes termes partout. Invitez ensuite le client à prévenir l'équipe. Avec Vistaire, les allergènes que vous déclarez apparaissent près de la photo, du prix et de la description du plat.",
     context: {
-      heading: "Rendre l'information visible sans surpromettre",
+      heading: "L'information doit être là où l'on choisit",
       body: [
-        "Les allergènes sont sensibles : ils doivent être présentés clairement, mais le menu ne doit pas se substituer aux procédures internes du restaurant ni au dialogue avec le service.",
-        "Vistaire permet de rapprocher l'information du plat concerné, avec une formulation lisible et des fiches qui restent agréables à consulter."
+        "Une légende en bas de page oblige le client à chercher. Un chiffre à côté d'un plat l'oblige à traduire. Un mot clair suffit.",
+        "Le menu informe, la cuisine confirme. Une personne allergique doit toujours pouvoir parler à votre équipe."
       ],
       points: [
-        "mentions associées aux plats",
-        "texte court et prudent",
-        "lecture plus confortable qu'un PDF à zoomer"
+        "Un mot, pas un code",
+        "Les mêmes termes sur toute la carte",
+        "Une invitation à parler à l'équipe"
       ]
     },
     productProof: {
-      heading: "Des fiches plats plus informatives",
+      heading: "Vous déclarez, nous présentons",
       body:
-        "Les allergènes peuvent apparaître avec le prix, la description et les options du plat. Cette structure aide le client à repérer l'information, tout en laissant le restaurant valider les contenus et garder ses pratiques de service.",
-      points: ["allergènes par fiche", "validation restaurant", "prix lisibles", "QR code"]
+        "Vous fournissez les allergènes de chaque plat et vous les validez. Vistaire les place sur les fiches, dans les langues du menu. Quand une recette change, l'information se modifie.",
+      points: [
+        "Déclarés par le restaurant",
+        "Affichés par plat",
+        "Modifiables"
+      ]
     },
     comparison: {
-      heading: "Allergènes dans un PDF ou sur fiche plat ?",
-      basicLabel: "PDF",
-      vistaireLabel: "Vistaire",
+      heading: "Légende ou fiche plat ?",
+      basicLabel: "Légende dans un PDF",
+      vistaireLabel: "Fiche plat Vistaire",
       rows: [
         {
-          label: "Repérage",
-          basic: "L'information peut être en bas de page ou dans une légende.",
-          vistaire: "Les mentions restent près du plat concerné."
+          label: "Où chercher",
+          basic: "En bas de page ou à la fin.",
+          vistaire: "Sur la page du plat."
         },
         {
-          label: "Clarté",
-          basic: "Le zoom rend la lecture plus fragile.",
-          vistaire: "La fiche garde une hiérarchie mobile claire."
+          label: "Compréhension",
+          basic: "Des numéros ou des symboles à décoder.",
+          vistaire: "Des mots, dans la langue du client."
         },
         {
-          label: "Responsabilité",
-          basic: "Le fichier peut devenir obsolète sans que le client le sache.",
-          vistaire: "Le contenu publié reste à valider et à maintenir par le restaurant."
+          label: "Mise à jour",
+          basic: "Un fichier complet à refaire.",
+          vistaire: "La fiche concernée."
         }
       ]
     },
@@ -743,29 +774,29 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Peut-on afficher les allergènes dans un menu QR code ?",
+        question: "Comment afficher les allergènes sur un menu ?",
         answer:
-          "Oui. Vistaire peut afficher les allergènes au niveau de chaque fiche plat."
+          "Plat par plat, avec des mots simples. Précisez les ingrédients concernés et invitez les clients allergiques à prévenir l'équipe avant de commander."
       },
       {
-        question: "Le menu remplace-t-il les conseils de l'équipe ?",
+        question: "Quels allergènes faut-il surveiller au Canada ?",
         answer:
-          "Non. Les allergènes doivent rester validés par le restaurant et confirmés par l'équipe si nécessaire."
+          "Santé Canada suit notamment les arachides, les noix, le lait, les œufs, le blé, le soja, le sésame, la moutarde, les poissons, les crustacés, les mollusques et les sulfites."
       },
       {
-        question: "Peut-on modifier les allergènes après publication ?",
+        question: "Le menu suffit-il pour un client allergique ?",
         answer:
-          "Oui, les informations peuvent évoluer lorsque le restaurant valide une modification."
+          "Non. Il doit confirmer avec l'équipe, car le risque de contact entre aliments dépend de la cuisine."
       },
       {
-        question: "Les pictogrammes sont-ils obligatoires ?",
+        question: "Qui est responsable des informations affichées ?",
         answer:
-          "Non. Le plus important est une information claire, cohérente et compréhensible sur mobile."
+          "Le restaurant les déclare et les valide. Vistaire les met en forme et les publie."
       },
       {
-        question: "Un PDF peut-il suffire pour les allergènes ?",
+        question: "Peut-on les modifier après la mise en ligne ?",
         answer:
-          "Il peut suffire, mais une fiche digitale rend souvent l'information plus facile à trouver à table."
+          "Oui. Quand une recette change, la fiche du plat se met à jour sans changer le QR code."
       }
     ],
     service: {
@@ -795,90 +826,90 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       "menu QR code restaurant Montréal",
       "création menu QR code Montréal"
     ],
-    metadataTitle: "Menu digital restaurant Montréal | Vistaire",
+    metadataTitle: "Menu digital et QR code restaurant Montréal | Vistaire",
     metadataDescription:
-      "Vistaire crée des menus digitaux premium pour restaurants à Montréal : QR code, fiches plats, photos, allergènes et 3D/AR sélective.",
-    h1: "Menu digital premium pour restaurants à Montréal.",
+      "Menu digital et QR code pour restaurants à Montréal : photos prises chez vous, carte bilingue, plats en 3D et supports de table en bois. Service clé en main.",
+    h1: "Menu digital et QR code pour restaurants à Montréal.",
     eyebrow: "Montréal",
     directAnswer:
-      "À Montréal, un menu digital restaurant doit fonctionner dans des salles variées : bistro premium, restaurant gastronomique, lounge, terrasse ou table de quartier. Vistaire propose une carte mobile QR premium avec fiches plats, photos, allergènes et 3D/AR sélective, sans se présenter comme un annuaire local.",
+      "Vistaire crée des menus digitaux et des menus QR code pour les restaurants de Montréal. Nous venons photographier vos plats, composons une carte à votre image et préparons des supports pour vos tables. Le client scanne et lit votre menu dans sa langue, sans application. La mise en place commence à 1 500 $.",
     context: {
-      heading: "Une carte mobile pour la réalité montréalaise",
+      heading: "Conçu à Montréal, pour les tables d'ici",
       body: [
-        "Montréal réunit des restaurants très visuels, des clientèles locales et touristiques, et des quartiers où l'image du lieu compte autant que la rapidité de lecture.",
-        "Vistaire rassemble les besoins des restaurants de Vieux-Montréal, Griffintown, Plateau, Outremont, Westmount et Saint-Laurent dans un guide commun tant qu'un contenu de quartier vraiment utile n'est pas justifié."
+        "Une même salle accueille des habitués, des voisins et des visiteurs du monde entier. La carte s'ouvre en français, en anglais ou dans d'autres langues, avec les prix dans la devise choisie.",
+        "Du Vieux-Montréal au Plateau, de Griffintown à Saint-Laurent, nous nous déplaçons pour photographier les plats dans votre restaurant et parler de votre carte avec vous."
       ],
       points: [
-        "adapté aux restaurants indépendants et premium",
-        "utile pour les menus QR sans PDF",
-        "approche bilingue possible sans créer de correspondance fragile"
+        "Photos prises dans votre restaurant",
+        "Carte en français, en anglais et plus",
+        "Supports en bois ou en acrylique"
       ]
     },
     productProof: {
-      heading: "Ce que Vistaire peut apporter à Montréal",
+      heading: "Une seule équipe, de la photo au QR code",
       body:
-        "La carte peut présenter les plats signatures, les allergènes et les visuels dans une interface mobile sobre. La 3D/AR reste réservée aux plats compatibles, afin de protéger la performance et l'image du restaurant.",
-      points: ["Montréal", "quartiers premium", "mobile-first", "QR code"]
+        "Vous transmettez votre carte. Vistaire s'occupe des photos, de la mise en page, des plats en 3D, du QR code et des supports choisis. Vous approuvez la maquette avant la mise en ligne.",
+      points: ["Service clé en main", "Jusqu'à 5 plats en 3D", "Hébergement et maintenance compris"]
     },
     comparison: {
-      heading: "PDF local ou expérience Vistaire ?",
-      basicLabel: "PDF local",
-      vistaireLabel: "Vistaire Montréal",
+      heading: "Outil en ligne ou service montréalais ?",
+      basicLabel: "Outil en ligne",
+      vistaireLabel: "Vistaire à Montréal",
       rows: [
         {
-          label: "Clientèle",
-          basic: "Même fichier pour tous les contextes.",
-          vistaire: "Parcours clair pour clients locaux, visiteurs et tables pressées."
+          label: "Photos",
+          basic: "À fournir vous-même.",
+          vistaire: "Prises sur place, dans votre restaurant."
         },
         {
-          label: "Image",
-          basic: "Le support peut paraître plus faible que la salle.",
-          vistaire: "La carte prolonge l'ambiance haut de gamme du lieu."
+          label: "Création",
+          basic: "Un gabarit à remplir.",
+          vistaire: "Une carte composée pour votre établissement."
         },
         {
-          label: "Quartiers",
-          basic: "Une page par quartier serait vite répétitive.",
-          vistaire: "Une page Montréal forte couvre les quartiers tant que le contenu reste unique."
+          label: "Accompagnement",
+          basic: "Une aide à distance, selon le forfait.",
+          vistaire: "Une équipe d'ici, du premier échange à la mise en ligne."
         }
       ]
     },
     included: [...defaultIncluded],
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
-      alt: "Menu digital premium Vistaire pour restaurant à Montréal"
+      alt: "Plat signature présenté dans un menu digital conçu à Montréal"
     },
     faq: [
       {
-        question: "Vistaire sert-il les restaurants à Montréal ?",
+        question: "Qui crée des menus QR code pour restaurants à Montréal ?",
         answer:
-          "Oui. Vistaire positionne son service pour Montréal, le Québec et le Canada."
+          "Vistaire crée à Montréal des menus digitaux avec QR code : photos sur place, carte mobile, plats en 3D et supports de table. Le service couvre aussi Laval, Brossard et le reste du Québec."
       },
       {
-        question: "Faut-il une page différente par quartier de Montréal ?",
+        question: "Combien coûte un menu digital à Montréal ?",
         answer:
-          "Pas au départ. Il vaut mieux éviter les pages dupliquées si chaque quartier n'a pas un contenu réellement distinct."
+          "Avec Vistaire, à partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports de table commencent à 2 000 $ CAD de mise en place."
       },
       {
         question: "Le menu peut-il être bilingue ?",
         answer:
-          "Oui, si le contenu français et anglais est réellement disponible et maintenu."
+          "Oui. Le menu peut être présenté en français, en anglais et dans d'autres langues. Le client choisit la sienne."
       },
       {
-        question: "Vistaire convient-il aux restaurants gastronomiques montréalais ?",
+        question: "Vous déplacez-vous au restaurant ?",
         answer:
-          "Oui, lorsque l'objectif est une carte mobile sobre, visuelle et fidèle à la salle."
+          "Oui. Vistaire photographie les plats directement chez vous. La prise de vue fait partie de la mise en place."
       },
       {
-        question: "La 3D/AR est-elle disponible pour tous les plats ?",
+        question: "Combien de temps avant la mise en ligne ?",
         answer:
-          "Non. Elle reste sélective et dépend des assets validés et de la compatibilité de l'appareil."
+          "Généralement environ deux semaines après la validation des maquettes et la réception des éléments nécessaires."
       }
     ],
     service: {
       name: "Menu digital restaurant Montréal Vistaire",
-      serviceType: "Menu digital QR premium pour restaurants à Montréal",
+      serviceType: "Menu digital et menu QR code pour restaurants à Montréal",
       description:
-        "Création de cartes mobiles premium pour restaurants montréalais avec QR code, fiches plats et immersion sélective."
+        "Création de menus digitaux avec QR code pour restaurants montréalais : photos sur place, carte bilingue, plats en 3D et supports de table."
     },
     areaServed: [
       "Montréal",
@@ -911,50 +942,54 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       "menu QR code restaurant Laval",
       "service menu digital restaurant Laval"
     ],
-    metadataTitle: "Menu digital restaurant Laval | Vistaire",
+    metadataTitle: "Menu digital et QR code restaurant Laval | Vistaire",
     metadataDescription:
-      "Vistaire accompagne les restaurants de Laval avec menus digitaux QR premium : carte mobile, fiches plats, photos, allergènes et 3D sélective.",
-    h1: "Menu digital QR pour restaurants à Laval.",
+      "Menu digital et QR code pour restaurants à Laval : photos prises sur place, carte lisible en groupe, allergènes, plats en 3D et supports de table.",
+    h1: "Menu digital et QR code pour restaurants à Laval.",
     eyebrow: "Laval",
     directAnswer:
-      "Pour un restaurant à Laval, un menu digital QR doit rester rapide, clair et valorisant pour des repas en famille, sorties de groupe ou tables premium. Vistaire transforme le menu en carte mobile avec fiches plats, photos, allergènes et 3D/AR sélective quand elle est pertinente.",
+      "Vistaire crée des menus digitaux avec QR code pour les restaurants de Laval. En famille ou en groupe, chaque client ouvre la carte sur son propre téléphone, sans attendre un menu ni installer d'application. Photos prises sur place, fiches plats, allergènes et plats en 3D : tout est préparé avec vous.",
     context: {
-      heading: "Un usage mobile fréquent et concret",
+      heading: "Une grande table, une carte pour chacun",
       body: [
-        "À Laval, beaucoup de sorties se décident en groupe et se consultent sur téléphone. Une carte QR doit donc être simple à ouvrir, mais assez soignée pour refléter le niveau du restaurant.",
-        "La page Laval reste distincte de Montréal par son contexte de destination, de stationnement et de repas de groupe, sans inventer une présence locale non prouvée."
+        "En famille, entre collègues, après un spectacle : à Laval, on mange souvent à plusieurs. Chacun ouvre la carte sur son téléphone et choisit à son rythme.",
+        "Vistaire se déplace à Laval pour photographier vos plats et préparer la carte avec vous. Vous approuvez la maquette avant la mise en ligne."
       ],
       points: [
-        "lecture rapide pour groupes et familles",
-        "QR code simple à placer sur table ou support",
-        "fiches plats utiles pour les signatures"
+        "Photos prises dans votre restaurant",
+        "Lecture facile pour les groupes",
+        "Supports en bois ou en acrylique"
       ]
     },
     productProof: {
-      heading: "Une carte claire pour le service",
+      heading: "De votre cuisine à leur téléphone",
       body:
-        "Vistaire aide à organiser la carte en catégories, fiches et détails utiles. Les restaurants peuvent mettre en avant photos, prix, allergènes et options sans forcer une application ou un PDF lourd.",
-      points: ["Laval", "groupes", "QR mobile", "photos utiles"]
+        "Vous transmettez la carte et choisissez les plats à montrer. Nous nous occupons des photos, de la mise en page, des langues, du QR code et des supports.",
+      points: [
+        "Laval et Rive-Nord",
+        "Carte bilingue",
+        "Service clé en main"
+      ]
     },
     comparison: {
-      heading: "Menu QR basique ou expérience Vistaire ?",
-      basicLabel: "QR basique",
-      vistaireLabel: "Vistaire Laval",
+      heading: "QR code simple ou menu Vistaire à Laval ?",
+      basicLabel: "QR code simple",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
-          label: "Ouverture",
-          basic: "Le client tombe souvent sur un PDF ou une liste simple.",
-          vistaire: "Le client arrive sur une carte mobile structurée."
+          label: "Après le scan",
+          basic: "Souvent un PDF ou une liste.",
+          vistaire: "Une carte faite pour le téléphone."
         },
         {
-          label: "Choix",
-          basic: "Les plats importants ne ressortent pas toujours.",
-          vistaire: "Les signatures peuvent recevoir une fiche dédiée."
+          label: "Les plats",
+          basic: "Des noms et des prix.",
+          vistaire: "Des photos prises chez vous."
         },
         {
-          label: "Mobile",
-          basic: "La lecture dépend de la mise en page d'origine.",
-          vistaire: "La carte est pensée pour l'écran dès le départ."
+          label: "Sur la table",
+          basic: "Un code à disposer soi-même.",
+          vistaire: "Un support assorti, selon la collection."
         }
       ]
     },
@@ -965,34 +1000,34 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Vistaire peut-il servir un restaurant à Laval ?",
+        question: "Qui crée des menus digitaux pour restaurants à Laval ?",
         answer:
-          "Oui. Vistaire accompagne les restaurants au Québec et peut cadrer un menu digital pour Laval."
+          "Vistaire, un studio de Montréal qui se déplace à Laval. Le service comprend les photos, le menu, le QR code, l'hébergement et la maintenance."
       },
       {
-        question: "Le menu est-il adapté aux groupes ?",
+        question: "Combien coûte un menu QR code à Laval ?",
         answer:
-          "Oui. La structure mobile facilite la lecture rapide par plusieurs clients à table."
+          "À partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports commencent à 2 000 $ CAD de mise en place."
       },
       {
-        question: "Un restaurant de Laval doit-il garder un PDF ?",
+        question: "Le menu convient-il aux grands groupes ?",
         answer:
-          "Il peut le garder en secours, mais Vistaire vise une carte mobile plus confortable."
+          "Oui. Chaque client ouvre la carte sur son téléphone. Personne n'attend qu'un menu se libère."
       },
       {
-        question: "Les photos sont-elles obligatoires ?",
+        question: "Le menu peut-il être bilingue ?",
         answer:
-          "Non, mais elles améliorent fortement les fiches des plats importants."
+          "Oui. Français, anglais et d'autres langues peuvent être proposés dans la même carte."
       },
       {
-        question: "Le QR code est-il inclus ?",
+        question: "Le QR code est-il inclus ?",
         answer:
-          "Oui. Vistaire prévoit un lien public et un QR code prêt à utiliser."
+          "Oui, dans chaque collection. Les collections physiques comprennent aussi jusqu'à 20 supports de table personnalisés."
       }
     ],
     service: {
       name: "Menu digital restaurant Laval Vistaire",
-      serviceType: "Menu digital QR premium pour restaurants à Laval",
+      serviceType: "Menu digital et menu QR code pour restaurants à Laval",
       description:
         "Carte mobile QR pour restaurants lavallois avec fiches plats, prix, photos et allergènes."
     },
@@ -1018,90 +1053,94 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       "menu QR code restaurant Brossard",
       "carte digitale restaurant Brossard"
     ],
-    metadataTitle: "Menu digital restaurant Brossard | Vistaire",
+    metadataTitle: "Menu digital et QR code restaurant Brossard | Vistaire",
     metadataDescription:
-      "Vistaire crée des menus digitaux QR premium pour restaurants à Brossard : carte mobile, fiches plats, photos, allergènes et 3D sélective.",
-    h1: "Menu digital premium pour restaurants à Brossard.",
+      "Menu digital et QR code pour restaurants à Brossard : photos prises sur place, fiches plats, allergènes, plats en 3D et supports de table en bois.",
+    h1: "Menu digital et QR code pour restaurants à Brossard.",
     eyebrow: "Brossard",
     directAnswer:
-      "À Brossard, un menu digital restaurant doit servir des tables rapides, des sorties premium et une clientèle souvent mobile. Vistaire remplace le PDF par une carte QR claire : catégories, fiches plats, photos, allergènes, prix lisibles et 3D/AR sélective pour les signatures compatibles.",
+      "Vistaire crée des menus digitaux avec QR code pour les restaurants de Brossard et de la Rive-Sud. Le client scanne le support posé sur la table, choisit sa langue et découvre les plats en photo, avec leurs prix et leurs allergènes. La prise de vue se fait chez vous, sans application pour vos clients.",
     context: {
-      heading: "Une carte utile dans un contexte de destination",
+      heading: "La soirée commence avant le premier plat",
       body: [
-        "Brossard attire des restaurants de destination, des sorties autour du DIX30 et une clientèle qui consulte beaucoup sur téléphone. La carte doit donc être rapide sans paraître générique.",
-        "Vistaire garde une présentation food-first, avec des surfaces sombres, des accents champagne et une hiérarchie adaptée à la lecture à table."
+        "On vient à Brossard pour manger, magasiner et passer la soirée. Une carte qui s'ouvre tout de suite laisse le temps de s'installer et de choisir.",
+        "La carte garde les couleurs et le ton du lieu. Vistaire vient photographier les plats sur place, puis vous fait valider chaque écran."
       ],
       points: [
-        "consultation rapide après scan QR",
-        "présentation premium pour restaurants de destination",
-        "informations clés visibles sans PDF"
+        "Photos prises chez vous",
+        "Une carte dans la langue du client",
+        "Supports en bois ou en acrylique"
       ]
     },
     productProof: {
-      heading: "Un menu mobile qui reste désirable",
+      heading: "Un service complet sur la Rive-Sud",
       body:
-        "Les catégories guident la lecture, les fiches mettent en scène les plats importants, et les contenus 3D/AR ne s'ouvrent qu'après action du client afin de préserver le chargement initial.",
-      points: ["Brossard", "DIX30", "Rive-Sud", "3D sélective"]
+        "Du quartier DIX30 au boulevard Taschereau, nous nous déplaçons pour la prise de vue. Le menu, le QR code et les supports sont ensuite préparés pour votre salle.",
+      points: [
+        "Brossard et Rive-Sud",
+        "Jusqu'à 5 plats en 3D",
+        "Hébergement compris"
+      ]
     },
     comparison: {
-      heading: "PDF QR ou carte digitale premium ?",
-      basicLabel: "PDF QR",
-      vistaireLabel: "Vistaire Brossard",
+      heading: "PDF ou menu digital à Brossard ?",
+      basicLabel: "PDF par QR code",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
           label: "Première impression",
-          basic: "Un fichier peut sembler utilitaire.",
-          vistaire: "La carte donne une impression plus proche du lieu."
+          basic: "Un document à agrandir.",
+          vistaire: "Votre nom, vos couleurs, vos plats."
         },
         {
           label: "Détails",
-          basic: "Les informations restent coincées dans la mise en page.",
-          vistaire: "Les fiches rapprochent photo, prix, allergènes et description."
+          basic: "Tout au même niveau.",
+          vistaire: "Une fiche pour chaque plat à montrer."
         },
         {
-          label: "3D",
-          basic: "Le PDF ne permet pas d'expérience immersive.",
-          vistaire: "La 3D/AR est possible uniquement pour les plats validés."
+          label: "Langues",
+          basic: "Un fichier par langue.",
+          vistaire: "Une seule carte, plusieurs langues."
         }
       ]
     },
     included: [...defaultIncluded],
     visualImage: {
       src: "/images/demo/dishes/tarte-citron-basilic-pourpre.png",
-      alt: "Menu digital premium Vistaire pour restaurant à Brossard"
+      alt: "Tarte citron et basilic dans un menu digital pour restaurant à Brossard"
     },
     faq: [
       {
-        question: "Vistaire est-il disponible pour Brossard ?",
+        question: "Qui crée des menus QR code pour restaurants à Brossard ?",
         answer:
-          "Oui. Vistaire peut accompagner des restaurants de Brossard, de la Rive-Sud et du Québec."
+          "Vistaire, un studio de Montréal qui se déplace à Brossard et sur la Rive-Sud pour photographier les plats et préparer le menu."
       },
       {
-        question: "Le menu peut-il remplacer un PDF QR ?",
+        question: "Quel est le prix d'un menu digital à Brossard ?",
         answer:
-          "Oui. Le QR peut pointer vers une vraie carte mobile plutôt qu'un fichier."
+          "À partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports de table commencent à 2 000 $ CAD de mise en place."
       },
       {
-        question: "Peut-on mettre les plats signatures en avant ?",
+        question: "Peut-on remplacer notre PDF actuel ?",
         answer:
-          "Oui. Les fiches plats servent justement à mieux présenter les signatures."
+          "Oui. Vistaire reprend vos plats et vos prix, puis recompose la carte pour le téléphone."
       },
       {
-        question: "La carte convient-elle aux restaurants premium ?",
+        question: "Le menu peut-il garder l'identité du restaurant ?",
         answer:
-          "Oui, si l'objectif est une présentation sobre, visuelle et cohérente avec la salle."
+          "Oui. Les couleurs, les photos et les textes sont choisis pour votre établissement et validés avec vous."
       },
       {
-        question: "Les contenus 3D chargent-ils immédiatement ?",
+        question: "Combien de temps avant la mise en ligne ?",
         answer:
-          "Non. Ils restent déclenchés après action du client."
+          "Généralement environ deux semaines après la validation des maquettes et la réception des éléments nécessaires."
       }
     ],
     service: {
       name: "Menu digital restaurant Brossard Vistaire",
-      serviceType: "Menu digital QR premium pour restaurants à Brossard",
+      serviceType: "Menu digital et menu QR code pour restaurants à Brossard",
       description:
-        "Création de cartes digitales QR pour restaurants de Brossard avec fiches plats et présentation premium."
+        "Création de menus digitaux avec QR code pour restaurants de Brossard et de la Rive-Sud."
     },
     areaServed: ["Brossard", "Rive-Sud", "Montérégie", "Québec", "Canada"],
     primaryCta: coreLinks.meeting,
@@ -1116,59 +1155,64 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     slug: "menu-digital-restaurant-haut-de-gamme",
     path: "/menu-digital-restaurant-haut-de-gamme",
     type: "vertical",
-    cluster: "Premium / haut de gamme",
+    cluster: "Haut de gamme",
     commercialIntent: "very-high",
     priority: "P0",
     sitemapPriority: 0.82,
     queries: [
       "menu digital restaurant haut de gamme",
       "menu QR code restaurant haut de gamme",
-      "menu interactif restaurant premium"
+      "menu interactif restaurant"
     ],
     metadataTitle: "Menu digital restaurant haut de gamme | Vistaire",
     metadataDescription:
-      "Vistaire conçoit des menus digitaux pour restaurants haut de gamme : QR code élégant, fiches plats, photos, allergènes et 3D sélective.",
-    h1: "Un menu digital pour restaurant haut de gamme.",
+      "Menu digital pour restaurant haut de gamme : supports en bois, photos prises sur place, fiches plats et créations à découvrir en 3D. Conçu à Montréal.",
+    h1: "Menu digital pour restaurant haut de gamme. À la hauteur de la table.",
     eyebrow: "Haut de gamme",
     directAnswer:
-      "Un menu digital de restaurant haut de gamme doit rester discret, visuel et fidèle à la salle. Vistaire évite l'interface froide : le QR code ouvre une carte mobile premium avec fiches plats, prix, allergènes, photos et 3D/AR sélective quand elle enrichit vraiment le choix.",
+      "Un menu digital de restaurant haut de gamme se fait remarquer par sa justesse. Le support a sa place sur la table, la photo respecte l'assiette, le texte dit l'essentiel. Vistaire compose cette carte pour votre maison : prise de vue sur place, supports en bois ou en acrylique et créations à découvrir en 3D.",
     context: {
-      heading: "Le digital ne doit pas casser l'expérience de salle",
+      heading: "La carte fait partie du service",
       body: [
-        "Dans un restaurant haut de gamme, le menu fait partie du service. Une interface trop utilitaire peut contredire l'ambiance, même si elle est pratique.",
-        "Vistaire garde le plat au centre : hiérarchie calme, visuels soignés, textes courts, détails utiles et interactions sobres."
+        "Elle arrive avec le pain et l'eau. Elle a un poids, une matière, un ton. À l'écran, elle doit garder cette tenue.",
+        "Peu d'effets. De l'espace autour des mots. Une photo qui respecte l'assiette. Et une équipe qui raconte le reste."
       ],
       points: [
-        "surfaces sombres et accents champagne",
-        "photos food-first et fiches courtes",
-        "3D/AR comme détail sélectif, pas comme promesse universelle"
+        "Supports en bois ou en acrylique",
+        "Plats photographiés chez vous",
+        "Quelques créations à découvrir en 3D"
       ]
     },
     productProof: {
-      heading: "Une carte premium, pas un tableau de bord",
+      heading: "Le détail, jusque dans la main du client",
       body:
-        "Le client voit une carte élégante et mobile-first. Le restaurateur bénéficie d'une structure claire pour présenter les plats, sans transformer Vistaire en POS, en système de réservation ou en outil de commande.",
-      points: ["premium", "food-first", "mobile", "sans SaaS froid"]
+        "Une photo juste. Un mot précis. Un geste simple pour ouvrir un plat. La carte suit le ton de votre maison, de la table à l'écran, et laisse toute la place à l'accueil.",
+      points: [
+        "Photos sur place",
+        "Bois et acrylique",
+        "Plats en 3D",
+        "À votre image"
+      ]
     },
     comparison: {
-      heading: "Menu digital générique ou Vistaire ?",
-      basicLabel: "Générique",
-      vistaireLabel: "Vistaire",
+      heading: "Un menu en ligne ou votre carte ?",
+      basicLabel: "Menu en ligne courant",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
-          label: "Atmosphère",
-          basic: "Interface souvent froide ou utilitaire.",
-          vistaire: "Direction visuelle chaude, sombre et culinaire."
+          label: "L'objet",
+          basic: "Un autocollant ou un chevalet.",
+          vistaire: "Un support choisi pour votre table."
         },
         {
-          label: "Plats",
-          basic: "Les plats deviennent une liste.",
-          vistaire: "Les signatures ont une vraie présence visuelle."
+          label: "La photo",
+          basic: "Une vignette.",
+          vistaire: "Le plat, dans sa lumière."
         },
         {
-          label: "Immersion",
-          basic: "Effets parfois gadgets.",
-          vistaire: "3D/AR seulement si elle clarifie ou valorise le plat."
+          label: "Le ton",
+          basic: "Le même pour tous.",
+          vistaire: "Celui de votre maison."
         }
       ]
     },
@@ -1179,36 +1223,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Un QR code peut-il convenir à un restaurant haut de gamme ?",
+        question: "Un QR code a-t-il sa place dans un restaurant haut de gamme ?",
         answer:
-          "Oui, si l'expérience ouverte est élégante, rapide et cohérente avec la salle."
+          "Oui, s'il est bien présenté et si la carte qu'il ouvre a le même soin que la salle. Le support, la photo et le texte comptent autant que le code."
       },
       {
-        question: "Vistaire ressemble-t-il à un logiciel SaaS ?",
+        question: "Peut-on proposer la carte imprimée et la carte digitale ?",
         answer:
-          "Non. L'interface publique est conçue comme une carte restaurant premium, pas comme un tableau de bord."
+          "Oui. La carte imprimée accueille, la carte digitale montre les plats, les langues et les allergènes. Vous choisissez leur place."
       },
       {
-        question: "Faut-il mettre de la 3D partout ?",
+        question: "Le menu portera-t-il l'identité de la maison ?",
         answer:
-          "Non. La 3D/AR doit rester sélective et utile."
+          "Oui. Les couleurs, la typographie, les photos et les textes sont composés pour votre restaurant, puis validés avec vous."
       },
       {
-        question: "Le menu peut-il garder une ambiance de marque ?",
+        question: "Quels supports conviennent à une belle table ?",
         answer:
-          "Oui. Les couleurs, la hiérarchie et les visuels sont pensés pour prolonger le restaurant."
+          "Les collections Sculpté, Carré et Signature sont en bois. La collection Acrylique repose sur une base en bois."
       },
       {
-        question: "Vistaire remplace-t-il le service en salle ?",
+        question: "Faut-il montrer tous les plats en 3D ?",
         answer:
-          "Non. Il améliore la présentation de la carte, sans remplacer l'accueil humain."
+          "Non. Choisissez ceux dont le dressage mérite qu'on en fasse le tour. Jusqu'à cinq plats en 3D sont compris."
       }
     ],
     service: {
       name: "Menu digital haut de gamme Vistaire",
-      serviceType: "Menu digital premium pour restaurants haut de gamme",
+      serviceType: "Menu digital pour restaurants haut de gamme",
       description:
-        "Carte mobile QR premium avec fiches plats, visuels, allergènes et immersion sélective."
+        "Menu digital, photographie sur place, supports de table et plats en 3D pour restaurants haut de gamme."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.sampleMenu,
@@ -1234,48 +1278,52 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Menu digital restaurant gastronomique | Vistaire",
     metadataDescription:
-      "Un menu digital pour restaurant gastronomique doit rester sobre, visuel et précis : QR code, fiches plats, allergènes et 3D sélective.",
-    h1: "Une carte digitale pour restaurant gastronomique.",
+      "Menu digital pour restaurant gastronomique : chaque création présentée en peu de mots, avec photo, allergènes, langues et quelques plats en 3D.",
+    h1: "Menu digital pour restaurant gastronomique. Le mot juste, le plat juste.",
     eyebrow: "Gastronomique",
     directAnswer:
-      "Pour un restaurant gastronomique, le menu digital doit respecter la précision du service et la mise en scène du plat. Vistaire propose une carte mobile sobre, avec fiches courtes, prix lisibles, allergènes, photos et 3D/AR sélective pour les créations qui gagnent à être vues.",
+      "Un menu digital pour restaurant gastronomique présente chaque création avec peu de mots : le produit, le geste, le prix, les allergènes. Une photo ou une vue en 3D complète le texte quand elle apporte quelque chose. Vistaire prépare cette carte avec le chef et la salle, photographie les plats sur place et la fait évoluer avec les saisons.",
     context: {
-      heading: "Préserver le rythme d'une carte gastronomique",
+      heading: "Peu de mots, beaucoup de précision",
       body: [
-        "Une carte gastronomique demande souvent peu de mots mais beaucoup de précision. Le digital doit clarifier les choix sans transformer la table en écran publicitaire.",
-        "Vistaire permet de réserver les fiches détaillées aux plats qui méritent une explication, un visuel ou une immersion validée."
+        "Une carte gastronomique suggère. Elle nomme un produit, un geste, une saison. Le maître d'hôtel fait le reste.",
+        "Le digital doit respecter ce silence. Il montre ce qu'on lui demande, puis s'efface."
       ],
       points: [
-        "mise en avant des signatures",
-        "descriptions courtes et maîtrisées",
-        "informations sensibles proches du plat"
+        "Des descriptions courtes",
+        "Les allergènes sur chaque création",
+        "Une carte qui suit les saisons"
       ]
     },
     productProof: {
-      heading: "Une expérience qui reste culinaire",
+      heading: "Votre menu dégustation, à l'écran",
       body:
-        "Les sections, fiches et visuels gardent une hiérarchie calme. La 3D/AR n'est pas une obligation : elle complète seulement les plats où le volume, la texture ou le geste de dressage apporte une compréhension réelle.",
-      points: ["signature", "sobriété", "prix lisible", "AR compatible"]
+        "Les services s'enchaînent dans l'ordre. Une création peut s'ouvrir pour montrer son dressage ou un accord. Les autres gardent leur mystère.",
+      points: [
+        "Ordre des services",
+        "Accords mets et vins",
+        "Quelques créations en 3D"
+      ]
     },
     comparison: {
-      heading: "Carte gastronomique papier, PDF ou Vistaire ?",
-      basicLabel: "Papier/PDF",
-      vistaireLabel: "Vistaire",
+      heading: "Carte papier ou menu Vistaire ?",
+      basicLabel: "Carte papier",
+      vistaireLabel: "Menu Vistaire",
       rows: [
         {
-          label: "Précision",
-          basic: "Les détails se retrouvent parfois en note ou en annexe.",
-          vistaire: "La fiche rassemble les informations utiles autour du plat."
+          label: "Saison",
+          basic: "Une nouvelle impression.",
+          vistaire: "Une création remplacée quand elle change."
         },
         {
-          label: "Visuel",
-          basic: "La photo est absente ou isolée.",
-          vistaire: "Le visuel sert le plat sans devenir décoratif."
+          label: "Langues",
+          basic: "Une carte par langue.",
+          vistaire: "La langue du client, dans la même carte."
         },
         {
-          label: "Innovation",
-          basic: "Le support reste statique.",
-          vistaire: "La 3D/AR peut enrichir quelques créations, avec fallback."
+          label: "Allergènes",
+          basic: "Demandés à l'équipe.",
+          vistaire: "Déclarés sur la fiche, confirmés par l'équipe."
         }
       ]
     },
@@ -1286,36 +1334,36 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     },
     faq: [
       {
-        question: "Un restaurant gastronomique doit-il passer au menu digital ?",
+        question: "Un restaurant gastronomique a-t-il besoin d'un menu digital ?",
         answer:
-          "Pas forcément. C'est pertinent si le digital prolonge la salle et clarifie les plats sans l'alourdir."
+          "Pas toujours. Il devient utile si la carte change souvent, si vos clients parlent plusieurs langues ou si certaines créations gagnent à être montrées."
       },
       {
-        question: "Peut-on garder une carte papier ?",
+        question: "Peut-on garder la carte papier ?",
         answer:
-          "Oui. Vistaire peut compléter la carte papier ou devenir l'expérience principale selon le service."
+          "Oui. Le papier peut servir l'accueil, et le digital les langues, les allergènes et les photos."
       },
       {
-        question: "La 3D convient-elle à la gastronomie ?",
+        question: "Comment présenter un menu dégustation ?",
         answer:
-          "Oui, pour quelques créations compatibles, si elle apporte de la compréhension ou du désir."
+          "Suivez l'ordre des services. Donnez à chacun un titre court, son produit principal et ses allergènes."
       },
       {
-        question: "Les prix restent-ils visibles ?",
+        question: "La 3D convient-elle à la gastronomie ?",
         answer:
-          "Oui. La fiche plat garde une hiérarchie claire entre nom, prix, description et détails."
+          "Oui, pour quelques créations dont le volume ou le dressage se comprend mal en photo."
       },
       {
-        question: "Vistaire invente-t-il des avis ou distinctions ?",
+        question: "Un menu digital respecte-t-il le rythme d'un repas gastronomique ?",
         answer:
-          "Non. La page ne doit pas afficher de prix, avis ou clients non vérifiés."
+          "Oui, s'il reste discret. Le client lit, choisit, puis pose son téléphone. L'équipe garde le récit et le conseil."
       }
     ],
     service: {
       name: "Menu digital restaurant gastronomique Vistaire",
-      serviceType: "Carte digitale premium pour restaurants gastronomiques",
+      serviceType: "Menu digital pour restaurants gastronomiques",
       description:
-        "Menu digital sobre et visuel pour restaurants gastronomiques avec fiches plats et immersion sélective."
+        "Menu digital pour restaurants gastronomiques : fiches plats, allergènes, plusieurs langues et quelques créations en 3D."
     },
     primaryCta: coreLinks.meeting,
     secondaryCta: coreLinks.sampleMenu,
@@ -1324,6 +1372,394 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       { href: "/fiche-plat-digitale-restaurant", label: "Fiches plats" },
       coreLinks.digital,
       coreLinks.pricing
+    )
+  },
+  {
+    slug: "creation-menu-restaurant",
+    path: "/creation-menu-restaurant",
+    type: "aeo",
+    cluster: "Création de menu restaurant",
+    commercialIntent: "very-high",
+    priority: "P0",
+    sitemapPriority: 0.83,
+    queries: [
+      "création menu restaurant",
+      "conception menu restaurant",
+      "menu restaurant en ligne"
+    ],
+    metadataTitle: "Création de menu restaurant en ligne | Vistaire",
+    metadataDescription:
+      "Création de menu restaurant clé en main : photos prises sur place, menu en ligne, QR code, langues, allergènes et plats en 3D. Dès 1 500 $ et 200 $ par mois.",
+    h1: "Création de menu restaurant, de la photo à la table.",
+    eyebrow: "Création de menu",
+    directAnswer:
+      "La création d'un menu de restaurant en ligne comprend quatre étapes : photographier les plats, organiser la carte, la mettre en page pour le téléphone, puis la relier à un QR code. Vistaire s'occupe des quatre. Vous validez la maquette avant la mise en ligne, généralement environ deux semaines après la réception des éléments nécessaires.",
+    context: {
+      heading: "Vous cuisinez. Nous préparons la carte.",
+      body: [
+        "Un menu se prépare rarement entre deux services. Vistaire vient photographier vos plats au restaurant, reprend votre carte actuelle et compose un menu à votre image.",
+        "Votre carte papier ou votre PDF suffit pour commencer. Nous reprenons les catégories, les plats, les prix, les descriptions et les allergènes que vous déclarez. Rien n'est publié avant votre accord."
+      ],
+      points: [
+        "Photos de vos plats prises sur place",
+        "Maquette validée avec vous",
+        "Mise en ligne et QR code inclus"
+      ]
+    },
+    productProof: {
+      heading: "Une carte complète, pas un gabarit",
+      body:
+        "Vos couleurs, vos plats, vos mots. La carte s'ouvre dans le navigateur, sans application, avec des fiches plats, plusieurs langues et jusqu'à cinq plats en 3D.",
+      points: ["Fiches plats avec photos", "Plusieurs langues et devises", "Jusqu'à 5 plats en 3D"]
+    },
+    comparison: {
+      heading: "Créer son menu soi-même ou le confier ?",
+      basicLabel: "Le faire soi-même",
+      vistaireLabel: "Avec Vistaire",
+      rows: [
+        {
+          label: "Photos",
+          basic: "À prendre, trier et retoucher vous-même.",
+          vistaire: "Prises au restaurant par Vistaire."
+        },
+        {
+          label: "Mise en page",
+          basic: "Un gabarit à adapter à votre carte.",
+          vistaire: "Un menu composé selon votre identité."
+        },
+        {
+          label: "Votre temps",
+          basic: "Vous gérez chaque étape.",
+          vistaire: "Vous transmettez la carte et validez."
+        },
+        {
+          label: "Hébergement et entretien",
+          basic: "Selon l'outil et le forfait choisis.",
+          vistaire: "Compris dans l'abonnement."
+        }
+      ]
+    },
+    included: [
+      { title: "1. Photos et préparation", text: "Vistaire photographie vos plats sur place et réunit les éléments de votre carte." },
+      { title: "2. Maquette", text: "Nous composons le menu numérique et, avec une collection physique, les supports de table." },
+      { title: "3. Validation", text: "Vous vérifiez et approuvez tout avant la production finale." },
+      { title: "4. Production", text: "Le menu est finalisé. Les supports choisis sont fabriqués." },
+      { title: "5. Mise en ligne", text: "Vistaire active le menu et son QR code lorsque tout est prêt." },
+      { title: "Le prix", text: "Mise en place dès 1 500 $ CAD, puis 200 $ CAD par mois avec hébergement et maintenance. Taxes et options en sus." }
+    ],
+    visualImage: {
+      src: "/images/demo/dishes/risotto-cepes-parmesan.png",
+      alt: "Risotto aux cèpes photographié pour un menu de restaurant en ligne"
+    },
+    faq: [
+      {
+        question: "Combien coûte la création d'un menu de restaurant en ligne ?",
+        answer:
+          "Avec Vistaire, la mise en place commence à 1 500 $ CAD et l'abonnement est de 200 $ CAD par mois, avant taxes. Les photos sur place, le menu, le QR code, l'hébergement et la maintenance sont compris."
+      },
+      {
+        question: "Combien de temps faut-il pour créer un menu de restaurant ?",
+        answer:
+          "Généralement environ deux semaines après la validation des maquettes et la réception des éléments nécessaires. Le délai varie selon la taille de la carte et la fabrication des supports."
+      },
+      {
+        question: "Que faut-il fournir pour commencer ?",
+        answer:
+          "Votre carte actuelle, papier ou PDF, avec les prix et les allergènes à jour. Vistaire prend les photos des plats au restaurant."
+      },
+      {
+        question: "Peut-on créer un menu en plusieurs langues ?",
+        answer:
+          "Oui. Le menu peut être présenté en plusieurs langues et afficher plusieurs devises."
+      },
+      {
+        question: "Peut-on modifier un prix après la mise en ligne ?",
+        answer:
+          "Oui. La carte évolue sans réimprimer le QR code : il garde la même adresse."
+      },
+      {
+        question: "Vistaire imprime-t-il aussi des menus papier ?",
+        answer:
+          "Non. Vistaire crée le menu digital et des supports QR pour la table. Votre carte papier peut rester en service à côté."
+      }
+    ],
+    service: {
+      name: "Création de menu restaurant Vistaire",
+      serviceType: "Création et conception de menu de restaurant en ligne",
+      description:
+        "Photos sur place, conception du menu digital, QR code, hébergement et maintenance pour restaurants."
+    },
+    primaryCta: coreLinks.meeting,
+    secondaryCta: coreLinks.sampleMenu,
+    relatedLinks: links(
+      coreLinks.pricing,
+      coreLinks.digital,
+      { href: "/menu-restaurant-photos", label: "Menu avec photos" },
+      { href: "/support-menu-qr-code-restaurant", label: "Supports de menu QR code" }
+    )
+  },
+  {
+    slug: "support-menu-qr-code-restaurant",
+    path: "/support-menu-qr-code-restaurant",
+    type: "aeo",
+    cluster: "Support menu et QR code",
+    commercialIntent: "very-high",
+    priority: "P0",
+    sitemapPriority: 0.82,
+    queries: [
+      "support menu restaurant",
+      "support QR code restaurant",
+      "porte menu restaurant bois",
+      "support QR code table"
+    ],
+    metadataTitle: "Support menu QR code restaurant en bois | Vistaire",
+    metadataDescription:
+      "Supports de menu QR code pour tables de restaurant : bois, acrylique, quatre collections personnalisées. Jusqu'à 20 supports avec votre menu digital.",
+    h1: "Supports de menu QR code, en bois et en acrylique.",
+    eyebrow: "Supports de table",
+    directAnswer:
+      "Un support de menu QR code se pose sur la table et ouvre la carte du restaurant sur le téléphone du client. Vistaire propose quatre collections : Acrylique, Sculpté, Carré et Signature. Chacune comprend jusqu'à 20 supports personnalisés, le menu digital et les photos des plats prises sur place.",
+    context: {
+      heading: "Le premier geste se fait à table.",
+      body: [
+        "Avant le menu, le client voit le support. Sa matière et ses lignes doivent aller avec la table, le couvert et la lumière de la salle.",
+        "Le bois apporte sa chaleur. L'acrylique laisse respirer la table. Les maquettes sont préparées pour votre restaurant, puis validées avec vous avant la fabrication."
+      ],
+      points: [
+        "Quatre collections, deux matières",
+        "QR code personnalisé",
+        "Maquette approuvée avant fabrication"
+      ]
+    },
+    productProof: {
+      heading: "Quatre collections. Une seule carte.",
+      body:
+        "La forme change, l'expérience reste la même : le client scanne, votre menu s'ouvre dans le navigateur. Aucune application à installer.",
+      points: ["Acrylique, sur base en bois", "Sculpté et Carré, en bois", "Signature, à insert noir amovible"]
+    },
+    comparison: {
+      heading: "Autocollant, chevalet ou support Vistaire ?",
+      basicLabel: "Autocollant ou chevalet standard",
+      vistaireLabel: "Support Vistaire",
+      rows: [
+        {
+          label: "Matière",
+          basic: "Souvent papier, carton ou plastique.",
+          vistaire: "Bois ou acrylique, selon la collection."
+        },
+        {
+          label: "Présence",
+          basic: "Un accessoire posé sur la table.",
+          vistaire: "Un élément du dressage, à votre image."
+        },
+        {
+          label: "Après le scan",
+          basic: "Le menu reste à créer séparément.",
+          vistaire: "Le menu digital et ses photos sont compris."
+        },
+        {
+          label: "Changement de carte",
+          basic: "À réimprimer si l'adresse du menu change.",
+          vistaire: "La carte change, le QR code reste."
+        }
+      ]
+    },
+    included: [
+      { title: "Acrylique", text: "Une plaque verticale transparente sur une base en bois. Mise en place à partir de 2 000 $ CAD." },
+      { title: "Sculpté", text: "Une silhouette verticale en bois, à l'angle arrondi et travaillé. Mise en place à partir de 2 050 $ CAD." },
+      { title: "Carré", text: "Un format compact en bois, avec le QR code intégré au support. Mise en place à partir de 2 100 $ CAD." },
+      { title: "Signature", text: "Une présentation horizontale en bois, avec un insert QR noir amovible. Mise en place à partir de 2 200 $ CAD." },
+      { title: "Compris avec chaque collection", text: "Jusqu'à 20 supports personnalisés, le menu digital, les photos sur place et jusqu'à 5 plats en 3D." },
+      { title: "Abonnement", text: "200 $ CAD par mois pour toutes les collections, avec hébergement et maintenance. Taxes et options en sus." }
+    ],
+    visualImage: {
+      src: "/images/demo/dishes/negroni-vieilli-fut.png",
+      alt: "Negroni vieilli en fût servi près d'un support de menu QR code"
+    },
+    faq: [
+      {
+        question: "Quel support choisir pour un menu QR code de restaurant ?",
+        answer:
+          "Choisissez selon votre table. L'acrylique convient à un décor épuré, le bois à une ambiance chaleureuse. Un format bas comme Signature libère la vue, un format vertical se repère vite."
+      },
+      {
+        question: "Les supports sont-ils personnalisés ?",
+        answer:
+          "Oui. Une maquette est préparée pour votre restaurant et vous l'approuvez avant la fabrication."
+      },
+      {
+        question: "Combien de supports sont compris ?",
+        answer:
+          "Jusqu'à 20 avec les collections physiques. Des supports supplémentaires peuvent être commandés selon la collection."
+      },
+      {
+        question: "Faut-il changer les supports quand le menu change ?",
+        answer:
+          "Non. Le QR code garde la même adresse. Vos plats et vos prix changent en ligne."
+      },
+      {
+        question: "Peut-on utiliser ses propres supports ?",
+        answer:
+          "Oui. Avec Vistaire Digital, le QR code est livré en fichier pour votre menu papier ou vos supports actuels. La mise en place est de 1 500 $ CAD."
+      },
+      {
+        question: "Un porte-menu QR code remplace-t-il la carte papier ?",
+        answer:
+          "Il peut la remplacer ou l'accompagner. Plusieurs restaurants gardent quelques cartes papier pour les clients qui les préfèrent."
+      }
+    ],
+    service: {
+      name: "Supports de menu QR code Vistaire",
+      serviceType: "Supports de table en bois et en acrylique avec menu QR code",
+      description:
+        "Quatre collections de supports QR personnalisés pour tables de restaurant, livrées avec un menu digital."
+    },
+    primaryCta: coreLinks.meeting,
+    secondaryCta: { href: "/tarifs-menu-digital-restaurant", label: "Voir les collections" },
+    relatedLinks: links(
+      coreLinks.qr,
+      coreLinks.pricing,
+      { href: "/creation-menu-restaurant", label: "Création de menu restaurant" },
+      { href: "/menu-qr-code-gratuit-ou-payant", label: "QR code gratuit ou payant" }
+    )
+  },
+  {
+    slug: "menu-qr-code-gratuit-ou-payant",
+    path: "/menu-qr-code-gratuit-ou-payant",
+    type: "aeo",
+    cluster: "Menu QR code gratuit",
+    commercialIntent: "high",
+    priority: "P0",
+    sitemapPriority: 0.81,
+    queries: [
+      "menu QR code gratuit",
+      "créer un QR code pour menu restaurant gratuit",
+      "menu restaurant gratuit en ligne"
+    ],
+    metadataTitle: "Menu QR code gratuit ou payant ? Comparatif | Vistaire",
+    metadataDescription:
+      "Créer un menu QR code gratuit : la méthode, les limites et le vrai travail. Comparez avec un service complet : photos, supports, 3D, langues et suivi.",
+    h1: "Menu QR code gratuit ou payant : que choisir ?",
+    eyebrow: "Gratuit ou payant",
+    directAnswer:
+      "Oui, un menu QR code peut être gratuit : mettez votre PDF en ligne, copiez son adresse, puis créez un QR code avec un générateur gratuit. C'est suffisant pour une carte courte ou un dépannage. Un service payant se justifie quand vous voulez de vraies photos, une carte lisible, des supports de table et quelqu'un qui s'en occupe.",
+    context: {
+      heading: "Le code est gratuit. Le menu, c'est le travail.",
+      body: [
+        "Générer un QR code prend une minute. Photographier les plats, écrire la carte, la rendre lisible sur téléphone, la traduire et la tenir à jour prend bien plus longtemps.",
+        "Pour le faire vous-même : préparez votre menu dans l'outil de votre choix, publiez-le à une adresse stable, créez le QR code, puis testez-le sur plusieurs téléphones avant d'imprimer. Si l'adresse change et que le code est statique, il faudra tout réimprimer."
+      ],
+      points: [
+        "Vérifiez que l'adresse du menu ne changera pas",
+        "Lisez les limites du forfait gratuit",
+        "Testez le code dans la lumière de votre salle"
+      ]
+    },
+    productProof: {
+      heading: "Ce que vous payez vraiment",
+      body:
+        "Avec Vistaire, vous ne payez pas un QR code. Vous payez une carte photographiée chez vous, mise en page, hébergée et entretenue, avec des supports pour vos tables si vous le souhaitez.",
+      points: ["Photos de vos plats sur place", "Jusqu'à 5 plats en 3D", "Une personne qui vous accompagne"]
+    },
+    comparison: {
+      heading: "Outil gratuit ou Vistaire ?",
+      basicLabel: "Outil gratuit",
+      vistaireLabel: "Vistaire",
+      rows: [
+        {
+          label: "Prix",
+          basic: "0 $, avec votre temps.",
+          vistaire: "Dès 1 500 $ de mise en place, puis 200 $ par mois."
+        },
+        {
+          label: "Photos",
+          basic: "À fournir vous-même.",
+          vistaire: "Prises au restaurant par Vistaire."
+        },
+        {
+          label: "Lecture",
+          basic: "Souvent un PDF ou un gabarit.",
+          vistaire: "Une carte composée pour le téléphone."
+        },
+        {
+          label: "Sur la table",
+          basic: "Un code à imprimer.",
+          vistaire: "Jusqu'à 20 supports en bois ou en acrylique avec une collection physique."
+        },
+        {
+          label: "3D",
+          basic: "Rarement comprise.",
+          vistaire: "Jusqu'à 5 plats compris."
+        },
+        {
+          label: "Langues",
+          basic: "Selon l'outil et le forfait.",
+          vistaire: "Plusieurs langues et devises."
+        },
+        {
+          label: "Entretien",
+          basic: "À votre charge.",
+          vistaire: "Hébergement et maintenance compris."
+        }
+      ]
+    },
+    included: [
+      { title: "Le gratuit suffit si…", text: "Votre carte est courte, change peu, et un PDF lisible répond à vos clients." },
+      { title: "Un outil abordable convient si…", text: "Vous avez déjà de bonnes photos et du temps pour monter et tenir la carte vous-même." },
+      { title: "Vistaire vaut le prix si…", text: "Vos plats méritent d'être vus, votre salle a une identité, et vous préférez confier le travail." },
+      { title: "Première année, sans surprise", text: "Vistaire Digital : 1 500 $ de mise en place et 12 mois à 200 $, soit 3 900 $ CAD avant taxes et options." },
+      { title: "Ce que ce prix remplace", text: "Une séance photo, une mise en page, des productions 3D, un hébergement et un entretien, souvent achetés séparément." },
+      { title: "Un calcul simple", text: "Un abonnement de 200 $ par mois représente environ 6,60 $ par jour. Comparez-le à la marge d'un plat ou d'un dessert de plus." }
+    ],
+    visualImage: {
+      src: "/images/demo/dishes/tarte-citron-basilic-pourpre.png",
+      alt: "Tarte citron et basilic pourpre présentée dans un menu QR code"
+    },
+    faq: [
+      {
+        question: "Comment créer un QR code gratuit pour un menu de restaurant ?",
+        answer:
+          "Publiez votre menu à une adresse stable, collez cette adresse dans un générateur de QR code gratuit, téléchargez l'image, puis testez-la sur plusieurs téléphones avant de l'imprimer."
+      },
+      {
+        question: "Un QR code gratuit expire-t-il ?",
+        answer:
+          "Un QR code statique n'expire pas : il contient directement l'adresse. Un code dynamique dépend du service qui le gère et de ses conditions. Vérifiez-les avant d'imprimer."
+      },
+      {
+        question: "Peut-on faire un menu QR code avec Canva ou un PDF ?",
+        answer:
+          "Oui. Vous pouvez concevoir la carte, la publier et créer un QR code vers elle. Vérifiez surtout la taille du texte : un format papier oblige souvent le client à zoomer."
+      },
+      {
+        question: "Pourquoi payer pour un menu QR code ?",
+        answer:
+          "Pour ce qui vient après le scan : les photos, la lisibilité, les langues, les fiches plats, les supports et l'entretien. Si un PDF vous suffit, un outil gratuit est le bon choix."
+      },
+      {
+        question: "Combien coûte un menu QR code avec Vistaire ?",
+        answer:
+          "À partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports de table commencent à 2 000 $ CAD de mise en place."
+      },
+      {
+        question: "Vistaire garantit-il plus de ventes ?",
+        answer:
+          "Non. Aucun menu ne peut le garantir. Vistaire montre mieux vos plats ; le résultat dépend aussi de votre carte, de vos prix et de votre service."
+      }
+    ],
+    service: {
+      name: "Menu QR code Vistaire",
+      serviceType: "Menu QR code clé en main pour restaurants",
+      description:
+        "Menu QR code avec photos sur place, plats en 3D, plusieurs langues, hébergement et maintenance."
+    },
+    primaryCta: coreLinks.meeting,
+    secondaryCta: coreLinks.sampleMenu,
+    relatedLinks: links(
+      coreLinks.pricing,
+      coreLinks.qr,
+      { href: "/menu-qr-sans-pdf", label: "Menu QR sans PDF" },
+      { href: "/creation-menu-restaurant", label: "Création de menu restaurant" }
     )
   }
 ];

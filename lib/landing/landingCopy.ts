@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 export const LANDING_COPY = {
   fr: {
     hero: {
-      eyebrow: "Carte digitale premium",
+      eyebrow: "Menu digital restaurant",
       title: "Donnez envie avant la première bouchée.",
       body:
         "Vistaire transforme votre QR code en une carte mobile claire, visuelle et fidèle à l’identité de votre restaurant.",
@@ -23,14 +23,14 @@ export const LANDING_COPY = {
     },
     value: {
       eyebrow: "Valeur",
-      title: "Ce qu’apporte une carte digitale premium",
+      title: "Ce qu’apporte un menu digital",
       body:
         "Bien plus qu’un menu. Une expérience qui valorise les plats, clarifie le choix et respecte l’identité du restaurant.",
       items: [
         "Navigation fluide et intuitive.",
         "Fiches plats visuelles et détaillées.",
         "Prix, allergènes et informations utiles plus clairs.",
-        "Photos premium qui donnent envie.",
+        "Photos qui donnent envie.",
         "3D / AR sélective.",
         "Expérience mobile fluide, sans application à télécharger."
       ]
@@ -123,13 +123,13 @@ export const LANDING_COPY = {
     finalCta: {
       title: "Créons une carte digitale à la hauteur de votre restaurant.",
       body:
-        "Présentez votre cuisine avec une expérience mobile claire, premium et fidèle à votre identité.",
+        "Présentez votre cuisine avec une expérience mobile claire et fidèle à votre identité.",
       cta: "Prendre rendez-vous"
     }
   },
   en: {
     hero: {
-      eyebrow: "Premium digital menu",
+      eyebrow: "Digital restaurant menu",
       title: "Make every dish tempting before the first bite.",
       body:
         "Vistaire turns your QR code into a clear, visual mobile menu that stays true to your restaurant.",
@@ -149,14 +149,14 @@ export const LANDING_COPY = {
     },
     value: {
       eyebrow: "Value",
-      title: "What a premium digital menu brings",
+      title: "What a digital menu brings",
       body:
         "More than a menu. An experience that presents dishes clearly, supports choice and respects the restaurant’s identity.",
       items: [
         "Fluid, intuitive navigation.",
         "Visual, detailed dish pages.",
         "Clearer prices, allergens and useful information.",
-        "Premium photography that builds appetite.",
+        "Photography that builds appetite.",
         "Selective 3D / AR.",
         "A fluid mobile experience with no app to download."
       ]
@@ -249,7 +249,7 @@ export const LANDING_COPY = {
     finalCta: {
       title: "Let’s create a digital menu worthy of your restaurant.",
       body:
-        "Present your food through a clear, premium mobile experience that stays true to your identity.",
+        "Present your food through a clear mobile experience that stays true to your identity.",
       cta: "Book a call"
     }
   }

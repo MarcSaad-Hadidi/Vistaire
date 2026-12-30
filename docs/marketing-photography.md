@@ -57,13 +57,13 @@ New scenes: Maison Élyse 16, Trouvable 11, Sauge Noire 23. Sauge Noire includes
 | `HOME:testimonies:trouvable` | `/images/marketing/home-identity-trouvable.webp` | Trois expériences. Trois identités. |
 | `ABOUT:closing` | `/images/marketing/about-sauge-noire-room.webp` | Votre cuisine. Votre univers. Une autre dimension. |
 | `BOOK:panel` | `/images/marketing/book-sauge-noire-table.webp` | Parlons de votre restaurant. |
-| `G11:hero` | `/images/marketing/geo-premium-room.webp` | Un menu digital pour restaurant haut de gamme. |
+| `G11:hero` | `/images/marketing/geo-botanical-room.webp` | Un menu digital pour restaurant haut de gamme. |
 | `G9:hero` | `/images/marketing/geo-laval-room.webp` | Menu digital QR pour restaurants à Laval. |
 | `HOME:social-content:sauge-noire` | `/images/marketing/sauge-noire-dining-room.webp` | L’expérience. |
 | `HOME:testimonies:sauge-noire` | `/images/marketing/home-identity-sauge-noire.webp` | Trois expériences. Trois identités. |
-| `AR:premium` | `/images/marketing/ar-premium-dessert.webp` | Une carte immersive qui respecte le service |
+| `AR:premium` | `/images/marketing/ar-signature-dessert.webp` | Une carte immersive qui respecte le service |
 | `DIGITAL:hero` | `/images/marketing/maison-elyse-souffle-phone.webp` | Menu digital restaurant |
-| `G1:premium` | `/images/marketing/geo-qr-premium.webp` | Ce que le menu Vistaire inclut |
+| `G1:premium` | `/images/marketing/geo-qr-table.webp` | Ce que le menu Vistaire inclut |
 | `G2:hero` | `/images/marketing/geo-app-free-hero.webp` | Un menu digital sans application à installer. |
 | `G3:premium` | `/images/marketing/geo-replace-pdf-dessert.webp` | Ce que le menu Vistaire inclut |
 | `G5:proof` | `/images/marketing/geo-dish-page-dessert.webp` | Une page courte, mais complète |
@@ -71,7 +71,7 @@ New scenes: Maison Élyse 16, Trouvable 11, Sauge Noire 23. Sauge Noire includes
 | `G7:hero` | `/images/marketing/geo-allergens-menu.webp` | Un menu restaurant avec allergènes lisibles. |
 | `G9:proof` | `/images/marketing/geo-laval-menu.webp` | Une carte claire pour le service |
 | `GUIDE-A:hero` | `/images/marketing/guide-anatomy-menu.webp` | L’anatomie d’un menu digital premium |
-| `G11:proof` | `/images/marketing/geo-premium-dish.webp` | Une carte premium, pas un tableau de bord |
+| `G11:proof` | `/images/marketing/geo-signature-dish.webp` | Une carte premium, pas un tableau de bord |
 | `G12:hero` | `/images/marketing/geo-gastronomy-souffle.webp` | Une carte digitale pour restaurant gastronomique. |
 | `G3:proof` | `/images/marketing/geo-replace-pdf-detail.webp` | Une migration progressive |
 | `G4:hero` | `/images/marketing/geo-pdf-alternative-hero.webp` | L'alternative premium au menu PDF restaurant. |
@@ -91,7 +91,7 @@ New scenes: Maison Élyse 16, Trouvable 11, Sauge Noire 23. Sauge Noire includes
 | `GUIDE-Q:hero` | `/images/marketing/guide-qr-menu.webp` | Un menu QR mobile sans application |
 | `QR:hero` | `/images/marketing/sauge-noire-qr-menu.webp` | Menu QR code restaurant |
 | `AR:hero` | `/images/marketing/ar-hero-lobster.webp` | Menu 3D / AR restaurant |
-| `DIGITAL:premium` | `/images/marketing/digital-premium-burger.webp` | Pensé pour les restaurants haut de gamme |
+| `DIGITAL:premium` | `/images/marketing/digital-signature-burger.webp` | Pensé pour les restaurants haut de gamme |
 | `G1:proof` | `/images/marketing/geo-qr-breakfast.webp` | Ce que le client voit après le scan |
 | `G2:premium` | `/images/marketing/geo-app-free-contents.webp` | Ce que le menu Vistaire inclut |
 | `GUIDE-3:hero` | `/images/marketing/guide-3d-burger.webp` | La 3D au restaurant : utile ou gadget ? |

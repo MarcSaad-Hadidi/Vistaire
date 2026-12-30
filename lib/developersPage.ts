@@ -35,7 +35,7 @@ export const DEVELOPERS_PAGE: Record<DevelopersLocale, DevelopersPageContent> = 
   fr: {
     locale: "fr",
     path: DEVELOPERS_PATH.fr,
-    metaTitle: "Développeurs et agents | Vistaire",
+    metaTitle: "Développeurs et agents",
     metaDescription:
       "API publique en lecture seule de Vistaire, spécification OpenAPI, authentification et ressources pour agents IA.",
     eyebrow: "Vistaire · Développeurs",
@@ -91,7 +91,7 @@ export const DEVELOPERS_PAGE: Record<DevelopersLocale, DevelopersPageContent> = 
   en: {
     locale: "en",
     path: DEVELOPERS_PATH.en,
-    metaTitle: "Developers and agents | Vistaire",
+    metaTitle: "Developers and agents",
     metaDescription:
       "Vistaire's read-only public API, OpenAPI specification, authentication and resources for AI agents.",
     eyebrow: "Vistaire · Developers",

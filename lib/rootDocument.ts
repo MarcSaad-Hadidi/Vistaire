@@ -2,15 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { LOCALE_LANGUAGE_TAG, type Locale } from "@/lib/i18n";
 import {
   DEFAULT_SITE_DESCRIPTION,
+  ENGLISH_SITE_DESCRIPTION,
   SITE_NAME,
   getSiteUrl
 } from "@/lib/seo";
 
-const FRENCH_ROOT_TITLE = "Vistaire | Menu digital premium pour restaurants";
+const FRENCH_ROOT_TITLE = "Vistaire | Menu digital et QR code pour restaurants";
 const ENGLISH_ROOT_TITLE =
-  "Vistaire | Premium QR digital menu for high-end restaurants";
-const ENGLISH_ROOT_DESCRIPTION =
-  "Vistaire creates a premium mobile-first digital menu for high-end restaurants: QR code, visual dish pages, allergens and selective 3D/AR.";
+  "Vistaire | Digital and QR code menus for restaurants";
 
 export const ROOT_VIEWPORT: Viewport = {
   width: "device-width",
@@ -23,7 +22,7 @@ export function buildRootMetadata(locale: Locale): Metadata {
   const english = locale === "en";
   const title = english ? ENGLISH_ROOT_TITLE : FRENCH_ROOT_TITLE;
   const description = english
-    ? ENGLISH_ROOT_DESCRIPTION
+    ? ENGLISH_SITE_DESCRIPTION
     : DEFAULT_SITE_DESCRIPTION;
   const openGraphLocale = LOCALE_LANGUAGE_TAG[locale].replace("-", "_");
 

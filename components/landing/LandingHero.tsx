@@ -65,7 +65,7 @@ export function LandingHero({
             <Image
               alt={
                 locale === "en"
-                  ? "Lobster plated as a premium restaurant dish"
+                  ? "Lobster plated for the table"
                   : "Homard dressé dans une assiette gastronomique"
               }
               className={styles.coverImage}

@@ -159,7 +159,7 @@ export const MENU_EXPERIENCE_BLUEPRINTS: MenuExperienceBlueprint[] = [
     id: "editorial-magazine",
     name: "Editorial Magazine",
     description: "Hero editorial, plats signatures d'abord et sections type article.",
-    bestFor: ["Gastronomique", "Restaurant premium", "Carte courte"],
+    bestFor: ["Gastronomique", "Restaurant haut de gamme", "Carte courte"],
     defaultNavigation: "minimal",
     defaultCardVariant: "editorial",
     defaultDetailStyle: "editorial-detail",
@@ -356,7 +356,7 @@ export const MENU_EXPERIENCE_BLUEPRINTS: MenuExperienceBlueprint[] = [
   {
     id: "tasting-journey",
     name: "Tasting Journey",
-    description: "Menu comme parcours premium, entree puis plat puis dessert.",
+    description: "Menu comme parcours, entree puis plat puis dessert.",
     bestFor: ["Gastronomique", "Menu degustation", "Experience guidee"],
     defaultNavigation: "minimal",
     defaultCardVariant: "editorial",
@@ -365,7 +365,7 @@ export const MENU_EXPERIENCE_BLUEPRINTS: MenuExperienceBlueprint[] = [
     defaultWelcomeLayout: "editorial",
     sectionOrder: ["journey-order", "featured-then-categories"],
     renderStrategy: "tasting-journey",
-    previewNotes: ["Parcours ordonne", "Etapes visibles", "Tres premium"],
+    previewNotes: ["Parcours ordonne", "Etapes visibles", "Tres soigne"],
     experienceDefaults: {
       homeLayout: "tasting-path",
       sectionOrder: "journey-order",

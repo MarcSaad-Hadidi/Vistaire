@@ -26,7 +26,10 @@ const seoGeoPages = [
   "/menu-digital-restaurant-laval",
   "/menu-digital-restaurant-brossard",
   "/menu-digital-restaurant-haut-de-gamme",
-  "/menu-digital-restaurant-gastronomique"
+  "/menu-digital-restaurant-gastronomique",
+  "/creation-menu-restaurant",
+  "/support-menu-qr-code-restaurant",
+  "/menu-qr-code-gratuit-ou-payant"
 ];
 
 const englishSeoGeoPages = [
@@ -41,7 +44,10 @@ const englishSeoGeoPages = [
   "/en/digital-restaurant-menu-laval",
   "/en/digital-restaurant-menu-brossard",
   "/en/high-end-restaurant-digital-menu",
-  "/en/fine-dining-restaurant-digital-menu"
+  "/en/fine-dining-restaurant-digital-menu",
+  "/en/restaurant-menu-design",
+  "/en/restaurant-qr-code-menu-stands",
+  "/en/free-vs-paid-qr-code-menu"
 ];
 
 const publicProductPages = [
@@ -59,13 +65,13 @@ const englishProductPages = [
 ];
 
 const editorialGuidePages = [
-  "/guides/anatomie-menu-digital-premium",
+  "/guides/anatomie-menu-digital-restaurant",
   "/guides/menu-qr-mobile-sans-application",
   "/guides/3d-restaurant-utile-vs-gadget"
 ];
 
 const englishEditorialGuidePages = [
-  "/en/guides/premium-digital-menu-anatomy",
+  "/en/guides/digital-restaurant-menu-anatomy",
   "/en/guides/mobile-qr-menu-without-app",
   "/en/guides/restaurant-3d-useful-vs-gimmick"
 ];
@@ -458,7 +464,7 @@ test.describe("Vistaire SEO smoke", () => {
       const response = await page.goto("/", { waitUntil: "domcontentloaded" });
       expect(response?.status(), viewport.name).toBeLessThan(400);
 
-      await expect(page).toHaveTitle(/Menu digital QR premium/);
+      await expect(page).toHaveTitle(/Menu digital et QR code pour restaurant/);
       await expectCanonicalPath(page, "/");
       await expectLanguageAlternates(page, "/", "/en");
       await expect(page.locator('script[type="application/ld+json"]')).not.toHaveCount(0);
@@ -467,7 +473,7 @@ test.describe("Vistaire SEO smoke", () => {
       );
       await expectNoHorizontalOverflow(page);
       await expect(page.locator("[data-immersive-vistaire]")).toBeVisible();
-      await expect(page.locator("h1")).toHaveText("VISTAIRE");
+      await expect(page.locator("h1")).toHaveText("Menu digital et QR code pour restaurant");
       await expect(page.getByRole('alertdialog')).toContainText('L’expérience 3D est indisponible.');
       await expect(page.locator('.fallback-film, .world-fallback')).toHaveCount(0);
       await expect(page.locator(".preloader")).toHaveCount(0);

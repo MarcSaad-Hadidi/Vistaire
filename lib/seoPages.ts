@@ -69,88 +69,88 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "menu-digital-restaurant",
     path: "/menu-digital-restaurant",
-    metadataTitle: "Menu digital restaurant premium | Vistaire",
+    metadataTitle: "Menu digital et numérique pour restaurant | Vistaire",
     metadataDescription:
-      "Vistaire transforme le menu digital restaurant en expérience premium : QR code, fiches plats, allergènes, visuels et 3D/AR sélective.",
+      "Menu digital pour restaurant : une carte numérique et interactive avec photos prises sur place, prix, allergènes, langues et plats en 3D. Conçu à Montréal.",
     cardDescription:
-      "Fiches plats, allergènes, visuels et 3D sélective : ce qu'un menu digital premium doit offrir à table.",
+      "Une carte numérique avec photos, prix, allergènes et plats en 3D, à ouvrir sur le téléphone.",
     relatedDescription:
-      "Anatomie d'une carte mobile premium : structure, fiches plats et immersion utile.",
-    eyebrow: "Menu digital premium",
+      "Ce que contient un menu numérique, comment il s'ouvre et comment il évolue.",
+    eyebrow: "Menu digital restaurant",
     footerLabel: "Menu digital restaurant",
-    linkTitle: "Anatomie d'un menu digital haut de gamme",
-    h1: "Le menu digital premium transforme la carte en expérience.",
+    linkTitle: "Menu digital et numérique pour restaurant",
+    h1: "Le menu digital, à l'image de votre restaurant.",
     answer: [
-      "Un menu digital pour restaurant est une carte consultable sur le téléphone du client, souvent après scan d'un QR code à table. Vistaire en fait une expérience premium : photos, fiches plats, allergènes, prix, accords et vues 3D/AR lorsque le plat le permet, sans téléchargement d'application.",
-      "L'objectif n'est pas de transformer la salle en logiciel froid. Vistaire garde la carte, le plat et l'image du restaurant au centre, avec une lecture mobile claire pour le convive et un aperçu restaurateur des signaux anonymes autour du menu."
+      "Un menu digital de restaurant, aussi appelé menu numérique ou menu électronique, est une carte que le client ouvre sur son téléphone, souvent avec un QR code posé sur la table. Il présente les plats, les prix, les photos et les allergènes, sans application à télécharger.",
+      "Vistaire crée le vôtre. Nous photographions vos plats sur place, composons la carte à votre image et la mettons en ligne. Jusqu'à cinq plats se découvrent en 3D."
     ],
     takeaway: {
       heading: "À retenir",
       text:
-        "Un menu digital premium structure la carte pour le mobile, met les plats en scène avec fiches et visuels, et garde la 3D/AR sélective pour les signatures qui le méritent."
+        "Un bon menu digital se lit sans zoomer, montre les plats, affiche les prix et les allergènes, et change sans réimpression. Avec Vistaire, il est conçu et entretenu pour vous."
     },
     visualImage: {
       src: "/images/demo/dishes/homard-bleu-bisque-fenouil.png",
-      alt: "Plat signature illustre dans une fiche de menu digital Vistaire"
+      alt: "Homard bleu présenté sur une fiche de menu digital Vistaire"
     },
     sections: [
       {
         heading: "Qu'est-ce qu'un menu digital pour restaurant ?",
         body: [
-          "Un menu digital restaurant remplace la lecture statique d'un fichier par une carte pensée pour le téléphone. Les catégories, les descriptions, les allergènes et les visuels restent lisibles pendant le service.",
-          "Pour un restaurant haut de gamme, cette expérience doit rester sobre et fidèle à la salle. La technologie soutient le choix du client, elle ne prend pas la place de l'accueil ou du service."
+          "C'est votre carte, composée pour un écran de téléphone. Le client parcourt les catégories, ouvre un plat, voit sa photo, lit son prix et ses allergènes.",
+          "Un PDF reproduit une page imprimée. Un menu interactif suit le geste du client : il touche, il découvre, il revient à la carte."
         ],
         points: [
-          "Carte accessible par QR code à table",
-          "Fiches plats visuelles avec détails utiles",
-          "Parcours mobile rapide, sans application à installer"
+          "S'ouvre avec un QR code, dans le navigateur",
+          "Une fiche pour chaque plat",
+          "Plusieurs langues et plusieurs devises"
         ]
       },
       {
-        heading: "Ce que Vistaire met en avant",
+        heading: "Chaque plat a son histoire. Montrez-la.",
         body: [
-          "Vistaire met les plats signatures en scène avec une hiérarchie claire : nom, prix, récit court, allergènes, accords et visuels. La 3D/AR reste sélective et réservée aux plats qui gagnent à être vus en volume.",
-          "Côté restaurateur, l'aperçu aide à comprendre les consultations, recherches et interactions immersives sans promettre des résultats que le menu ne mesure pas."
+          "Une cuisson, une matière, une couleur : la photo le dit avant les mots. Vistaire vient photographier vos plats au restaurant, puis leur donne la place qu'ils méritent.",
+          "Pour vos signatures, la 3D laisse le client tourner autour de l'assiette. Le reste de la carte demeure simple et rapide à lire."
         ]
       }
     ],
     comparison: {
-      heading: "Menu digital simple ou expérience premium ?",
-      beforeLabel: "Menu basique",
+      heading: "PDF, page simple ou menu digital Vistaire ?",
+      beforeLabel: "PDF ou page simple",
       afterLabel: "Vistaire",
       rows: [
         {
-          label: "Lecture mobile",
-          before: "Un fichier ou une liste longue à parcourir.",
-          after: "Une carte structurée par catégories, fiches et détails utiles."
+          label: "Lecture sur téléphone",
+          before: "Une page à agrandir ou une longue liste.",
+          after: "Des catégories claires et une fiche par plat."
         },
         {
-          label: "Image de marque",
-          before: "Une présentation souvent détachée de l'ambiance du lieu.",
-          after: "Un univers visuel cohérent avec la table et les plats signatures."
+          label: "Photos",
+          before: "À fournir et à placer vous-même.",
+          after: "Prises au restaurant par Vistaire."
         },
         {
-          label: "Immersion",
-          before: "Photos isolées ou absence de contenus visuels.",
-          after: "Visuels food-first et 3D/AR uniquement quand elle apporte de la clarté."
+          label: "Mise à jour",
+          before: "Un fichier à refaire et à republier.",
+          after: "Les plats et les prix changent, le QR code reste."
         }
       ]
     },
     faq: [
       {
-        question: "Comment le menu digital s'intègre-t-il au service à table ?",
+        question: "Quelle est la différence entre un menu digital et un menu numérique ?",
         answer:
-          "Le client scanne le QR code du restaurant, consulte les catégories et ouvre les fiches plats depuis la table. L'équipe en salle reste disponible pour conseiller et accompagner le choix."
+          "Aucune. Menu digital, menu numérique et menu électronique désignent la même chose : une carte de restaurant consultée sur un écran, le plus souvent un téléphone."
+      },
+      {
+        question: "Combien coûte un menu digital pour restaurant ?",
+        answer:
+          "Avec Vistaire, à partir de 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Le prix comprend les photos sur place, le menu, le QR code, l'hébergement, la maintenance et jusqu'à cinq plats en 3D."
       },
       {
         question: "Le client doit-il télécharger une application ?",
         answer:
-          "Non. Le menu Vistaire s'ouvre dans le navigateur mobile après le scan du QR code."
-      },
-      {
-        question: "Le QR code suffit-il à créer une expérience premium ?",
-        answer:
-          "Non. Le QR code est le point d'accès. L'expérience vient ensuite de la lisibilité mobile, de la hiérarchie de la carte et de la qualité des fiches plats."
+          "Non. Le menu Vistaire s'ouvre dans le navigateur du téléphone après le scan du QR code."
       },
       {
         question: "Comment le restaurant met-il la carte à jour ?",
@@ -158,9 +158,9 @@ export const SEO_PAGES: SeoPageData[] = [
           "Les outils de gestion Vistaire permettent de modifier les catégories, les plats, les prix, les descriptions et les informations déclarées par le restaurant."
       },
       {
-        question: "Chaque plat peut-il présenter une photo ?",
+        question: "Qui prend les photos des plats ?",
         answer:
-          "Oui. Une fiche plat peut afficher une photo fournie par le restaurant. Les plats sans photo conservent leur nom, leur description, leur prix et leurs autres informations disponibles."
+          "Vistaire, directement au restaurant. La prise de vue fait partie de la mise en place."
       },
       {
         question: "Où les allergènes apparaissent-ils ?",
@@ -170,168 +170,173 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: "Tous les plats ont-ils besoin de 3D ou d'AR ?",
         answer:
-          "Non. Vistaire réserve l'immersion aux plats signatures ou aux créations pour lesquelles le volume apporte une information utile."
+          "Non. Vistaire réserve la 3D aux plats signatures, ceux qui gagnent à être vus sous tous les angles. Une fiche avec photo suffit pour les autres."
       },
       {
-        question: "Le menu reste-t-il utile sans contenu immersif ?",
+        question: "Un menu digital remplace-t-il la carte papier ?",
         answer:
-          "Oui. La navigation, les catégories et les fiches plats fonctionnent avec les contenus disponibles, indépendamment de la présence d'une vue 3D ou AR."
+          "Il peut la remplacer ou l'accompagner à table. Vous choisissez ce qui convient à votre service et à vos clients."
       }
     ],
     service: {
       name: "Menu digital restaurant Vistaire",
-      serviceType: "Menu digital premium pour restaurants",
+      serviceType: "Menu digital et numérique pour restaurants",
       description:
-        "Carte mobile premium avec fiches plats, visuels, allergènes et immersion sélective pour restaurants haut de gamme."
+        "Création de menus digitaux pour restaurants : photos sur place, fiches plats, prix, allergènes, plusieurs langues et plats en 3D."
     },
     primaryCta: {
       href: "/demo",
       label: "Explorer le menu exemple"
     },
     secondaryCta: {
-      href: "/admin",
+      href: "/apercu-restaurateur",
       label: "Voir l'aperçu restaurateur"
     }
   },
   {
     slug: "menu-qr-code-restaurant",
     path: "/menu-qr-code-restaurant",
-    metadataTitle: "Menu QR code restaurant premium | Vistaire",
+    metadataTitle: "Menu QR code pour restaurant | Vistaire",
     metadataDescription:
-      "Un menu QR code Vistaire ouvre une carte mobile premium : fiches plats, visuels, allergènes et expérience fidèle au restaurant.",
+      "Menu QR code pour restaurant : le client scanne, la carte s'ouvre. Photos prises sur place, prix, allergènes, plats en 3D et supports de table en bois.",
     cardDescription:
-      "Après le scan, une carte mobile structurée, pas un fichier à zoomer. L'entrée QR, l'expérience Vistaire.",
+      "Le client scanne, la carte s'ouvre. Sans PDF, sans application, avec les supports pour vos tables.",
     relatedDescription:
-      "Du scan à la fiche plat : ce que le client voit vraiment après un QR code.",
-    eyebrow: "QR code restaurant",
+      "Du QR code sur la table à la fiche du plat : tout le parcours du client.",
+    eyebrow: "Menu QR code restaurant",
     footerLabel: "Menu QR code restaurant",
-    linkTitle: "QR code → carte mobile sans application",
-    h1: "Le QR code doit ouvrir une expérience, pas un fichier.",
+    linkTitle: "Menu QR code pour restaurant, sans application",
+    h1: "Menu QR code pour restaurant. Un scan, toute votre carte.",
     answer: [
-      "Un menu QR code pour restaurant ne devrait pas se limiter à ouvrir un fichier à zoomer. Avec Vistaire, le QR code devient l'entrée vers une carte mobile, visuelle et fluide : le client parcourt les catégories, ouvre une fiche plat et découvre les contenus immersifs disponibles.",
-      "La valeur du QR code dépend de ce qui se passe après le scan. Vistaire transforme cet accès en expérience de carte, avec une présentation soignée et adaptée au rythme du service."
+      "Un menu QR code permet au client de scanner un code posé sur la table et d'ouvrir la carte du restaurant sur son téléphone. Avec Vistaire, il découvre une carte complète, avec photos, prix et allergènes. Aucun PDF à agrandir, aucune application à installer.",
+      "Vistaire s'occupe de l'ensemble : les photos de vos plats, le menu, le QR code et, si vous le souhaitez, jusqu'à 20 supports en bois ou en acrylique pour vos tables."
     ],
     takeaway: {
       heading: "En résumé",
       text:
-        "Le QR code n'est qu'une porte d'entrée. La qualité dépend de la carte mobile qui s'ouvre : claire, visuelle et fidèle au restaurant."
+        "Le QR code ouvre la porte. Ce qui compte, c'est la carte derrière : lisible, photographiée, à jour, et présentée sur un support qui va avec votre table."
     },
     visualImage: {
       src: "/images/demo/dishes/ravioles-chevre-miel-monteregie.png",
-      alt: "Fiche plat accessible depuis un QR code restaurant Vistaire"
+      alt: "Ravioles au chèvre et au miel ouvertes depuis un menu QR code Vistaire"
     },
     sections: [
       {
         heading: "Que voit le client après le scan ?",
         body: [
-          "Le client arrive sur une carte mobile organisée, pas sur un document figé. Les catégories, les fiches plats et les détails importants restent faciles à consulter à table.",
-          "Le QR code conserve son rôle simple : ouvrir vite. Vistaire prend ensuite le relais pour donner une lecture premium de la carte."
+          "Votre carte, tout de suite. Les catégories se suivent, chaque plat s'ouvre sur sa photo, son prix, sa description et ses allergènes.",
+          "Le client change de langue ou de devise sans demander. L'équipe garde son temps pour l'accueil et le conseil."
         ],
         points: [
-          "Accès immédiat depuis la table",
-          "Carte mobile adaptée à la lecture courte",
-          "Fiches plats pour les créations qui demandent plus de contexte"
+          "Appareil photo du téléphone, rien à installer",
+          "Photos, prix et allergènes sur la fiche du plat",
+          "Jusqu'à 5 plats à découvrir en 3D"
         ]
       },
       {
-        heading: "Un QR code peut rester haut de gamme",
+        heading: "Un support choisi comme le reste de la table",
         body: [
-          "Le QR code n'est pas incompatible avec un restaurant premium si l'expérience ouverte est soignée. Les textes, les visuels et les interactions doivent prolonger la salle plutôt que l'appauvrir.",
-          "Vistaire évite la logique utilitaire froide : le scan sert de porte d'entrée vers une carte élégante, claire et centrée sur les plats."
+          "Bois sculpté, format carré, plaque d'acrylique ou présentation horizontale : quatre collections portent votre QR code. La maquette est validée avec vous avant la fabrication.",
+          "Vous avez déjà vos supports ou une carte papier ? Vistaire Digital vous remet le QR code en fichier, prêt à imprimer."
         ]
       }
     ],
     comparison: {
-      heading: "QR code seul ou carte Vistaire ?",
-      beforeLabel: "QR code seul",
-      afterLabel: "QR code Vistaire",
+      heading: "QR code vers un PDF ou menu QR code Vistaire ?",
+      beforeLabel: "QR code vers un PDF",
+      afterLabel: "Menu QR code Vistaire",
       rows: [
         {
           label: "Après le scan",
-          before: "Le client ouvre souvent un fichier peu confortable.",
-          after: "Le client arrive sur une carte mobile structurée."
+          before: "Un fichier à agrandir et à déplacer.",
+          after: "Une carte composée pour le téléphone."
         },
         {
-          label: "Mise à jour",
-          before: "La carte reste liée à un document à republier.",
-          after: "L'expérience peut évoluer autour des plats et contenus disponibles."
+          label: "Changer un prix",
+          before: "Refaire le fichier, puis le republier.",
+          after: "Modifier le prix. Le QR code reste le même."
         },
         {
-          label: "Perception",
-          before: "Le QR code peut paraître purement pratique.",
-          after: "Le QR code devient l'accès discret à une présentation premium."
+          label: "Sur la table",
+          before: "Un code imprimé à prévoir vous-même.",
+          after: "Des supports en bois ou en acrylique, selon la collection."
         }
       ]
     },
     faq: [
       {
-        question: "Le QR code suffit-il à moderniser un menu ?",
+        question: "Comment créer un menu QR code pour un restaurant ?",
         answer:
-          "Non. Le QR code est seulement le point d'entrée; la qualité dépend de la carte mobile qui s'ouvre ensuite."
+          "Il faut une carte en ligne à une adresse stable, puis un QR code qui ouvre cette adresse. Vistaire fait les deux : photos sur place, mise en page, validation avec vous, QR code et mise en ligne."
+      },
+      {
+        question: "Combien coûte un menu QR code ?",
+        answer:
+          "Un générateur gratuit peut suffire pour un simple PDF. Avec Vistaire, le service complet commence à 1 500 $ CAD de mise en place et 200 $ CAD par mois, avant taxes. Les collections avec supports commencent à 2 000 $ CAD."
       },
       {
         question: "Le client doit-il télécharger quelque chose ?",
         answer:
-          "Non. Vistaire est conçu pour s'ouvrir directement depuis le navigateur mobile."
+          "Non. L'appareil photo du téléphone lit le code et la carte s'ouvre dans le navigateur."
       },
       {
         question: "Faut-il un QR code par table ou un seul suffit ?",
         answer:
-          "Un QR par table ou par zone fonctionne selon le service. L'important est que le scan ouvre toujours la même carte soignée."
+          "Un support par table évite d'attendre ou de se déplacer. Tous peuvent ouvrir la même carte."
+      },
+      {
+        question: "Le QR code change-t-il quand la carte change ?",
+        answer:
+          "Non. Il garde la même adresse. Vous changez un plat ou un prix sans rien réimprimer."
       },
       {
         question: "Le client doit-il être connecté au Wi-Fi du restaurant ?",
         answer:
-          "Non. Le menu s'ouvre via la connexion mobile du client, comme n'importe quelle page web."
+          "Non. Le menu s'ouvre avec la connexion mobile du client, comme n'importe quelle page web."
       },
       {
-        question: "Un QR code peut-il rester élégant en restaurant premium ?",
+        question: "Que se passe-t-il si le client n'a pas de téléphone intelligent ?",
         answer:
-          "Oui, si l'expérience ouverte prolonge la salle : textes soignés, visuels food-first et parcours mobile fluide."
-      },
-      {
-        question: "Que se passe-t-il si le client n'a pas de smartphone ?",
-        answer:
-          "Le restaurant peut conserver un menu papier ou proposer une tablette. Vistaire ne remplace pas l'accueil humain."
+          "Gardez quelques cartes papier. Le menu QR code les accompagne très bien."
       }
     ],
     service: {
       name: "Menu QR code Vistaire",
-      serviceType: "Menu QR code premium pour restaurants",
+      serviceType: "Menu QR code pour restaurants",
       description:
-        "Carte mobile premium accessible par QR code, pensée pour la lecture à table et les plats signatures."
+        "Menu QR code clé en main : photos sur place, carte mobile, QR code personnalisé et supports de table en bois ou en acrylique."
     },
     primaryCta: {
       href: "/demo",
       label: "Tester le QR menu exemple"
     },
     secondaryCta: {
-      href: "/menu-pdf-vs-menu-digital",
-      label: "Comparer avec un PDF"
+      href: "/support-menu-qr-code-restaurant",
+      label: "Voir les supports"
     }
   },
   {
     slug: "menu-3d-ar-restaurant",
     path: "/menu-3d-ar-restaurant",
-    metadataTitle: "Menu 3D/AR pour restaurant | Vistaire",
+    metadataTitle: "Menu 3D pour restaurant et réalité augmentée | Vistaire",
     metadataDescription:
-      "Vistaire ajoute la 3D/AR sélective aux menus de restaurants premium quand un plat compatible gagne à être vu en volume.",
+      "Menu 3D pour restaurant : le client tourne autour du plat et le voit en réalité augmentée sur téléphone compatible. Jusqu'à 5 plats en 3D compris.",
     cardDescription:
-      "Quand activer la 3D/AR, quand s'en passer, et comment rester premium sans gadget.",
+      "Quand la 3D aide à choisir un plat, quand une photo suffit, et comment elle s'ouvre à table.",
     relatedDescription:
-      "Immersion sélective : plats compatibles, fallback clair, pas de 3D systématique.",
+      "Les plats en volume, sur le téléphone du client, sans ralentir la carte.",
     eyebrow: "3D/AR restaurant",
     footerLabel: "Menu 3D / AR restaurant",
     linkTitle: "3D utile vs gadget : quand l'activer",
-    h1: "La 3D n'impressionne que si elle rend le plat plus désirable.",
+    h1: "Menu 3D pour restaurant. Le plat, sous tous les angles.",
     answer: [
-      "La 3D/AR dans un menu de restaurant aide le client à mieux comprendre un plat avant de choisir, surtout pour les signatures, desserts et cocktails visuels. Vistaire l'intègre comme option de présentation : les plats compatibles peuvent être explorés en 3D, et l'AR s'ouvre sur mobile compatible après action du client.",
-      "Cette immersion doit rester sélective. Une fiche plat Vistaire reste claire avec ou sans AR, afin que l'expérience principale du menu ne dépende jamais d'un appareil ou d'un asset particulier."
+      "Un menu 3D pour restaurant permet au client de tourner autour d'un plat sur son téléphone avant de le commander. Sur un appareil compatible, la réalité augmentée pose ce plat devant lui, sur sa propre table. Avec Vistaire, tout s'ouvre dans le navigateur, sans application, à partir du QR code.",
+      "Jusqu'à cinq plats en 3D sont compris dans chaque collection. Les autres gardent leur photo, leur prix et leurs informations. La carte reste rapide, car la 3D se charge seulement quand le client la demande."
     ],
     takeaway: {
       heading: "À retenir",
       text:
-        "La 3D/AR aide quand le volume ou la présentation du plat compte. Vistaire la réserve aux plats compatibles, avec une fiche visuelle claire si l'AR n'est pas disponible."
+        "La 3D sert quand le volume, la hauteur ou le dressage aide à choisir. Quelques plats bien choisis suffisent. Le reste de la carte vit très bien en photo."
     },
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
@@ -339,84 +344,84 @@ export const SEO_PAGES: SeoPageData[] = [
     },
     sections: [
       {
-        heading: "Quand la 3D ou l'AR est-elle pertinente ?",
+        heading: "Quels plats montrer en 3D ?",
         body: [
-          "La 3D/AR est utile quand le volume, la texture ou la présentation d'un plat raconte quelque chose qu'une ligne de texte ne suffit pas à transmettre.",
-          "Vistaire la réserve aux plats compatibles et garde toujours une fiche visuelle lisible pour les clients qui ne l'ouvrent pas."
+          "Un dessert monté, un plateau à partager, une signature au dressage précis : leur forme raconte ce qu'une photo de face cache.",
+          "Une soupe ou une salade n'y gagne rien. Une belle photo suffit, et elle s'ouvre plus vite."
         ],
         points: [
-          "Plats signatures à forte présentation",
-          "Desserts, cocktails ou créations visuelles",
-          "Ouverture immersive seulement après intention du client"
+          "Signatures au dressage travaillé",
+          "Desserts et cocktails",
+          "Plats à partager, pour en voir la taille"
         ]
       },
       {
-        heading: "Une immersion sans alourdir toute la carte",
+        heading: "Comment le client voit-il un plat en 3D ?",
         body: [
-          "Le menu doit rester rapide à parcourir. Les contenus 3D/AR sont donc traités comme une couche de présentation, pas comme une condition d'accès au plat.",
-          "Cette approche protège le rythme du service et conserve une expérience premium même si l'appareil ne prend pas en charge l'AR."
+          "Il scanne le QR code, ouvre la fiche du plat et touche la vue 3D. Il tourne le plat avec le doigt.",
+          "Si son téléphone le permet, il touche ensuite la réalité augmentée. Le plat apparaît sur sa table, à travers l'appareil photo."
         ]
       }
     ],
     comparison: {
-      heading: "3D/AR systématique ou sélective ?",
-      beforeLabel: "Systématique",
-      afterLabel: "Sélective",
+      heading: "Photo ou 3D ?",
+      beforeLabel: "Photo",
+      afterLabel: "3D et réalité augmentée",
       rows: [
         {
-          label: "Performance",
-          before: "Risque d'alourdir la carte sans bénéfice clair.",
-          after: "Les contenus immersifs sont réservés aux plats qui le méritent."
+          label: "Ce qu'on voit",
+          before: "Un angle, celui du photographe.",
+          after: "Tous les angles, au choix du client."
         },
         {
-          label: "Compréhension",
-          before: "L'effet visuel peut prendre le dessus sur le plat.",
-          after: "La 3D soutient la décision du client quand elle apporte du contexte."
+          label: "Pour quels plats",
+          before: "Toute la carte.",
+          after: "Jusqu'à cinq plats, choisis avec vous."
         },
         {
-          label: "Compatibilité",
-          before: "L'expérience peut dépendre fortement de l'appareil.",
-          after: "La fiche plat reste utile avec un fallback visuel clair."
+          label: "Sur quel téléphone",
+          before: "Tous.",
+          after: "3D dans un navigateur récent. Réalité augmentée selon l'appareil."
         }
       ]
     },
     faq: [
       {
-        question: "L'AR fonctionne-t-elle sur tous les téléphones ?",
+        question: "Qu'est-ce qu'un menu 3D pour restaurant ?",
         answer:
-          "Non. Vistaire garde une fiche plat complète et n'ouvre l'AR que lorsqu'elle est disponible et demandée par le client."
+          "C'est un menu en ligne où certains plats s'ouvrent en volume. Le client les fait tourner sur son téléphone, puis peut les voir en réalité augmentée si l'appareil est compatible."
       },
       {
-        question: "Faut-il modéliser toute la carte ?",
+        question: "La réalité augmentée fonctionne-t-elle sur tous les téléphones ?",
         answer:
-          "Non. Une sélection de plats signatures suffit souvent pour créer un moment immersif cohérent."
+          "Non. Elle dépend de l'appareil et de son système. La fiche du plat, elle, reste complète partout."
       },
       {
-        question: "La 3D ralentit-elle le chargement du menu ?",
+        question: "Faut-il installer une application pour voir les plats en 3D ?",
         answer:
-          "Les contenus 3D/AR ne se chargent qu'après intention du client sur une fiche plat, pas au parcours initial de la carte."
+          "Non. La vue 3D s'ouvre dans le navigateur du téléphone."
       },
       {
-        question: "L'AR remplace-t-elle la photo du plat ?",
+        question: "La 3D ralentit-elle le menu ?",
         answer:
-          "Non. La fiche garde toujours photo, texte, prix et allergènes. La 3D/AR complète la présentation quand elle apporte du contexte."
+          "Elle ne se charge que lorsque le client l'ouvre. La lecture de la carte n'en dépend pas."
       },
       {
-        question: "Quels plats méritent une vue 3D en priorité ?",
+        question: "Combien coûte un menu 3D pour restaurant ?",
         answer:
-          "Signatures à forte présentation, desserts visuels, cocktails travaillés ou créations dont le volume raconte mieux que le texte."
+          "Jusqu'à cinq plats en 3D sont compris dans chaque collection Vistaire. La mise en place commence à 1 500 $ CAD, puis 200 $ CAD par mois, avant taxes."
       },
       {
-        question: "Que voit le client si l'AR n'est pas disponible ?",
+        question: "La 3D remplace-t-elle les photos ?",
         answer:
-          "La fiche plat reste complète avec visuels premium. L'AR est un bonus, jamais une condition pour comprendre le plat."
+          "Non. La fiche garde toujours sa photo, son texte, son prix et ses allergènes. La 3D s'ajoute quand elle aide à comprendre le plat."
       }
     ],
     service: {
       name: "Menu 3D/AR Vistaire",
       serviceType: "Présentation 3D/AR sélective pour menus de restaurants",
       description:
-        "Couche immersive pour plats compatibles, avec fiche plat claire et fallback premium."
+        "Plats en 3D et en réalité augmentée pour menus de restaurants, avec une fiche complète sur tous les téléphones."
     },
     primaryCta: {
       href: "/demo",
@@ -432,9 +437,9 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/menu-pdf-vs-menu-digital",
     metadataTitle: "Menu PDF vs menu digital restaurant | Vistaire",
     metadataDescription:
-      "Comparez menu PDF et menu digital pour restaurant premium : lisibilité mobile, fiches plats, allergènes et expérience à table.",
+      "Menu PDF ou menu digital pour restaurant ? Comparez la lecture sur téléphone, les photos, les allergènes, les mises à jour et le coût réel.",
     cardDescription:
-      "Zoom, page fixe, image générique : pourquoi le PDF atteint vite ses limites sur mobile premium.",
+      "Zoom, page fixe, fichier à refaire : ce qui change quand la carte est faite pour le téléphone.",
     relatedDescription:
       "PDF acceptable parfois, insuffisant à table : la différence concrète avec une carte digitale.",
     eyebrow: "PDF ou digital",
@@ -442,13 +447,13 @@ export const SEO_PAGES: SeoPageData[] = [
     linkTitle: "Un PDF n'est pas un menu digital",
     h1: "Un PDF n'est pas un menu digital.",
     answer: [
-      "Un PDF reste simple à produire et pratique pour l'impression, mais il est souvent moins confortable à lire sur mobile à table. Un menu digital comme Vistaire structure la carte, met les plats en scène, rend les allergènes plus lisibles et peut ajouter des fiches visuelles ou 3D/AR.",
-      "Le bon choix dépend du niveau d'expérience attendu. Pour une carte courte et rarement modifiée, un PDF peut suffire. Pour un restaurant qui veut valoriser ses plats et guider le client avec élégance, une carte digitale dédiée devient plus cohérente."
+      "Un menu PDF est un document à mise en page fixe, fait pour être imprimé. Un menu digital est une page faite pour le téléphone, avec des catégories, une fiche par plat, des photos et des prix faciles à lire. Le QR code peut ouvrir l'un ou l'autre : ce qui change, c'est ce que le client trouve après le scan.",
+      "Un PDF suffit pour une carte courte qui change peu. Un menu digital devient préférable quand vous voulez montrer les plats, afficher les allergènes, proposer plusieurs langues ou modifier un prix sans refaire un document."
     ],
     takeaway: {
       heading: "Réponse directe",
       text:
-        "Un PDF peut suffire pour une carte simple, mais il peine sur mobile à table. Un menu digital dédié structure la lecture, enrichit les fiches plats et prolonge l'image premium du restaurant."
+        "Gardez le PDF pour imprimer. Choisissez un menu digital pour la table : il se lit sans agrandir, montre les plats et change sans refaire le fichier."
     },
     visualImage: {
       src: "/images/demo/dishes/tarte-citron-basilic-pourpre.png",
@@ -458,42 +463,42 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         heading: "Ce que le PDF fait bien",
         body: [
-          "Le PDF est facile à créer, proche de l'imprimé et rapide à partager. Pour certaines cartes simples, il reste une solution acceptable.",
-          "Sa limite apparaît surtout sur téléphone : zoom, défilement, poids du fichier, manque de hiérarchie et difficulté à mettre en valeur les fiches plats."
+          "Il est facile à créer, fidèle à la carte imprimée et simple à envoyer. Pour un traiteur, un événement ou une carte d'une page, il rend service.",
+          "Sur un téléphone, il montre ses limites : petits caractères, colonnes, allergènes loin du plat."
         ]
       },
       {
-        heading: "Ce qu'apporte une carte digitale",
+        heading: "Ce que le menu digital ajoute",
         body: [
-          "Une carte digitale structure la lecture mobile. Le client navigue par catégories, ouvre un plat, vérifie les allergènes et découvre les visuels sans chercher dans une page complète.",
-          "Vistaire ajoute une couche premium : image de marque, fiches sobres, visuels food-first et immersion sélective quand elle est pertinente."
+          "Le client touche une catégorie, ouvre un plat, voit sa photo et son prix. Il change de langue sans changer de carte.",
+          "Vistaire photographie les plats chez vous, compose la carte et prépare, si vous le souhaitez, des supports en bois ou en acrylique pour vos tables."
         ],
         points: [
-          "Lisibilité mobile sans zoom",
-          "Fiches plats plus riches",
-          "Expérience cohérente avec un restaurant haut de gamme"
+          "Lecture sans agrandir",
+          "Une photo et une fiche par plat",
+          "Plusieurs langues dans la même carte"
         ]
       }
     ],
     comparison: {
-      heading: "Menu PDF vs menu digital",
-      beforeLabel: "PDF",
-      afterLabel: "Vistaire",
+      heading: "Menu PDF ou menu digital ?",
+      beforeLabel: "Menu PDF",
+      afterLabel: "Menu digital Vistaire",
       rows: [
         {
-          label: "Mobile",
-          before: "Le client zoome et cherche dans une page fixe.",
-          after: "La carte est organisée pour l'écran du téléphone."
+          label: "Sur téléphone",
+          before: "Une page fixe, à agrandir.",
+          after: "Une carte organisée pour l'écran."
         },
         {
-          label: "Fiches plats",
-          before: "Le détail est limité par la mise en page du fichier.",
-          after: "Chaque plat peut recevoir son image, son récit court et ses détails."
+          label: "Quand un prix change",
+          before: "Un document à refaire et à republier.",
+          after: "Une ligne à modifier."
         },
         {
-          label: "Perception premium",
-          before: "Le fichier peut sembler générique même si la salle ne l'est pas.",
-          after: "La carte prolonge le niveau de présentation du restaurant."
+          label: "Photos et allergènes",
+          before: "Selon la place disponible sur la page.",
+          after: "Sur la fiche de chaque plat."
         }
       ]
     },
@@ -530,10 +535,10 @@ export const SEO_PAGES: SeoPageData[] = [
       }
     ],
     service: {
-      name: "Alternative premium au menu PDF",
-      serviceType: "Menu digital premium pour remplacer un PDF QR",
+      name: "Alternative au menu PDF",
+      serviceType: "Menu digital pour remplacer un PDF derrière un QR code",
       description:
-        "Carte digitale lisible sur mobile avec fiches plats, visuels et informations utiles pour restaurants premium."
+        "Carte digitale lisible sur téléphone avec fiches plats, photos, prix et allergènes pour restaurants."
     },
     primaryCta: {
       href: "/demo",
@@ -551,88 +556,88 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     locale: "en",
     slug: "menu-digital-restaurant",
     path: "/en/digital-restaurant-menu",
-    metadataTitle: "Premium digital restaurant menu | Vistaire",
+    metadataTitle: "Digital Menu for Restaurants | Vistaire",
     metadataDescription:
-      "Vistaire turns a digital restaurant menu into a premium mobile experience: QR code, dish pages, allergens, visuals and selective 3D/AR.",
+      "A digital menu for restaurants with photos taken on site, prices, allergens, several languages and dishes in 3D. Opens on any phone. Made in Montreal.",
     cardDescription:
-      "Dish pages, allergens, visuals and selective 3D: what a premium digital menu should offer at the table.",
+      "An online menu with photos, prices, allergens and 3D dishes, opened on the guest's phone.",
     relatedDescription:
-      "Anatomy of a premium mobile menu: structure, dish pages and useful immersion.",
-    eyebrow: "Premium digital menu",
+      "What a digital menu contains, how it opens and how it changes with the kitchen.",
+    eyebrow: "Digital restaurant menu",
     footerLabel: "Digital restaurant menu",
-    linkTitle: "Anatomy of a high-end digital menu",
-    h1: "A premium digital menu turns the menu into an experience.",
+    linkTitle: "Digital menu for restaurants",
+    h1: "The digital menu, in your restaurant's image.",
     answer: [
-      "A digital restaurant menu is a menu guests open on their phone, often after scanning a QR code at the table. Vistaire makes it premium: photos, dish pages, allergens, prices, pairings and 3D/AR views when a dish benefits from them, without an app download.",
-      "The goal is not to turn the dining room into cold software. Vistaire keeps the menu, the dish and the restaurant image at the center, with a clear mobile reading for the guest and a restaurant preview of anonymous menu signals."
+      "A digital restaurant menu, also called an online or interactive menu, is a menu guests open on their phone, often from a QR code on the table. It shows dishes, prices, photos and allergens, with no app to download.",
+      "Vistaire makes yours. We photograph your dishes on site, design the menu around your restaurant and put it online. Up to five dishes can be explored in 3D."
     ],
     takeaway: {
       heading: "Key takeaway",
       text:
-        "A premium digital menu structures the menu for mobile, presents dishes with visual pages, and keeps 3D/AR selective for signature dishes that deserve it."
+        "A good digital menu reads without zooming, shows the dishes, displays prices and allergens, and changes without reprinting. With Vistaire, it is made and maintained for you."
     },
     visualImage: {
       src: "/images/demo/dishes/homard-bleu-bisque-fenouil.png",
-      alt: "Signature dish shown in a Vistaire digital menu page"
+      alt: "Blue lobster presented on a Vistaire digital menu page"
     },
     sections: [
       {
         heading: "What is a digital menu for restaurants?",
         body: [
-          "A digital restaurant menu replaces a static file with a menu designed for the phone. Categories, descriptions, allergens and visuals stay readable during service.",
-          "For a high-end restaurant, the experience must remain calm and faithful to the dining room. The technology supports guest choice; it does not replace hospitality."
+          "It is your menu, composed for a phone screen. Guests browse categories, open a dish, see its photo, and read its price and allergens.",
+          "A PDF reproduces a printed page. An interactive menu follows the guest: they touch, discover and return to the menu."
         ],
         points: [
-          "Menu opened by table QR code",
-          "Visual dish pages with useful details",
-          "Fast mobile journey with no app to install"
+          "Opens from a QR code, in the browser",
+          "A page for every dish",
+          "Several languages and currencies"
         ]
       },
       {
-        heading: "What Vistaire highlights",
+        heading: "Every dish has a story. Show it.",
         body: [
-          "Vistaire presents signature dishes with a clear hierarchy: name, price, short story, allergens, pairings and visuals. 3D/AR stays selective and reserved for dishes that benefit from being seen in volume.",
-          "On the restaurant side, the preview helps understand consultations, searches and immersive interactions without promising measurements the menu does not track."
+          "A sear, a texture, a colour: the photo says it before the words do. Vistaire photographs your dishes at the restaurant, then gives them the room they deserve.",
+          "For your signatures, 3D lets guests turn the plate around. The rest of the menu stays simple and quick to read."
         ]
       }
     ],
     comparison: {
-      heading: "Simple digital menu or premium experience?",
-      beforeLabel: "Basic menu",
+      heading: "PDF, simple page or Vistaire digital menu?",
+      beforeLabel: "PDF or simple page",
       afterLabel: "Vistaire",
       rows: [
         {
-          label: "Mobile reading",
-          before: "A file or long list to scroll through.",
-          after: "A menu structured by categories, pages and useful details."
+          label: "Reading on a phone",
+          before: "A page to enlarge or one long list.",
+          after: "Clear categories and a page for each dish."
         },
         {
-          label: "Brand image",
-          before: "A presentation often detached from the atmosphere of the place.",
-          after: "A visual universe aligned with the table and signature dishes."
+          label: "Photos",
+          before: "Yours to supply and place.",
+          after: "Taken at the restaurant by Vistaire."
         },
         {
-          label: "Immersion",
-          before: "Isolated photos or no visual content.",
-          after: "Food-first visuals and 3D/AR only when it adds clarity."
+          label: "Updates",
+          before: "A file to rebuild and republish.",
+          after: "Dishes and prices change, the QR code stays."
         }
       ]
     },
     faq: [
       {
-        question: "How does a digital menu fit table service?",
+        question: "How does a digital menu work in a restaurant?",
         answer:
-          "The guest scans the restaurant's QR code, browses categories and opens dish pages from the table. The dining-room team remains available to guide the choice."
+          "The guest scans the QR code on the table, browses the categories and opens each dish on their phone. The dining-room team remains available to guide the choice."
+      },
+      {
+        question: "How much does a digital menu cost?",
+        answer:
+          "With Vistaire, from $1,500 CAD for setup and $200 CAD a month, before taxes. That includes on-site photos, the menu, the QR code, hosting, maintenance and up to five dishes in 3D."
       },
       {
         question: "Does the guest need to download an app?",
         answer:
-          "No. A Vistaire menu opens in the mobile browser after the QR code is scanned."
-      },
-      {
-        question: "Is a QR code enough to create a premium experience?",
-        answer:
-          "No. The QR code is the access point. The experience comes from mobile readability, menu hierarchy and the quality of the dish pages."
+          "No. A Vistaire menu opens in the phone's browser after the QR code is scanned."
       },
       {
         question: "How does the restaurant update the menu?",
@@ -640,9 +645,9 @@ export const SEO_PAGES_EN: SeoPageData[] = [
           "Vistaire's management tools let the restaurant change categories, dishes, prices, descriptions and information declared by the restaurant."
       },
       {
-        question: "Can each dish include a photo?",
+        question: "Who takes the photos of the dishes?",
         answer:
-          "Yes. A dish page can display a photo supplied by the restaurant. Dishes without a photo keep their name, description, price and other available information."
+          "Vistaire does, at your restaurant. The photo session is part of the setup."
       },
       {
         question: "Where does allergen information appear?",
@@ -652,19 +657,19 @@ export const SEO_PAGES_EN: SeoPageData[] = [
       {
         question: "Does every dish need 3D or AR?",
         answer:
-          "No. Vistaire keeps immersion selective for signature dishes or creations where volume adds useful information."
+          "No. Vistaire keeps 3D for signature dishes worth seeing from every angle. A page with a photo is enough for the others."
       },
       {
-        question: "Does the menu remain useful without immersive content?",
+        question: "Does a digital menu replace the printed menu?",
         answer:
-          "Yes. Navigation, categories and dish pages work with the available content, whether or not a 3D or AR view is present."
+          "It can replace it or sit beside it. You choose what suits your room and your guests."
       }
     ],
     service: {
       name: "Vistaire digital restaurant menu",
-      serviceType: "Premium digital menu for restaurants",
+      serviceType: "Digital menu for restaurants",
       description:
-        "Premium mobile menu with dish pages, visuals, allergens and selective immersion for high-end restaurants."
+        "Digital menus made for restaurants: on-site photos, dish pages, prices, allergens, several languages and 3D dishes."
     },
     primaryCta: {
       href: "/en/vistaire-menu",
@@ -679,88 +684,98 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     locale: "en",
     slug: "menu-qr-code-restaurant",
     path: "/en/qr-code-restaurant-menu",
-    metadataTitle: "Premium QR code restaurant menu | Vistaire",
+    metadataTitle: "QR Code Menu for Restaurants | Vistaire",
     metadataDescription:
-      "A Vistaire QR code menu opens a premium mobile menu: dish pages, visuals, allergens and an experience faithful to the restaurant.",
+      "A QR code menu for restaurants: guests scan, the menu opens. Photos taken on site, prices, allergens, 3D dishes and wooden stands for your tables.",
     cardDescription:
-      "After the scan: a structured mobile menu, not a file to pinch and zoom.",
+      "Guests scan and the menu opens. No PDF, no app, and stands made for your tables.",
     relatedDescription:
-      "From scan to dish page: what the guest really sees after a QR code.",
-    eyebrow: "Restaurant QR code",
+      "From the QR code on the table to the dish page: the guest's whole journey.",
+    eyebrow: "Restaurant QR code menu",
     footerLabel: "QR code restaurant menu",
-    linkTitle: "QR code to mobile menu, no app",
-    h1: "The QR code should open an experience, not a file.",
+    linkTitle: "QR code menu for restaurants, no app",
+    h1: "QR code menu for restaurants. One scan, your whole menu.",
     answer: [
-      "A restaurant QR code menu should not be limited to opening a file guests have to zoom. With Vistaire, the QR code becomes the entrance to a mobile, visual and fluid menu: guests browse categories, open dish pages and discover available immersive content.",
-      "The value of the QR code depends on what happens after the scan. Vistaire turns that access into a menu experience with careful presentation adapted to service."
+      "A QR code menu lets guests scan a code on the table and open the restaurant's menu on their phone. With Vistaire, they find a complete menu with photos, prices and allergens. There is no PDF to enlarge and no app to install.",
+      "Vistaire handles it all: photos of your dishes, the menu, the QR code and, if you like, up to 20 wood or acrylic stands for your tables."
     ],
     takeaway: {
       heading: "In short",
       text:
-        "The QR code is only the entrance. Quality depends on the mobile menu it opens: clear, visual and faithful to the restaurant."
+        "The QR code opens the door. What matters is the menu behind it: readable, photographed, up to date, and presented on a stand that belongs on your table."
     },
     visualImage: {
       src: "/images/demo/dishes/ravioles-chevre-miel-monteregie.png",
-      alt: "Dish page opened from a Vistaire restaurant QR code"
+      alt: "Goat cheese and honey ravioli opened from a Vistaire QR code menu"
     },
     sections: [
       {
         heading: "What does the guest see after the scan?",
         body: [
-          "The guest arrives on an organized mobile menu, not a frozen document. Categories, dish pages and important details remain easy to consult at the table.",
-          "The QR code keeps its simple role: open quickly. Vistaire then gives the menu a premium mobile reading."
+          "Your menu, right away. Categories follow one another, and each dish opens on its photo, price, description and allergens.",
+          "Guests change language or currency on their own. Your team keeps its time for welcome and advice."
         ],
         points: [
-          "Immediate access from the table",
-          "Mobile menu adapted to short reading",
-          "Dish pages for creations that need more context"
+          "The phone's camera, nothing to install",
+          "Photos, prices and allergens on the dish page",
+          "Up to 5 dishes to explore in 3D"
         ]
       },
       {
-        heading: "A QR code can still feel high-end",
+        heading: "A stand chosen like the rest of the table",
         body: [
-          "A QR code is not incompatible with a premium restaurant if the opened experience is carefully made. Text, visuals and interactions should extend the room rather than cheapen it.",
-          "Vistaire avoids cold utility logic: the scan becomes a discreet entrance to an elegant, clear menu centered on dishes."
+          "Sculpted wood, a square format, an acrylic panel or a horizontal display: four collections carry your QR code. You approve the design before production.",
+          "Already have stands or a printed menu? Vistaire Digital gives you the QR code as a file, ready to print."
         ]
       }
     ],
     comparison: {
-      heading: "QR code alone or Vistaire QR code?",
-      beforeLabel: "QR code alone",
-      afterLabel: "Vistaire QR code",
+      heading: "QR code to a PDF or Vistaire QR code menu?",
+      beforeLabel: "QR code to a PDF",
+      afterLabel: "Vistaire QR code menu",
       rows: [
         {
           label: "After the scan",
-          before: "The guest often opens an uncomfortable file.",
-          after: "The guest arrives on a structured mobile menu."
+          before: "A file to enlarge and drag around.",
+          after: "A menu composed for the phone."
         },
         {
-          label: "Updates",
-          before: "The menu stays tied to a document to republish.",
-          after: "The experience can evolve around dishes and available content."
+          label: "Changing a price",
+          before: "Rebuild the file, then republish it.",
+          after: "Change the price. The QR code stays the same."
         },
         {
-          label: "Perception",
-          before: "The QR code may feel purely practical.",
-          after: "The QR code becomes discreet access to a premium presentation."
+          label: "On the table",
+          before: "A printed code to arrange yourself.",
+          after: "Wood or acrylic stands, depending on the collection."
         }
       ]
     },
     faq: [
       {
-        question: "Is a QR code enough to modernize a menu?",
+        question: "How do I create a QR code menu for my restaurant?",
         answer:
-          "No. The QR code is only the entry point; quality depends on the mobile menu that opens afterward."
+          "You need an online menu at a stable address and a QR code that opens it. Vistaire does both: on-site photos, layout, your approval, the QR code and the launch."
+      },
+      {
+        question: "How much does a QR code menu cost?",
+        answer:
+          "A free generator can be enough for a simple PDF. With Vistaire, the full service starts at $1,500 CAD for setup and $200 CAD a month, before taxes. Collections with stands start at $2,000 CAD."
       },
       {
         question: "Does the guest have to download anything?",
         answer:
-          "No. Vistaire is designed to open directly in the mobile browser."
+          "No. The phone's camera reads the code and the menu opens in the browser."
       },
       {
-        question: "Do we need one QR per table?",
+        question: "Do we need one QR code per table?",
         answer:
-          "One QR per table or zone can work depending on service. The important part is that the scan opens the same carefully made menu."
+          "One stand per table saves guests from waiting or getting up. They can all open the same menu."
+      },
+      {
+        question: "Does the QR code change when the menu changes?",
+        answer:
+          "No. It keeps the same address. You change a dish or a price without reprinting anything."
       },
       {
         question: "Does the guest need restaurant Wi-Fi?",
@@ -768,54 +783,49 @@ export const SEO_PAGES_EN: SeoPageData[] = [
           "No. The menu opens through the guest's mobile connection like any web page."
       },
       {
-        question: "Can a QR code stay elegant in a premium restaurant?",
-        answer:
-          "Yes, if the opened experience extends the dining room: careful copy, food-first visuals and a fluid mobile path."
-      },
-      {
         question: "What if a guest does not have a smartphone?",
         answer:
-          "The restaurant can keep printed menus or offer a tablet. Vistaire does not replace human hospitality."
+          "Keep a few printed menus. A QR code menu works well beside them."
       }
     ],
     service: {
       name: "Vistaire QR code menu",
-      serviceType: "Premium QR code menu for restaurants",
+      serviceType: "QR code menu for restaurants",
       description:
-        "Premium mobile menu opened by QR code and designed for table reading and signature dishes."
+        "Done-for-you QR code menu: on-site photos, mobile menu, personalized QR code and wood or acrylic table stands."
     },
     primaryCta: {
       href: "/en/vistaire-menu",
       label: "Try the sample QR menu"
     },
     secondaryCta: {
-      href: "/en/pdf-vs-digital-menu",
-      label: "Compare with a PDF"
+      href: "/en/restaurant-qr-code-menu-stands",
+      label: "View the stands"
     }
   },
   {
     locale: "en",
     slug: "menu-3d-ar-restaurant",
     path: "/en/3d-ar-restaurant-menu",
-    metadataTitle: "3D/AR restaurant menu | Vistaire",
+    metadataTitle: "3D and AR Menu for Restaurants | Vistaire",
     metadataDescription:
-      "Vistaire adds selective 3D/AR to premium restaurant menus when a compatible dish benefits from being seen in volume.",
+      "A 3D menu for restaurants: guests turn the dish around and see it in augmented reality on compatible phones. Up to 5 dishes in 3D included.",
     cardDescription:
-      "When to activate 3D/AR, when to skip it, and how to stay premium without gimmicks.",
+      "When 3D helps a guest choose, when a photo is enough, and how it opens at the table.",
     relatedDescription:
-      "Selective immersion: compatible dishes, clear fallback, no systematic 3D.",
+      "Dishes in volume, on the guest's phone, without slowing the menu.",
     eyebrow: "Restaurant 3D/AR",
     footerLabel: "3D / AR restaurant menu",
     linkTitle: "Useful 3D vs gimmick: when to activate it",
-    h1: "3D impresses only when it makes the dish more desirable.",
+    h1: "3D menu for restaurants. The dish, from every angle.",
     answer: [
-      "3D/AR in a restaurant menu helps guests understand a dish before choosing, especially signatures, desserts and visual cocktails. Vistaire integrates it as a presentation layer: compatible dishes can be explored in 3D, and AR opens on compatible mobile devices after guest intent.",
-      "This immersion must stay selective. A Vistaire dish page remains clear with or without AR, so the main menu experience never depends on a specific device or asset."
+      "A 3D restaurant menu lets guests turn a dish around on their phone before they order it. On a compatible device, augmented reality places that dish in front of them, on their own table. With Vistaire, everything opens in the browser, without an app, from the QR code.",
+      "Up to five dishes in 3D are included in every collection. The others keep their photo, price and information. The menu stays quick, because 3D loads only when a guest asks for it."
     ],
     takeaway: {
-      heading: "Key takeaway",
+      heading: "Key point",
       text:
-        "3D/AR helps when volume or presentation matters. Vistaire reserves it for compatible dishes, with a clear visual page if AR is unavailable."
+        "3D helps when volume, height or plating makes the choice easier. A few well-chosen dishes are enough. The rest of the menu does very well with photos."
     },
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
@@ -823,84 +833,84 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     },
     sections: [
       {
-        heading: "When is 3D or AR relevant?",
+        heading: "Which dishes should be shown in 3D?",
         body: [
-          "3D/AR is useful when volume, texture or presentation tells something a line of text cannot transmit alone.",
-          "Vistaire reserves it for compatible dishes and always keeps a readable visual page for guests who do not open it."
+          "A layered dessert, a platter to share, a signature with precise plating: their shape tells what a front-facing photo hides.",
+          "A soup or a salad gains nothing. A good photo is enough, and it opens faster."
         ],
         points: [
-          "Signature dishes with strong presentation",
-          "Desserts, cocktails or visual creations",
-          "Immersive opening only after guest intent"
+          "Signatures with careful plating",
+          "Desserts and cocktails",
+          "Dishes to share, to show their size"
         ]
       },
       {
-        heading: "Immersion without weighing down the menu",
+        heading: "How do guests see a dish in 3D?",
         body: [
-          "The menu must remain quick to browse. 3D/AR content is treated as a presentation layer, not a condition for accessing the dish.",
-          "This protects the rhythm of service and keeps a premium experience even when a device does not support AR."
+          "They scan the QR code, open the dish page and tap the 3D view. A finger turns the dish.",
+          "If the phone allows it, they then tap augmented reality. The dish appears on their table, through the camera."
         ]
       }
     ],
     comparison: {
-      heading: "Systematic or selective 3D/AR?",
-      beforeLabel: "Systematic",
-      afterLabel: "Selective",
+      heading: "Photo or 3D?",
+      beforeLabel: "Photo",
+      afterLabel: "3D and augmented reality",
       rows: [
         {
-          label: "Performance",
-          before: "Can weigh down the menu without clear benefit.",
-          after: "Immersive content is reserved for dishes that deserve it."
+          label: "What guests see",
+          before: "One angle, the photographer's.",
+          after: "Every angle, as the guest chooses."
         },
         {
-          label: "Understanding",
-          before: "The visual effect can overtake the dish.",
-          after: "3D supports the guest decision when it adds context."
+          label: "Which dishes",
+          before: "The whole menu.",
+          after: "Up to five dishes, chosen with you."
         },
         {
-          label: "Compatibility",
-          before: "The experience can depend heavily on device support.",
-          after: "The dish page remains useful with a clear visual fallback."
+          label: "Which phones",
+          before: "All of them.",
+          after: "3D in a recent browser. Augmented reality depends on the device."
         }
       ]
     },
     faq: [
       {
-        question: "Does AR work on every phone?",
+        question: "What is a 3D restaurant menu?",
         answer:
-          "No. Vistaire keeps a complete dish page and opens AR only when available and requested by the guest."
+          "It is an online menu where selected dishes open in volume. Guests turn them on their phone, then can view them in augmented reality if the device is compatible."
       },
       {
-        question: "Do we need to model the entire menu?",
+        question: "Does augmented reality work on every phone?",
         answer:
-          "No. A selection of signature dishes is often enough to create a coherent immersive moment."
+          "No. It depends on the device and its system. The dish page stays complete everywhere."
+      },
+      {
+        question: "Do guests need an app to see dishes in 3D?",
+        answer:
+          "No. The 3D view opens in the phone's browser."
       },
       {
         question: "Does 3D slow the menu down?",
         answer:
-          "3D/AR content loads only after guest intent on a dish page, not during the initial menu browsing."
+          "It loads only when a guest opens it. Reading the menu does not depend on it."
       },
       {
-        question: "Does AR replace the dish photo?",
+        question: "How much does a 3D restaurant menu cost?",
         answer:
-          "No. The page always keeps photo, text, price and allergens. 3D/AR complements the presentation when it adds context."
+          "Up to five dishes in 3D are included in every Vistaire collection. Setup starts at $1,500 CAD, then $200 CAD a month, before taxes."
       },
       {
-        question: "Which dishes deserve 3D first?",
+        question: "Does 3D replace photos?",
         answer:
-          "Highly presented signatures, visual desserts, crafted cocktails or creations whose volume explains more than text."
-      },
-      {
-        question: "What does the guest see if AR is unavailable?",
-        answer:
-          "The dish page remains complete with premium visuals. AR is a bonus, never a condition for understanding the dish."
+          "No. The page always keeps its photo, text, price and allergens. 3D is added when it helps guests understand the dish."
       }
     ],
     service: {
       name: "Vistaire 3D/AR menu",
       serviceType: "Selective 3D/AR presentation for restaurant menus",
       description:
-        "Immersive layer for compatible dishes, with a clear dish page and premium fallback."
+        "Dishes in 3D and augmented reality for restaurant menus, with a complete page on every phone."
     },
     primaryCta: {
       href: "/en/vistaire-menu",
@@ -917,9 +927,9 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     path: "/en/pdf-vs-digital-menu",
     metadataTitle: "PDF menu vs digital restaurant menu | Vistaire",
     metadataDescription:
-      "Compare PDF menus and digital menus for premium restaurants: mobile readability, dish pages, allergens and table experience.",
+      "PDF menu or digital menu for your restaurant? Compare reading on a phone, photos, allergens, updates and the real cost.",
     cardDescription:
-      "Zooming, fixed pages, generic image: why PDF menus quickly reach their limits on premium mobile.",
+      "Zooming, fixed pages, files to rebuild: what changes when a menu is made for the phone.",
     relatedDescription:
       "PDF can be acceptable sometimes, but insufficient at the table: the concrete difference with a digital menu.",
     eyebrow: "PDF or digital",
@@ -927,13 +937,13 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     linkTitle: "A PDF is not a digital menu",
     h1: "A PDF is not a digital menu.",
     answer: [
-      "A PDF is simple to produce and practical for print, but it is often less comfortable to read on mobile at the table. A digital menu like Vistaire structures the menu, presents dishes, makes allergens easier to read and can add visual pages or 3D/AR.",
-      "The right choice depends on the level of experience expected. For a short menu that rarely changes, a PDF may be enough. For a restaurant that wants to elevate dishes and guide guests elegantly, a dedicated digital menu becomes more coherent."
+      "A PDF menu is a document with a fixed layout, made to be printed. A digital menu is a page made for the phone, with categories, a page for each dish, photos and prices that are easy to read. A QR code can open either one: what changes is what guests find after the scan.",
+      "A PDF is enough for a short menu that rarely changes. A digital menu becomes the better choice when you want to show the dishes, display allergens, offer several languages or change a price without rebuilding a document."
     ],
     takeaway: {
       heading: "Direct answer",
       text:
-        "A PDF can work for a simple menu, but it struggles on mobile at the table. A dedicated digital menu structures reading, enriches dish pages and extends the restaurant's premium image."
+        "Keep the PDF for printing. Choose a digital menu for the table: it reads without zooming, shows the dishes and changes without rebuilding the file."
     },
     visualImage: {
       src: "/images/demo/dishes/tarte-citron-basilic-pourpre.png",
@@ -943,42 +953,42 @@ export const SEO_PAGES_EN: SeoPageData[] = [
       {
         heading: "What a PDF does well",
         body: [
-          "The PDF is easy to create, close to print and quick to share. For some simple menus, it remains an acceptable solution.",
-          "Its limits appear especially on phones: zooming, scrolling, file weight, lack of hierarchy and difficulty presenting dish pages."
+          "It is easy to create, faithful to the printed menu and simple to send. For a caterer, an event or a one-page menu, it does the job.",
+          "On a phone, it shows its limits: small type, columns, allergens far from the dish."
         ]
       },
       {
         heading: "What a digital menu adds",
         body: [
-          "A digital menu structures mobile reading. Guests navigate by categories, open a dish, check allergens and discover visuals without searching through a full page.",
-          "Vistaire adds a premium layer: brand image, calm pages, food-first visuals and selective immersion when relevant."
+          "Guests tap a category, open a dish, see its photo and price. They switch languages without switching menus.",
+          "Vistaire photographs the dishes at your restaurant, composes the menu and, if you wish, prepares stands in wood or acrylic for your tables."
         ],
         points: [
-          "Mobile readability without zoom",
-          "Richer dish pages",
-          "Experience coherent with a high-end restaurant"
+          "Reading without zooming",
+          "A photo and a page for each dish",
+          "Several languages in one menu"
         ]
       }
     ],
     comparison: {
-      heading: "PDF menu vs digital menu",
-      beforeLabel: "PDF",
-      afterLabel: "Vistaire",
+      heading: "PDF menu or digital menu?",
+      beforeLabel: "PDF menu",
+      afterLabel: "Vistaire digital menu",
       rows: [
         {
-          label: "Mobile",
-          before: "The guest zooms and searches in a fixed page.",
-          after: "The menu is organized for the phone screen."
+          label: "On a phone",
+          before: "A fixed page to zoom.",
+          after: "A menu organized for the screen."
         },
         {
-          label: "Dish pages",
-          before: "Detail is limited by the file layout.",
-          after: "Each dish can receive its image, short story and useful details."
+          label: "When a price changes",
+          before: "A document to rebuild and publish again.",
+          after: "One line to edit."
         },
         {
-          label: "Premium perception",
-          before: "The file can feel generic even if the dining room is not.",
-          after: "The menu extends the restaurant's presentation level."
+          label: "Photos and allergens",
+          before: "Depending on the space left on the page.",
+          after: "On the page of each dish."
         }
       ]
     },
@@ -1015,10 +1025,10 @@ export const SEO_PAGES_EN: SeoPageData[] = [
       }
     ],
     service: {
-      name: "Premium alternative to a PDF menu",
-      serviceType: "Premium digital menu to replace a QR PDF",
+      name: "Alternative to a PDF menu",
+      serviceType: "Digital menu to replace a PDF behind a QR code",
       description:
-        "Mobile-readable digital menu with dish pages, visuals and useful information for premium restaurants."
+        "Phone-friendly digital menu with dish pages, photos, prices and allergens for restaurants."
     },
     primaryCta: {
       href: "/en/vistaire-menu",

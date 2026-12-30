@@ -55,7 +55,24 @@ test("public crawler guidance stays product-facing, not strategy-facing", () => 
   const llms = readTarget("public/llms.txt");
 
   assert.match(llms, /Vistaire/);
-  assert.match(llms, /premium digital menu service/i);
+  assert.match(llms, /digital menu and QR code menu service/i);
   assert.doesNotMatch(llms, /SEO\/GEO|AEO|doorway|intent matrix|planned registry/i);
   assert.doesNotMatch(llms, /guaranteed ROI|first page rankings|ranking promise/i);
+});
+
+test("public pages show quality through facts instead of the word premium", async () => {
+  const { buildLlmsFullText } = await import("../lib/agent-discovery/pageMarkdown.ts");
+  const seo = await import("../lib/seo.ts");
+  const { SEO_PAGES, SEO_PAGES_EN } = await import("../lib/seoPages.ts");
+  const { SEO_GEO_PAGES, SEO_GEO_PAGES_EN } = await import("../lib/seoGeoPages.ts");
+  const copy = [
+    buildLlmsFullText(),
+    readTarget("public/llms.txt"),
+    JSON.stringify([
+      SEO_PAGES, SEO_PAGES_EN, SEO_GEO_PAGES, SEO_GEO_PAGES_EN,
+      seo.buildOrganizationJsonLd(), seo.buildProfessionalServiceJsonLd(), seo.buildVistaireServiceJsonLd()
+    ])
+  ].join("\n");
+
+  assert.deepEqual(copy.match(/.{0,40}premium.{0,40}/gi) ?? [], []);
 });

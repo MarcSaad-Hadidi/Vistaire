@@ -441,10 +441,10 @@ function trouvableDemoMenu(
     name: "Trouvable",
     location: "Montreal",
     cuisineType: isGreek
-      ? "Premium brunch και βραδινά πιάτα"
+      ? "Brunch και βραδινά πιάτα"
       : isEnglish
-        ? "Premium brunch and evening plates"
-        : "Brunch premium et assiettes du soir",
+        ? "Brunch and evening plates"
+        : "Brunch et assiettes du soir",
     googleReview: normalizeGoogleReviewConfig(
       e2eImmersiveFixture
         ? {

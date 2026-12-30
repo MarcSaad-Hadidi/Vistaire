@@ -7,7 +7,7 @@ const locales = [
     appointment: "/prendre-rendez-vous",
     groups: ["Produit", "Les cartes", "Guides", "Besoins", "Local", "L’entreprise", "Contact"],
     guides: [
-      "/guides/anatomie-menu-digital-premium",
+      "/guides/anatomie-menu-digital-restaurant",
       "/guides/menu-qr-mobile-sans-application",
       "/guides/3d-restaurant-utile-vs-gadget"
     ],
@@ -23,7 +23,7 @@ const locales = [
     appointment: "/en/book-a-call",
     groups: ["Product", "The menus", "Guides", "Solutions", "Local", "Company", "Contact"],
     guides: [
-      "/en/guides/premium-digital-menu-anatomy",
+      "/en/guides/digital-restaurant-menu-anatomy",
       "/en/guides/mobile-qr-menu-without-app",
       "/en/guides/restaurant-3d-useful-vs-gimmick"
     ],

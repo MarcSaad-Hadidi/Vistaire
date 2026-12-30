@@ -26,7 +26,7 @@ export const LOCALE_OPEN_GRAPH: Record<Locale, "fr_CA" | "en_CA"> = {
 
 export const VISTAIRE_LOCALE_HEADER = "x-vistaire-locale";
 
-export const PUBLIC_ROUTE_UPDATED_AT = "2026-06-22T21:26:34.000Z";
+export const PUBLIC_ROUTE_UPDATED_AT = "2026-12-30T10:00:00.000Z";
 
 export type BilingualRoutePair = {
   fr: string;

@@ -23,13 +23,13 @@ const SETUP_AMOUNTS = {
 } as const satisfies Readonly<Record<PricingOfferId, number>>;
 
 export const pricingMetadata = {
-  title: "Tarifs Vistaire | Supports QR et menu digital restaurant",
+  title: "Prix d’un menu digital et QR code restaurant | Vistaire",
   description:
     `Découvrez Vistaire Digital dès ${formatSetupAmount(SETUP_AMOUNTS.digital, "fr")} et quatre collections de supports QR, avec menu digital à ${formatSetupAmount(MONTHLY_AMOUNT, "fr")} par mois et Pilotage en option.`
 } as const;
 
 export const pricingMetadataEn = {
-  title: "Vistaire Pricing | QR Displays & Digital Restaurant Menu",
+  title: "Digital & QR Code Restaurant Menu Pricing | Vistaire",
   description:
     `Explore Vistaire Digital from ${formatSetupAmount(SETUP_AMOUNTS.digital, "en")} and four QR display collections, with a digital menu at ${formatSetupAmount(MONTHLY_AMOUNT, "en")} per month and optional Pilotage controls.`
 } as const;
@@ -166,7 +166,7 @@ export const PRICING_PAGE = {
   eyebrow: "Tarifs",
   h1: "Choisissez l’expérience qui prendra place sur vos tables.",
   subtitle:
-    "Choisissez le menu digital seul ou une collection de supports QR pour mettre en valeur votre menu et votre identité.",
+    "Un menu digital complet, avec photos prises chez vous et QR code. Seul, ou avec des supports en bois ou en acrylique pour vos tables.",
   monthlyAmount: MONTHLY_AMOUNT,
   collections: [
     {
@@ -250,9 +250,9 @@ export const PRICING_PAGE = {
       kind: "physical",
       name: "Vistaire Signature",
       label: "Vistaire",
-      positioning: "Premium. Distinctif. Signature.",
+      positioning: "Bois. Contraste. Signature.",
       description:
-        "Une présentation horizontale en bois premium avec un insert QR noir et amovible. Le contraste du bois et du noir souligne une silhouette basse, différente de nos présentations verticales.",
+        "Une présentation horizontale en bois avec un insert QR noir et amovible. Le contraste du bois et du noir souligne une silhouette basse, différente de nos présentations verticales.",
       setupAmount: SETUP_AMOUNTS.signature,
       setupPrice: formatSetupAmount(SETUP_AMOUNTS.signature, "fr"),
       monthlyPrice: `+ ${formatSetupAmount(MONTHLY_AMOUNT, "fr")} / mois`,
@@ -272,7 +272,7 @@ export const PRICING_PAGE = {
     body:
       "Les cinq offres incluent le même menu digital, un QR personnalisé, les photographies culinaires prises sur place et jusqu’à 5 plats en 3D. Choisissez ensuite le QR numérique seul ou le support qui vous ressemble.",
     priceDifference:
-      "Digital ne comprend aucun support physique. Les quatre collections physiques ajoutent jusqu’à 20 supports QR personnalisés ; leur différence de prix provient principalement du support choisi et de son positionnement premium."
+      "Digital ne comprend aucun support physique. Les quatre collections physiques ajoutent jusqu’à 20 supports QR personnalisés ; leur différence de prix provient principalement du support choisi."
   },
   includedGroups: [
     {
@@ -311,7 +311,7 @@ export const PRICING_PAGE = {
   ],
   threeDAddOns: {
     eyebrow: "Productions 3D supplémentaires",
-    title: "Faites évoluer vos expériences 3D avec votre carte.",
+    title: "De nouveaux plats en 3D, quand la carte change.",
     body:
       "Jusqu’à 5 expériences 3D peuvent être incluses dans l’offre Vistaire. Toute nouvelle production qui dépasse le volume inclus est facturée séparément.",
     packs: [
@@ -350,7 +350,7 @@ export const PRICING_PAGE = {
     monthlyAmount: 100,
     totalMonthlyAmount: 300,
     body:
-      "Ajoutez le dashboard Vistaire pour gérer la disponibilité de vos plats et analyser l’expérience de vos clients.",
+      "Le dashboard Vistaire permet de gérer la disponibilité de vos plats et de voir ceux que vos clients regardent.",
     features: [
       "Disponibilités gérées depuis le dashboard et répercutées sur la carte après validation",
       "Ouvertures du menu",
@@ -369,7 +369,7 @@ export const PRICING_PAGE = {
   },
   workflow: {
     eyebrow: "De votre restaurant à la mise en ligne",
-    title: "Un lancement cadré, validé à chaque étape.",
+    title: "Cinq étapes. Vous validez avant la production.",
     body:
       "Vistaire prend en charge la préparation du menu et les maquettes. Les maquettes et la fabrication des supports concernent uniquement les collections physiques ; Digital ne comprend aucune production ni installation physique.",
     steps: [
@@ -429,7 +429,7 @@ export const PRICING_PAGE = {
   },
   commercialTerms: {
     eyebrow: "Conditions essentielles",
-    title: "Les repères commerciaux à connaître.",
+    title: "Les conditions, clairement.",
     items: [
       "Prix en dollars canadiens; taxes en sus.",
       "Frais de mise en place payables à 100 % avant le début du projet.",
@@ -456,7 +456,7 @@ export const PRICING_PAGE_EN = {
   eyebrow: "Pricing",
   h1: "Choose the experience that belongs on your tables.",
   subtitle:
-    "Choose the digital menu on its own or a QR display collection to showcase your menu and identity.",
+    "A complete digital menu, with photos taken at your restaurant and a QR code. On its own, or with wood or acrylic displays for your tables.",
   monthlyAmount: MONTHLY_AMOUNT,
   collections: [
     {
@@ -540,9 +540,9 @@ export const PRICING_PAGE_EN = {
       kind: "physical",
       name: "Vistaire Signature",
       label: "Vistaire",
-      positioning: "Premium. Distinctive. Signature.",
+      positioning: "Wood. Contrast. Signature.",
       description:
-        "A premium horizontal wooden display with a removable black QR insert. The contrast between wood and black defines a low silhouette that stands apart from our vertical displays.",
+        "A horizontal wooden display with a removable black QR insert. The contrast between wood and black defines a low silhouette that stands apart from our vertical displays.",
       setupAmount: SETUP_AMOUNTS.signature,
       setupPrice: formatSetupAmount(SETUP_AMOUNTS.signature, "en"),
       monthlyPrice: `+ ${formatSetupAmount(MONTHLY_AMOUNT, "en")} / month`,
@@ -562,7 +562,7 @@ export const PRICING_PAGE_EN = {
     body:
       "All five offers include the same digital menu, a personalized QR code, on site food photography and up to 5 dishes in 3D. Then choose a digital QR code on its own or the display that suits your tables.",
     priceDifference:
-      "Digital includes no physical display. The four physical collections add up to 20 personalized QR displays; their price difference comes primarily from the display selected and its premium positioning."
+      "Digital includes no physical display. The four physical collections add up to 20 personalized QR displays; their price difference comes primarily from the display selected."
   },
   includedGroups: [
     {
@@ -601,7 +601,7 @@ export const PRICING_PAGE_EN = {
   ],
   threeDAddOns: {
     eyebrow: "Additional 3D productions",
-    title: "Keep your 3D experiences aligned with your menu.",
+    title: "New dishes in 3D, when the menu changes.",
     body:
       "Up to 5 3D experiences can be included in the Vistaire offer. New productions beyond the included volume are billed separately.",
     packs: [
@@ -640,7 +640,7 @@ export const PRICING_PAGE_EN = {
     monthlyAmount: 100,
     totalMonthlyAmount: 300,
     body:
-      "Add the Vistaire dashboard to manage dish availability and understand how guests experience your menu.",
+      "The Vistaire dashboard lets you manage dish availability and see the dishes your guests look at.",
     features: [
       "Availability managed from the dashboard and reflected in the menu after validation",
       "Menu openings",
@@ -659,7 +659,7 @@ export const PRICING_PAGE_EN = {
   },
   workflow: {
     eyebrow: "From your restaurant to launch",
-    title: "A structured launch, approved at every key step.",
+    title: "Five steps. You approve before production.",
     body:
       "Vistaire handles menu preparation and mockups. Display mockups and manufacturing apply only to physical collections; Digital includes no physical production or installation.",
     steps: [
@@ -718,7 +718,7 @@ export const PRICING_PAGE_EN = {
   },
   commercialTerms: {
     eyebrow: "Essential terms",
-    title: "The commercial terms to know.",
+    title: "The terms, clearly stated.",
     items: [
       "Prices are in Canadian dollars; taxes are extra.",
       "Setup fees are payable 100% before the project begins.",
@@ -776,11 +776,11 @@ function buildPricingOfferCatalog(
           : `Expérience restaurant ${collection.name}`,
         serviceType: collection.kind === "digital"
           ? english
-            ? "Premium digital restaurant menu with no physical display included"
-            : "Menu digital restaurant premium sans support physique inclus"
+            ? "Digital restaurant menu with no physical display included"
+            : "Menu digital restaurant sans support physique inclus"
           : english
-            ? "Physical QR display with a guided premium digital restaurant menu"
-            : "Support QR physique avec menu digital restaurant premium accompagné",
+            ? "Physical QR display with a digital restaurant menu"
+            : "Support QR physique avec menu digital restaurant",
         description: collection.description
       },
       priceSpecification: [
@@ -833,12 +833,12 @@ function buildPricingServiceJsonLd(
       ? "Vistaire digital restaurant menu and optional physical QR displays"
       : "Menu digital restaurant Vistaire et supports QR physiques au choix",
     serviceType: english
-      ? "Premium physical and digital restaurant menu experience"
-      : "Expérience de menu restaurant physique et digitale premium",
+      ? "Digital restaurant menu and QR code table displays"
+      : "Menu digital restaurant et supports de table QR code",
     url: absoluteUrl(page.path, env),
     description: english
-      ? "A guided Vistaire experience with a premium mobile menu, selected 3D dishes and optional Pilotage controls. Digital includes no physical display; physical collections include personalized QR displays."
-      : "Une expérience Vistaire accompagnée avec carte mobile premium, plats 3D sélectionnés et option Pilotage. Digital ne comprend aucun support physique ; les collections physiques incluent des supports QR personnalisés.",
+      ? "A guided Vistaire experience with a mobile menu, selected 3D dishes and optional Pilotage controls. Digital includes no physical display; physical collections include personalized QR displays."
+      : "Une expérience Vistaire accompagnée avec carte mobile, plats 3D sélectionnés et option Pilotage. Digital ne comprend aucun support physique ; les collections physiques incluent des supports QR personnalisés.",
     provider: {
       "@id": `${absoluteUrl("/", env)}#organization`
     },
@@ -850,8 +850,8 @@ function buildPricingServiceJsonLd(
     audience: {
       "@type": "BusinessAudience",
       audienceType: english
-        ? "Independent restaurants, premium bistros and high end restaurants"
-        : "Restaurants indépendants, bistros premium et restaurants haut de gamme"
+        ? "Independent restaurants, bistros and high end restaurants"
+        : "Restaurants indépendants, bistros et restaurants haut de gamme"
     },
     additionalProperty: [
       {

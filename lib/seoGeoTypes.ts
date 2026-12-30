@@ -14,7 +14,10 @@ export type SeoGeoPageSlugFr =
   | "menu-digital-restaurant-laval"
   | "menu-digital-restaurant-brossard"
   | "menu-digital-restaurant-haut-de-gamme"
-  | "menu-digital-restaurant-gastronomique";
+  | "menu-digital-restaurant-gastronomique"
+  | "creation-menu-restaurant"
+  | "support-menu-qr-code-restaurant"
+  | "menu-qr-code-gratuit-ou-payant";
 
 export type SeoGeoPageSlugEn =
   | "qr-menu-without-pdf"
@@ -28,7 +31,10 @@ export type SeoGeoPageSlugEn =
   | "digital-restaurant-menu-laval"
   | "digital-restaurant-menu-brossard"
   | "high-end-restaurant-digital-menu"
-  | "fine-dining-restaurant-digital-menu";
+  | "fine-dining-restaurant-digital-menu"
+  | "restaurant-menu-design"
+  | "restaurant-qr-code-menu-stands"
+  | "free-vs-paid-qr-code-menu";
 
 export type SeoGeoPageSlug = SeoGeoPageSlugFr | SeoGeoPageSlugEn;
 

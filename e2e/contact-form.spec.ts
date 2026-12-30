@@ -111,7 +111,7 @@ async function openRendezVous(page: Page) {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /Prendre rendez-vous pour une carte digitale Vistaire/i
+      name: /Prendre rendez-vous pour le menu digital de votre restaurant/i
     })
   ).toBeVisible();
 }

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { ImmersiveLanding } from "@/components/immersive/ImmersiveLanding";
-import { socialImages, absoluteUrl, buildVistaireServiceJsonLd, buildWebPageJsonLd } from "@/lib/seo";
+import { ENGLISH_SITE_DESCRIPTION, socialImages, absoluteUrl, buildVistaireServiceJsonLd, buildWebPageJsonLd } from "@/lib/seo";
 import { buildPageAlternates, LOCALE_OPEN_GRAPH } from "@/lib/i18n";
 
 export const revalidate = 60;
 
 const canonicalPath = "/en";
-const title = "Premium QR digital menu for high-end restaurants";
-const description =
-  "Vistaire creates a premium mobile-first digital menu for high-end restaurants: QR code, visual dish pages, allergens and selective 3D/AR.";
+const title = "Digital and QR Code Menus for Restaurants, Montreal";
+const description = ENGLISH_SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title,
@@ -18,14 +17,14 @@ export const metadata: Metadata = {
   openGraph: {
     images: socialImages("DIGITAL:hero", "en").openGraph,
     url: absoluteUrl(canonicalPath),
-    title: "Vistaire | Premium QR digital menu for high-end restaurants",
+    title: "Digital and QR Code Menus for Restaurants, Montreal | Vistaire",
     description,
     locale: LOCALE_OPEN_GRAPH.en
   },
   twitter: {
     images: socialImages("DIGITAL:hero", "en").twitter,
     card: "summary_large_image",
-    title: "Vistaire | Premium QR digital menu for high-end restaurants",
+    title: "Digital and QR Code Menus for Restaurants, Montreal | Vistaire",
     description
   }
 };
@@ -37,11 +36,11 @@ export default function EnglishHome() {
         data={[
           buildWebPageJsonLd({
             path: canonicalPath,
-            name: "Vistaire | Premium QR digital menu for high-end restaurants",
+            name: "Digital and QR Code Menus for Restaurants, Montreal | Vistaire",
             description,
             locale: "en"
           }),
-          buildVistaireServiceJsonLd()
+          buildVistaireServiceJsonLd(undefined, "en")
         ]}
       />
       <ImmersiveLanding locale="en" />

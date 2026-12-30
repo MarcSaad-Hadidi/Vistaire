@@ -12,7 +12,7 @@ import { socialImages,
 const canonicalPath = "/prendre-rendez-vous";
 const title = "Prendre rendez-vous avec Vistaire";
 const description =
-  "Planifiez un rendez-vous avec Vistaire pour présenter votre restaurant avec une carte digitale premium.";
+  "Prenez rendez-vous avec Vistaire pour parler du menu digital de votre restaurant : QR code, photos sur place et supports de table.";
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: absoluteUrl(canonicalPath),
     title,
     description:
-      "Parlez-nous de votre restaurant, de votre carte et de l'expérience que vous souhaitez offrir.",
+      "Une conversation simple, sans engagement. Vous nous montrez votre carte. Nous vous montrons ce qu'elle peut devenir.",
     locale: LOCALE_OPEN_GRAPH.fr,
     type: "website"
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Prendre rendez-vous avec Vistaire",
     description:
-      "Parlez-nous de votre restaurant, de votre carte et de l'expérience que vous souhaitez offrir."
+      "Une conversation simple, sans engagement. Vous nous montrez votre carte. Nous vous montrons ce qu'elle peut devenir."
   }
 };
 
@@ -49,7 +49,7 @@ export default function PrendreRendezVousPage() {
           buildPageServiceJsonLd({
             path: canonicalPath,
             name: "Rendez-vous Vistaire",
-            serviceType: "Diagnostic de carte digitale QR pour restaurant",
+            serviceType: "Rendez-vous pour un menu digital et QR code de restaurant",
             description
           }),
           buildBreadcrumbJsonLd([

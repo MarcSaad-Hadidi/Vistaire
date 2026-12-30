@@ -302,6 +302,8 @@ const nextConfig: NextConfig = {
     return [
       ...getPublicModelRedirects(),
       { source: "/about", destination: "/a-propos", permanent: true },
+      { source: "/guides/anatomie-menu-digital-premium", destination: "/guides/anatomie-menu-digital-restaurant", permanent: true },
+      { source: "/en/guides/premium-digital-menu-anatomy", destination: "/en/guides/digital-restaurant-menu-anatomy", permanent: true },
       { source: "/privacy", destination: "/politique-de-confidentialite", permanent: true },
       { source: "/docs", destination: "/developers", permanent: true },
       {

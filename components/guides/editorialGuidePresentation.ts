@@ -20,7 +20,7 @@ export type EditorialGuidePresentation = {
 };
 
 const PRESENTATIONS: Record<EditorialGuideKey, EditorialGuidePresentation> = {
-  "premium-menu-anatomy": {
+  "menu-anatomy": {
     heroImageSlot: "GUIDE-A:hero",
     backgroundImage: restaurantBackground,
     heroVariant: "visual-right",

@@ -323,12 +323,12 @@ export function PreviewFooter({
         <h2>Vistaire</h2>
         <p className={styles.footerTagline}>
           {locale === "en"
-            ? "Premium digital menu for high end restaurants."
-            : "Carte digitale premium pour restaurants haut de gamme."}
+            ? "Digital and QR code menus for restaurants."
+            : "Menu digital et QR code pour restaurants."}
         </p>
         <p className={styles.footerDescription}>
           {locale === "en"
-            ? "A premium mobile experience built to present dishes, replace PDF menus and protect the restaurant brand."
+            ? "A menu made to present your dishes, replace the PDF and look like your restaurant."
             : "Une expérience mobile pensée pour présenter les plats, remplacer les menus PDF et valoriser la carte d'un restaurant."}
         </p>
       </section>

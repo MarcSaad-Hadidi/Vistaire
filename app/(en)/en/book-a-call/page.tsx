@@ -12,7 +12,7 @@ import { socialImages,
 const canonicalPath = "/en/book-a-call";
 const title = "Book a call with Vistaire";
 const description =
-  "Plan a call with Vistaire to present your restaurant through a premium digital menu.";
+  "Book a call with Vistaire to talk about your restaurant's digital menu, QR code, photos and table stands.";
 
 export const metadata: Metadata = {
   title,
@@ -50,7 +50,7 @@ export default function BookACallPageEn() {
           buildPageServiceJsonLd({
             path: canonicalPath,
             name: "Vistaire call",
-            serviceType: "Digital QR menu review for restaurants",
+            serviceType: "Consultation for a restaurant digital and QR code menu",
             description
           }),
           buildBreadcrumbJsonLd([

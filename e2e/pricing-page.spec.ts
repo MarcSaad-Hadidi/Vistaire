@@ -265,7 +265,7 @@ test.describe("Vistaire pricing collections", () => {
     for (const scenario of [
       {
         path: "/tarifs-menu-digital-restaurant",
-        title: "Tarifs Vistaire | Supports QR et menu digital restaurant",
+        title: "Prix d’un menu digital et QR code restaurant | Vistaire",
         description:
           "Découvrez Vistaire Digital dès 1 500 $ CAD et quatre collections de supports QR, avec menu digital à 200 $ CAD par mois et Pilotage en option.",
         canonical: "https://www.vistaire.ca/tarifs-menu-digital-restaurant",
@@ -294,7 +294,7 @@ test.describe("Vistaire pricing collections", () => {
       },
       {
         path: "/en/pricing-digital-restaurant-menu",
-        title: "Vistaire Pricing | QR Displays & Digital Restaurant Menu",
+        title: "Digital & QR Code Restaurant Menu Pricing | Vistaire",
         description:
           "Explore Vistaire Digital from $1,500 CAD and four QR display collections, with a digital menu at $200 CAD per month and optional Pilotage controls.",
         canonical: "https://www.vistaire.ca/en/pricing-digital-restaurant-menu",
