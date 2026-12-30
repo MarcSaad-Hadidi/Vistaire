@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleReviewButton } from "@/components/menu/GoogleReviewButton";
+import { useDishBackgroundPhoto } from "@/components/menu/dishPhoto";
 import { getDemoRestaurantId } from "@/lib/maisonElyseIdentity";
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
 
@@ -469,6 +470,7 @@ export function MaisonElyseDishDetail({
   const hasAr = hasRealAr(dish);
   const canOpenImmersive = displayMode === "public" && (has3d || hasAr);
   useDishModelPreload(canOpenImmersive ? dish : null);
+  const heroPhotoUrl = useDishBackgroundPhoto(dish);
   const badges = dishBadges(dish, copy);
   const ingredients = displayList(dish.ingredients);
   const options = displayList(dish.options);
@@ -552,8 +554,8 @@ export function MaisonElyseDishDetail({
           className={styles.hero}
           role={dish.imageUrl ? "img" : undefined}
           style={
-            dish.imageUrl
-              ? ({ "--dish-image": `url("${dish.imageUrl}")` } as CSSProperties)
+            heroPhotoUrl
+              ? ({ "--dish-image": `url("${heroPhotoUrl}")` } as CSSProperties)
               : undefined
           }
         >

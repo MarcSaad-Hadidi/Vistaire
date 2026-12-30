@@ -1,6 +1,8 @@
 "use client";
 
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
+import { sitePhotoFallback } from "@/components/menu/dishPhoto";
+import { useMenuModelPreload } from "@/components/menu/useMenuModelPreload";
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -241,7 +243,12 @@ function DishVisual({
     <span className={`${styles.dishVisual} ${large ? styles.dishVisualLarge : ""}`}>
       {imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img loading="lazy" src={imageUrl} alt="" />
+        <img
+          loading="lazy"
+          src={imageUrl}
+          alt=""
+          {...sitePhotoFallback(dish)}
+        />
       ) : (
         <span className={styles.photoPlaceholder}>{menu.name.slice(0, 1)}</span>
       )}
@@ -281,6 +288,7 @@ export function PublicMenuRenderer({
   const [selectedDish, setSelectedDish] = useState<PublicMenuDish | null>(null);
   const [menuFilter, setMenuFilter] = useState<MenuFilterId>("all");
   const analyticsRef = useVisibleMenuAnalytics(menu, mode === "public" && !selectedDish);
+  useMenuModelPreload(analyticsRef, menu.dishes, mode === "public");
   const detailAnalyticsRef = useVisibleMenuAnalytics(menu, mode === "public" && Boolean(selectedDish), selectedDish);
   const googleReviewLocale =
     menu.activeLocale ?? query?.lang ?? menu.settings.defaultLocale;

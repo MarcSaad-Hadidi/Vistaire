@@ -74,6 +74,60 @@ test("builds a Resto Marc public menu from Supabase-like rows", () => {
   assert.equal(menu.dishes[1].priceLabel, "17,99\u00a0$");
 });
 
+test("exposes direct Cloudflare 3D files only for published models while R2 is enabled", (t) => {
+  const previous = process.env.R2_STORAGE_ENABLED;
+  t.after(() => {
+    if (previous === undefined) delete process.env.R2_STORAGE_ENABLED;
+    else process.env.R2_STORAGE_ENABLED = previous;
+  });
+  const id = "0a4dd209-945e-4e3a-9790-7f98442e1cda";
+  const models = `restaurants/${restoMarcId}/models`;
+  const dishWith = (metadata) =>
+    buildSupabasePublicMenu("resto-marc", restoMarc, [
+      {
+        id,
+        restaurant_id: restoMarcId,
+        name: "Bol",
+        available: true,
+        metadata: {
+          webModel3dUrl: `/api/public/menu-dishes/${id}/model/glb?v=20260722-a13b6380`,
+          arUsdzUrl: `/api/public/menu-dishes/${id}/model/usdz?v=20260722-a13b6380`,
+          webModel3dStorageBucket: "vistaire-3d",
+          arUsdzStorageBucket: "vistaire-3d",
+          webModel3dStoragePath: `${models}/web/bol-1.glb`,
+          arUsdzStoragePath: `${models}/ar-ios/bol-1-lite-398b86d2343e.usdz`,
+          ...metadata
+        }
+      }
+    ]).dishes[0];
+
+  process.env.R2_STORAGE_ENABLED = "true";
+  const dish = dishWith({});
+  assert.equal(dish.directWebModel3dUrl, `https://3d.vistaire.ca/${models}/web/bol-1.glb`);
+  // Lightened files have a compressed twin; the others are served as published.
+  assert.equal(
+    dish.directArUsdzUrl,
+    `https://3d.vistaire.ca/${models}/ar-ios-fast/bol-1-lite-398b86d2343e.usdz`
+  );
+  assert.equal(
+    dishWith({ arUsdzStoragePath: `${models}/ar-ios/bol-2.usdz` }).directArUsdzUrl,
+    `https://3d.vistaire.ca/${models}/ar-ios/bol-2.usdz`
+  );
+  const foreign = `restaurants/${maisonElyseId}/models`;
+  for (const metadata of [
+    { webModel3dStoragePath: `${foreign}/web/bol-1.glb` },
+    { webModel3dStoragePath: `${models}/web/../secret.glb` },
+    { webModel3dStorageBucket: "vistaire-3d-qa" },
+    { webModel3dUrl: "" }
+  ]) {
+    assert.equal(dishWith(metadata).directWebModel3dUrl, undefined);
+  }
+
+  process.env.R2_STORAGE_ENABLED = "false";
+  assert.equal(dishWith({}).directWebModel3dUrl, undefined);
+  assert.equal(dishWith({}).directArUsdzUrl, undefined);
+});
+
 test("maps Google Review config only when the restaurant has a Google review URL", () => {
   const menu = buildSupabasePublicMenu(
     "resto-marc",

@@ -2,6 +2,7 @@
 
 import { trackPublicMenuEvent } from "@/lib/analytics/client";
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
+import { useMenuModelPreload } from "@/components/menu/useMenuModelPreload";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -315,6 +316,7 @@ export function SaugeNoireBookMenu({
   const currency = activeCurrency;
   const searchParamsString = searchParams.toString();
   const analyticsRef = useVisibleMenuAnalytics(menu, mode === "public");
+  useMenuModelPreload(analyticsRef, menu.dishes, mode === "public");
   const isPhonePreview = mode === "phone-preview";
   const pageFlipEnabled =
     mode === "public" ||

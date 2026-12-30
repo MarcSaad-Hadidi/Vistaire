@@ -11,6 +11,8 @@ export function useDishModelPreload(dish: PublicMenuDish | null) {
   const webModel3dUrl = dish?.webModel3dUrl;
   const arModel3dUrl = dish?.arModel3dUrl;
   const arUsdzUrl = dish?.arUsdzUrl || dish?.usdzUrl;
+  const directWebModel3dUrl = dish?.directWebModel3dUrl;
+  const directArUsdzUrl = dish?.directArUsdzUrl;
 
   // Depends on the URLs, not on the dish object, which changes with the language.
   useEffect(() => {
@@ -27,6 +29,8 @@ export function useDishModelPreload(dish: PublicMenuDish | null) {
             webModel3dUrl,
             arModel3dUrl,
             arUsdzUrl,
+            directWebModel3dUrl,
+            directArUsdzUrl,
             image: "",
           });
         },
@@ -38,5 +42,13 @@ export function useDishModelPreload(dish: PublicMenuDish | null) {
       window.clearTimeout(timer);
       stop?.();
     };
-  }, [slug, model3dUrl, webModel3dUrl, arModel3dUrl, arUsdzUrl]);
+  }, [
+    slug,
+    model3dUrl,
+    webModel3dUrl,
+    arModel3dUrl,
+    arUsdzUrl,
+    directWebModel3dUrl,
+    directArUsdzUrl,
+  ]);
 }

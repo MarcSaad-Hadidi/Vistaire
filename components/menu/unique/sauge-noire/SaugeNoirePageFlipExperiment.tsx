@@ -29,6 +29,7 @@ import {
   mediaIsPrepared,
   readinessMediaForSurface
 } from "./SaugeNoireMediaReadiness";
+import { R2_MEDIA_BUCKET, r2PublicBaseUrl } from "@/lib/storage/r2Config";
 import { resolveSaugeNoireImageUrl } from "@/lib/saugeNoireImageUrl";
 
 type PageFlipApi = {
@@ -239,7 +240,8 @@ function applyPhysicalMediaPolicy(
         page?.getAttribute("data-sauge-flip-page-index")
       );
       const source = resolveSaugeNoireImageUrl(
-        image.getAttribute("data-sauge-deferred-src")
+        image.getAttribute("data-sauge-deferred-src"),
+        { allowedOrigins: [r2PublicBaseUrl(R2_MEDIA_BUCKET) ?? ""] }
       );
       if (
         !Number.isInteger(pageIndex) ||

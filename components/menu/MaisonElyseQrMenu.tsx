@@ -1,6 +1,8 @@
 "use client";
 
 import { useVisibleMenuAnalytics } from "@/components/menu/analytics/useVisibleMenuAnalytics";
+import { sitePhotoFallback, useDishBackgroundPhoto } from "@/components/menu/dishPhoto";
+import { useMenuModelPreload } from "@/components/menu/useMenuModelPreload";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -462,7 +464,12 @@ export function MaisonElyseDishCard({
       <span className={styles.dishImage} aria-hidden="true">
         {dish.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img loading="lazy" src={getPublicDishImageUrl(dish, "thumbnail")} alt="" />
+          <img
+            loading="lazy"
+            src={getPublicDishImageUrl(dish, "thumbnail")}
+            alt=""
+            {...sitePhotoFallback(dish)}
+          />
         ) : (
           <span>{menu.name.slice(0, 1)}</span>
         )}
@@ -642,6 +649,7 @@ export function MaisonElyseQrMenu({
   const restaurantDisplayName = activeMenu.name.trim() || "Restaurant";
 
   const analyticsRef = useVisibleMenuAnalytics(menu, displayMode === "public");
+  useMenuModelPreload(analyticsRef, menu.dishes, displayMode === "public");
   const copy = useMemo(
     () =>
       personalizeBranding(
@@ -826,11 +834,9 @@ export function MaisonElyseQrMenu({
     () => getVisiblePublicMenuCategories(activeMenu.dishes).sort(categorySort),
     [activeMenu.dishes]
   );
-  const menuHeroImage = useMemo(() => {
-    const coverDish = activeMenu.dishes.find((dish) => dish.imageUrl);
-
-    return coverDish?.imageUrl || coverDish?.thumbnailUrl || "";
-  }, [activeMenu.dishes]);
+  const menuHeroImage = useDishBackgroundPhoto(
+    activeMenu.dishes.find((dish) => dish.imageUrl)
+  );
   const baseDishes = useMemo(() => {
     if (activeCategory === ALL_CATEGORY_ID) return activeMenu.dishes;
     return groups.get(activeCategory) ?? [];

@@ -30,6 +30,13 @@ import {
   type ArRuntimeSignal,
 } from "@/lib/ar/arExperience";
 import { configureModelViewerAssetDecoders } from "@/lib/modelViewerAssetDecoders";
+import type { PublicMenuDish } from "@/lib/menu/publicMenuCore";
+import {
+  loadDishAsset,
+  peekDishAsset,
+  warmDishAssets,
+  type DishAsset,
+} from "./dishAssetLoader";
 import { useModelTelemetry } from "./useModelTelemetry";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { getSafeCurrentPageUrl } from "@/lib/menu/arBrowserHandoff";
@@ -568,93 +575,97 @@ function PremiumLoadingState({
   );
 }
 
-type AssetPreload = {
-  href: string;
-  controller: AbortController;
-  blob: Promise<Blob>;
-};
-
-const assetPreloads: { glb?: AssetPreload; usdz?: AssetPreload } = {};
 let openViewers = 0;
 
-/** Shares one download per file between the dish page, the viewer and Quick Look. */
-function loadAsset(kind: "glb" | "usdz", href: string): Promise<Blob> {
-  const current = assetPreloads[kind];
-  if (current?.href === href) return current.blob;
-  current?.controller.abort();
-  const controller = new AbortController();
-  const entry = {
-    href,
-    controller,
-    blob: fetch(href, { signal: controller.signal }).then((response) => {
-      if (!response.ok) throw new Error("Dish asset preload failed.");
-      return response.blob();
-    }),
-  };
-  entry.blob.catch(() => {
-    if (assetPreloads[kind] === entry) delete assetPreloads[kind];
-  });
-  assetPreloads[kind] = entry;
-  return entry.blob;
-}
+type PreloadableDish = Parameters<typeof buildDemoDish3dManifest>[0] & {
+  directWebModel3dUrl?: string;
+  directArUsdzUrl?: string;
+};
 
-function dropAsset(kind: "glb" | "usdz", href: string) {
-  if (assetPreloads[kind]?.href !== href) return;
-  assetPreloads[kind].controller.abort();
-  delete assetPreloads[kind];
-}
-
-/**
- * Downloads what the 3D view (then Quick Look on iOS Safari) will need for a
- * dish. Returns a cleanup that stops the downloads and frees their memory.
- */
-export function preloadDishModel(
-  dish: Parameters<typeof buildDemoDish3dManifest>[0],
-): () => void {
+/** Files the 3D view, then Quick Look on iOS Safari, will need for a dish. */
+function dishFiles(dish: PreloadableDish) {
   const arBrowser = classifyArBrowser(readLiveArClientSnapshot());
   const { modelSrc, usdzSrc } = selectDishAssets(
     buildDemoDish3dManifest(dish),
     arBrowser,
     readClientConnection(),
   );
+  const files: DishAsset[] = [];
+  if (modelSrc) {
+    files.push({
+      href: modelSrc,
+      directUrl:
+        modelSrc === dish.webModel3dUrl ? dish.directWebModel3dUrl : undefined,
+    });
+    if (usdzSrc) files.push({ href: usdzSrc, directUrl: dish.directArUsdzUrl });
+  }
+  return { files, isAndroid: deviceForSelection(arBrowser) === "android" };
+}
+
+/** Warms the files of the dishes on screen, then of the following ones. */
+export function warmDishModels(
+  visible: PublicMenuDish[],
+  next: PublicMenuDish[],
+) {
+  const { isAndroid } = dishFiles({ slug: "", model3dUrl: "", image: "" });
+  const filesOf = (dish: PublicMenuDish) =>
+    dishFiles({
+      ...dish,
+      arUsdzUrl: dish.arUsdzUrl || dish.usdzUrl,
+      image: "",
+    }).files;
+  // Android reads the real URL again, so the browser cache is enough there.
+  warmDishAssets(visible.flatMap(filesOf), next.flatMap(filesOf), !isAndroid);
+}
+
+/**
+ * Downloads the files of an opened dish. They are kept when the client leaves,
+ * so coming back to the dish does not wait again.
+ */
+export function preloadDishModel(dish: PreloadableDish): () => void {
+  const {
+    files: [model, usdz],
+    isAndroid,
+  } = dishFiles(dish);
   // An open viewer already downloads these files itself.
-  if (!modelSrc || openViewers > 0) return () => {};
+  if (!model || openViewers > 0) return () => {};
 
   void ensureModelViewerLoaded().catch(() => {});
 
-  if (deviceForSelection(arBrowser) === "android") {
+  if (isAndroid) {
     // Scene Viewer needs the real URL, so the viewer cannot use a blob. Same
     // request mode as the viewer's own fetch, so Chromium reuses this one.
     const link = document.createElement("link");
     link.rel = "preload";
     link.as = "fetch";
     link.crossOrigin = "anonymous";
-    link.href = modelSrc;
+    link.href = model.href;
     document.head.append(link);
     return () => link.remove();
   }
 
   // WebKit downloads same-origin and redirected preload links a second time.
-  let cancelled = false;
-  void loadAsset("glb", modelSrc)
+  let left = false;
+  void loadDishAsset(model)
     .catch(() => {})
     .then(() => {
-      if (!cancelled && usdzSrc) return loadAsset("usdz", usdzSrc);
+      if (!left && usdz) return loadDishAsset(usdz);
     })
     .catch(() => {});
-
   return () => {
-    cancelled = true;
-    dropAsset("glb", modelSrc);
-    if (usdzSrc) dropAsset("usdz", usdzSrc);
+    left = true;
   };
 }
 
 /** Source for the viewer: the page's own download when there is one. */
 function useViewerSrc(modelSrc: string, isRetry: boolean): string {
-  const [preload] = useState(() => assetPreloads.glb);
+  const [preload] = useState(() => ({
+    href: modelSrc,
+    blob: peekDishAsset(modelSrc),
+  }));
   const [preloadedSrc, setPreloadedSrc] = useState("");
-  const shared = !isRetry && preload?.href === modelSrc ? preload : undefined;
+  const shared =
+    !isRetry && preload.href === modelSrc ? preload.blob : undefined;
 
   useEffect(() => {
     openViewers += 1;
@@ -667,21 +678,21 @@ function useViewerSrc(modelSrc: string, isRetry: boolean): string {
     if (!shared) return undefined;
     let cancelled = false;
     let objectUrl = "";
-    void shared.blob.then(
+    void shared.then(
       (blob) => {
         if (cancelled) return;
         objectUrl = URL.createObjectURL(blob);
         setPreloadedSrc(objectUrl);
       },
       () => {
-        if (!cancelled) setPreloadedSrc(shared.href);
+        if (!cancelled) setPreloadedSrc(modelSrc);
       },
     );
     return () => {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [shared]);
+  }, [modelSrc, shared]);
 
   return shared ? preloadedSrc : modelSrc;
 }
@@ -710,7 +721,7 @@ function IosQuickLookArLink({
     if (!preload) return undefined;
     let cancelled = false;
     let objectUrl = "";
-    void loadAsset("usdz", href).then(
+    void loadDishAsset({ href }).then(
       (blob) => {
         if (cancelled) return;
         objectUrl = URL.createObjectURL(blob);
