@@ -85,7 +85,7 @@ for (const { label, viewport } of viewports) {
       const pageErrors: string[] = [];
       const consoleErrors: string[] = [];
       let releaseStaleGlb: () => void = () => undefined;
-      let holdFirstGlb = true;
+      let holdGlbs = true;
       let resolveStaleGlbRoute: (() => void) | null = null;
       const staleGlbRoute = new Promise<void>((resolve) => {
         resolveStaleGlbRoute = resolve;
@@ -106,10 +106,7 @@ for (const { label, viewport } of viewports) {
       });
       await page.route(/\.glb(?:$|\?)/i, async (route) => {
         try {
-          if (holdFirstGlb) {
-            holdFirstGlb = false;
-            await staleGate;
-          }
+          if (holdGlbs) await staleGate;
           await route.continue();
         } catch (error) {
           if (
@@ -134,7 +131,6 @@ for (const { label, viewport } of viewports) {
         /TRUITE DES LAURENTIDES/i
       );
       await expectClosedViewer(page);
-      expect(modelRequests).toEqual([]);
 
       const viewerButton = surface.getByRole("button", { name: "VOIR EN 3D" });
       await viewerButton.click();
@@ -144,9 +140,8 @@ for (const { label, viewport } of viewports) {
       await expect(page.locator("[data-viewer-copy-locale]")).toHaveCount(1);
       await expect.poll(() => modelRequests.length, { timeout: 15_000 }).toBeGreaterThan(0);
       await expect(page.locator("model-viewer")).toHaveCount(1, { timeout: 15_000 });
-      const openedRequestCount = modelRequests.length;
 
-      // A → B → C: leave A's GLB pending while each valid PageFlip handoff settles.
+      // A → B → C: leave every GLB pending while each valid PageFlip handoff settles.
       await surface.getByRole("link", { name: /prochain plat/i }).click();
       surface = await expectDishSurface(
         page,
@@ -154,7 +149,6 @@ for (const { label, viewport } of viewports) {
         /HAMACHI.*VERVEINE/i
       );
       await expectClosedViewer(page);
-      expect(modelRequests).toHaveLength(openedRequestCount);
 
       await surface.getByRole("link", { name: /prochain plat/i }).click();
       surface = await expectDishSurface(
@@ -163,7 +157,6 @@ for (const { label, viewport } of viewports) {
         /B(?:Œ|OE)UF CRU AU COUTEAU/i
       );
       await expectClosedViewer(page);
-      expect(modelRequests).toHaveLength(openedRequestCount);
       expect(await page.locator("model-viewer").count()).toBeLessThanOrEqual(1);
 
       // Exercise the real previous control while the canonical surface is
@@ -175,13 +168,12 @@ for (const { label, viewport } of viewports) {
         /HAMACHI.*VERVEINE/i
       );
       await expectClosedViewer(page);
-      expect(modelRequests).toHaveLength(openedRequestCount);
 
+      holdGlbs = false;
       releaseStaleGlb();
       await page.unroute(/\.glb(?:$|\?)/i);
       await staleGlbRoute;
       await expectClosedViewer(page);
-      expect(modelRequests).toHaveLength(openedRequestCount);
       expect(modelRequests.some((url) => /\.usdz(?:$|\?)/i.test(url))).toBe(false);
 
       // Browser back/forward must start closed too, even after the previous

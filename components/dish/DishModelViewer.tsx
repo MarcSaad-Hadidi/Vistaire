@@ -606,7 +606,8 @@ export function preloadDishModel(
     classifyArBrowser(readLiveArClientSnapshot()),
     readClientConnection(),
   );
-  if (!modelSrc) return () => {};
+  // An open viewer already downloads these files; WebKit would fetch the GLB twice.
+  if (!modelSrc || document.querySelector("model-viewer")) return () => {};
 
   let cancelled = false;
   const loadQuickLookFile = () => {
