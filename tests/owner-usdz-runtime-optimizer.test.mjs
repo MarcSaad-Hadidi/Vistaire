@@ -1054,6 +1054,35 @@ test("USDZ lightening rejects textures that lose color detail of equal brightnes
   }
 });
 
+test("USDZ lightening that keeps every triangle does not report a geometry reduction", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, () => {
+  // The CLI rejects a runtime reported as "done" with an unchanged triangle count.
+  const script = `
+import json, shutil, sys, tempfile
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0, "scripts/owner")
+import optimize_restaurant_usdz as worker
+
+def fake_blender(command, **_):
+    option = lambda name: Path(command[command.index(name) + 1])
+    shutil.copyfile(option("--input"), option("--output"))
+    option("--metrics").write_text(json.dumps({"status": "done", "trianglesBefore": 12, "trianglesAfter": after}))
+    return SimpleNamespace(returncode=0)
+
+worker.subprocess.run = fake_blender
+worker.Usd = SimpleNamespace(Stage=SimpleNamespace(Open=lambda _: True))
+with tempfile.TemporaryDirectory() as folder:
+    output = Path(folder) / "runtime.usda"
+    output.write_text("#usda 1.0")
+    for after in (12, 6):
+        report = worker.Report("light", "light-max", 1, triangle_count_before=12, triangle_count_after=12)
+        worker.lighten_runtime(output, Path(folder), report)
+        print(report.geometry_optimization, report.optimization_applied, report.triangle_count_after)
+`;
+  const lines = execFileSync(PYTHON, ["-B", "-c", script], { encoding: "utf8" }).trim().split(/\r?\n/);
+  assert.deepEqual(lines, ["skipped True 12", "done True 6"]);
+});
+
 test("USDZ runtime optimizer accepts a source that it produced before", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "vistaire-usdz-again-"));
   try {

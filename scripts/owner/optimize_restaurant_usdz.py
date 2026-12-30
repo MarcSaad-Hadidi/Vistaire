@@ -562,10 +562,10 @@ def lighten_runtime(output: Path, workspace: Path, report: Report) -> None:
         return
     report.lightening = metrics
     report.optimization_applied = True
-    if metrics["trianglesBefore"] == 0:
-        return
     # Meshes that could not be rewritten keep their triangles, so subtract the difference.
     report.triangle_count_after -= metrics["trianglesBefore"] - metrics["trianglesAfter"]
+    if report.triangle_count_after >= report.triangle_count_before:
+        return  # Lighter through vertices, rounding or textures only.
     report.geometry_optimization = "done"
     report.geometry_optimization_reason = "Blender headless cleanup and visually checked lightening applied."
     if report.triangle_count_before > 0:
