@@ -9,6 +9,7 @@ import {
   parseModelLabInspectionMaxBytes,
   parseModelLabOptimizationMaxBytes
 } from "./lib/owner/modelLab/modelLabLimits.ts";
+import { R2_MEDIA_BUCKET, r2PublicBaseUrl } from "./lib/storage/r2Config.ts";
 import { buildHomeAgentLinkHeader } from "./lib/agent-discovery/homeResponseHeaders.ts";
 
 const PROJECT_ROOT = dirname(fileURLToPath(import.meta.url));
@@ -263,6 +264,8 @@ const OWNER_MODEL_PIPELINE_TRACE_INCLUDES_BY_ROUTE = OWNER_MODEL_PIPELINE_TRACED
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   devIndicators: false,
+  // The browser checks photo hosts, but cannot read R2_PUBLIC_MEDIA_BASE_URL.
+  env: { NEXT_PUBLIC_R2_MEDIA_BASE_URL: r2PublicBaseUrl(R2_MEDIA_BUCKET) ?? "" },
   experimental: {
     proxyClientMaxBodySize: MODEL_LAB_PROXY_CLIENT_MAX_BODY_SIZE,
     // Inlining copied every page's ~340 KB of CSS into both <style> and the RSC

@@ -45,7 +45,9 @@ const { resolveSaugeNoireImageUrl } = await import(
 
 const publicImageEnvKeys = [
   "NEXT_PUBLIC_SUPABASE_URL",
-  "NEXT_PUBLIC_VISTAIRE_3D_CDN_ORIGINS"
+  "NEXT_PUBLIC_VISTAIRE_3D_CDN_ORIGINS",
+  "NEXT_PUBLIC_R2_MEDIA_BASE_URL",
+  "R2_PUBLIC_MEDIA_BASE_URL"
 ];
 
 async function withPublicImageEnv(values, callback) {
@@ -220,6 +222,19 @@ test("accepts a configured port only as an exact origin", async () => {
         ),
         null
       );
+    }
+  );
+});
+
+test("the browser accepts photos from the media host configured on the server", async () => {
+  await withPublicImageEnv(
+    { R2_PUBLIC_MEDIA_BASE_URL: "https://media.vistaire.test" },
+    async () => {
+      const photo = "https://media.vistaire.test/restaurants/resto/photo.webp";
+      const { default: nextConfig } = await import("../next.config.ts");
+      Object.assign(process.env, nextConfig.env);
+      delete process.env.R2_PUBLIC_MEDIA_BASE_URL;
+      assert.equal(resolveSaugeNoireImageUrl(photo), photo);
     }
   );
 });
