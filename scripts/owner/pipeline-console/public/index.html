@@ -96,6 +96,7 @@
   .chip.active { background: var(--gold); border-color: var(--gold); color: #14110b; font-weight: 600; }
 
   .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modes { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 640px) { .modes { grid-template-columns: 1fr; } }
   .mode-card {
     border: 1px solid var(--border); border-radius: var(--radius);
@@ -180,6 +181,11 @@
     background: var(--gold-soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px;
   }
 
+  .phone { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .phone img { width: 180px; height: 180px; border-radius: 10px; background: #fff; }
+  .phone p { margin: 0; flex: 1; min-width: 220px; }
+  .phone a { color: var(--gold); }
+
   .hist-list { display: flex; flex-direction: column; gap: 8px; }
   .hist-item {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -261,6 +267,10 @@
         <h3>Profil unique</h3>
         <p>Le pipeline choisit tout seul la meilleure recette du profil, comme avant.</p>
       </button>
+      <button type="button" class="mode-card" data-mode="direct" aria-pressed="false">
+        <h3>Tester sur mon téléphone</h3>
+        <p>Ouvre ton fichier en AR tel quel, sans rien changer. Immédiat.</p>
+      </button>
     </div>
     <div id="profileRow">
       <p class="sub" style="margin:14px 0 10px">Profil</p>
@@ -285,10 +295,7 @@
     <h2 id="resultsTitle">Compare et choisis</h2>
     <p class="sub" id="resultsSub"></p>
     <div class="variants-grid" id="variantsGrid"></div>
-    <div class="ar-hint">
-      <b>Tester en AR :</b> ouvre l’URL du tunnel affichée au lancement sur ton iPhone,
-      puis touche « Voir en AR » sur une variante.
-    </div>
+    <div class="ar-hint phone" id="phone"></div>
   </section>
 
   <section class="card" id="secHist">
@@ -415,7 +422,7 @@ function updateRunBtn() {
   const btn = $("runBtn");
   btn.disabled = !selectedFile || busy;
   btn.textContent = selectedFile
-    ? (mode === "variants" ? "Générer les 4 variantes" : `Optimiser (profil ${profile})`)
+    ? { variants: "Générer les 4 variantes", single: `Optimiser (profil ${profile})`, direct: "Préparer le test sur téléphone" }[mode]
     : "Choisir un fichier pour commencer";
 }
 
@@ -491,17 +498,30 @@ function addLog(text, err) {
   $("log").scrollTop = $("log").scrollHeight;
 }
 
+/* ---------- téléphone ---------- */
+async function renderPhone(id) {
+  const box = $("phone");
+  const original = `<a rel="ar" href="${esc(api(`/api/files/${id}/original.usdz`))}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" aria-hidden="true" style="width:1px;height:1px;border:0">Voir l’original en AR</a>`;
+  try {
+    const { url, qr } = await requestJson(`/api/phone?job=${id}`);
+    box.innerHTML = url
+      ? `<img src="${esc(qr)}" alt="Code QR de cette page"><p><b>Tester sur ton téléphone :</b> scanne ce code avec l’appareil photo, sur le même Wi-Fi que cet ordinateur (sauf avec le tunnel). Puis touche « Voir en AR ».<br><br>Pour comparer : ${original}</p>`
+      : `<p><b>Tester sur ton téléphone :</b> arrête la console, puis relance-la avec <b>npm run owner:usdz-console</b> pour obtenir un code QR.</p>`;
+  } catch (err) { box.textContent = "Code QR indisponible : " + err.message; }
+}
+
 /* ---------- résultats ---------- */
 function onDone(id, results) {
   $("runTitle").textContent = "Terminé";
   busy = false;
   updateRunBtn();
+  renderPhone(id);
   const grid = $("variantsGrid");
   grid.innerHTML = "";
   $("resultsSub").textContent =
     results.length > 1
       ? "Quatre variantes générées depuis ton fichier. Compare les tailles, teste en AR, puis choisis."
-      : "Ton fichier optimisé est prêt.";
+      : results[0].variant === "direct" ? "Ton fichier est prêt à tester, tel quel." : "Ton fichier optimisé est prêt.";
   results.forEach((r) => {
     const card = document.createElement("div");
     card.className = "variant";
@@ -511,7 +531,7 @@ function onDone(id, results) {
       <div class="vlabel">${esc(r.label || r.variant)}</div>
       <div class="vsuffix">${esc(r.variant)}</div>
       <div class="vsize">${r.bytes < 1048576 ? fmtKo(r.bytes) : fmtMo(r.bytes)}<small></small></div>
-      <div class="vreduc">−${esc(r.reduction)} %</div>
+      ${r.reduction ? `<div class="vreduc">−${esc(r.reduction)} %</div>` : ""}
       ${r.trianglesAfter ? `<div class="vtri">${r.trianglesBefore.toLocaleString("fr-FR")} → ${r.trianglesAfter.toLocaleString("fr-FR")} triangles</div>` : ""}
       <div class="actions">
         <a rel="ar" href="${esc(api(r.url))}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" aria-hidden="true" style="width:1px;height:1px;border:0">Voir en AR</a>
@@ -549,6 +569,21 @@ function markChosen(variant) {
 }
 
 /* ---------- historique ---------- */
+async function openJob(id) {
+  try {
+    const { job } = await requestJson(`/api/jobs/${id}`);
+    $("runSection").classList.add("show");
+    $("log").innerHTML = "";
+    if (job.status === "done") {
+      if (es) es.close();
+      onDone(job.id, job.results);
+      markChosen(job.choice);
+    } else {
+      $("resultsSection").classList.remove("show");
+      streamJob(job.id);
+    }
+  } catch (err) { alert(err.message); }
+}
 async function refreshHistory() {
   try {
   const [{ jobs }, { choices }] = await Promise.all([requestJson("/api/jobs"), requestJson("/api/choices")]);
@@ -566,33 +601,21 @@ async function refreshHistory() {
     const pillTxt = j.status === "done" ? "terminé" : j.status === "running" ? "en cours" : j.status;
     d.innerHTML = `
       <div><div>${esc(j.fileName)}</div>
-      <div class="meta">${j.mode === "variants" ? "4 variantes" : "profil " + esc(j.profile || j.mode)} · ${esc(new Date(j.createdAt).toLocaleString("fr-FR"))}
+      <div class="meta">${j.mode === "variants" ? "4 variantes" : j.mode === "direct" ? "test sur téléphone" : "profil " + esc(j.profile || j.mode)} · ${esc(new Date(j.createdAt).toLocaleString("fr-FR"))}
       ${choiceByJob[j.id] ? ` · choix : <b style="color:var(--gold)">${esc(choiceByJob[j.id])}</b>` : ""}</div></div>
       <span class="status-pill ${esc(pill)}">${esc(pillTxt)}</span>`;
     const open = document.createElement("button");
     open.className = "hist-open";
     open.textContent = "Ouvrir";
-    open.onclick = async () => {
-      try {
-        const { job } = await requestJson(`/api/jobs/${j.id}`);
-        $("runSection").classList.add("show");
-        $("log").innerHTML = "";
-        if (job.status === "done") {
-          if (es) es.close();
-          onDone(job.id, job.results);
-          markChosen(job.choice);
-        } else {
-          $("resultsSection").classList.remove("show");
-          streamJob(job.id);
-        }
-      } catch (err) { alert(err.message); }
-    };
+    open.onclick = () => openJob(j.id);
     d.appendChild(open);
     box.appendChild(d);
   });
   } catch (err) { $("histList").textContent = "Historique indisponible : " + err.message; }
 }
 refreshHistory();
+const sharedJob = new URLSearchParams(location.search).get("job");
+if (sharedJob) openJob(sharedJob);
 </script>
 </body>
 </html>

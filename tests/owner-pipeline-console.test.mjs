@@ -131,6 +131,20 @@ test("console: authenticated generation, downloads, choices and restart preserve
   assert.ok(!saved.includes("?token="));
 });
 
+test("console: a dropped USDZ can be opened on a phone as is, without the optimizer", async (t) => {
+  const c = await consoleFixture(t, "failure");
+  const accepted = await c.run({ mode: "direct" });
+  assert.equal(accepted.status, 202);
+  const job = await c.finished((await accepted.json()).jobId);
+  assert.equal(job.status, "done");
+  assert.equal(job.results.length, 1);
+  const file = await c.request(job.results[0].url);
+  assert.equal(file.headers.get("content-type"), "model/vnd.usdz+zip");
+  assert.equal(await file.text(), "fixture");
+  // A console that only listens on this computer has no address for a phone.
+  assert.deepEqual(await (await c.request("/api/phone")).json(), { ok: true, url: null });
+});
+
 test("console: rejects invalid inputs and surfaces optimizer failures without fallback", async (t) => {
   const c = await consoleFixture(t, "failure");
   assert.equal((await c.run({ mode: "arbitrary" })).status, 400);

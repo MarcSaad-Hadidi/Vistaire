@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { Document, NodeIO } from "@gltf-transform/core";
+import { EXTTextureWebP } from "@gltf-transform/extensions";
+import sharp from "sharp";
 
 // Two halves of a flat grid that share a border with a hairline gap, as Meshy exports them.
 function tornGrid() {
@@ -35,6 +37,29 @@ function tornGrid() {
   document.createScene().addChild(document.createNode().setMesh(document.createMesh().addPrimitive(primitive)));
   return document;
 }
+
+test("GLB simplification gives raw textures the size and format of the menus, once", async (t) => {
+  const folder = mkdtempSync(join(tmpdir(), "vistaire-glb-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const [source, once, twice] = ["source", "once", "twice"].map((name) => join(folder, `${name}.glb`));
+  const io = new NodeIO().registerExtensions([EXTTextureWebP]);
+  const document = tornGrid();
+  const noise = { create: { width: 1536, height: 1536, channels: 3, background: "white", noise: { type: "gaussian", mean: 128, sigma: 20 } } };
+  const texture = document.createTexture().setMimeType("image/png").setImage(await sharp(noise).png().toBuffer());
+  document.getRoot().listMeshes()[0].listPrimitives()[0].setMaterial(document.createMaterial().setBaseColorTexture(texture));
+  await io.write(source, document);
+
+  const read = async (from, to) => {
+    const result = spawnSync(process.execPath, ["scripts/owner/glb_simplify.mjs", from, to], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    return Buffer.from((await io.read(to)).getRoot().listTextures()[0].getImage());
+  };
+  const image = await read(source, once);
+  const { format, width } = await sharp(image).metadata();
+  assert.deepEqual([format, width], ["webp", 1024]);
+  // A second encoding would only lose detail.
+  assert.ok(image.equals(await read(once, twice)));
+});
 
 test("GLB simplification closes torn seams, drops stale tangents and writes Draco", async (t) => {
   const folder = mkdtempSync(join(tmpdir(), "vistaire-glb-"));

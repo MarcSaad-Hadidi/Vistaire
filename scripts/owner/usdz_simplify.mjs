@@ -2,8 +2,8 @@
 /**
  * Simplifies one mesh for blender_usdz_lighten.py (a ratio of 1 keeps every triangle).
  *   node usdz_simplify.mjs <prefix> <ratio>
- * Reads <prefix>.p (positions), <prefix>.a (u, v, nx, ny, nz) and <prefix>.i
- * (indices). Updates the positions and attributes of the kept vertices, then writes
+ * Reads <prefix>.p (positions), <prefix>.a (u, v, nx, ny, nz), <prefix>.l (1 for a
+ * vertex to keep) and <prefix>.i (indices). Updates the positions and attributes of the kept vertices, then writes
  * the kept indices to <prefix>.o, in an order that USD compresses well.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -29,7 +29,7 @@ if (Number(ratio) < 1) {
     attributes,
     5,
     [1, 1, 0.5, 0.5, 0.5],
-    null,
+    read("l", Uint8Array),
     Math.floor((indices.length * Number(ratio)) / 3) * 3,
     1
   );

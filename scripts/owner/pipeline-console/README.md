@@ -25,6 +25,20 @@ $env:BLENDER_BIN = "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
 node scripts/owner/pipeline-console/server.mjs
 ```
 
+Pour enregistrer ces chemins une fois pour toutes (à lire dans un nouveau terminal) :
+
+```powershell
+python -m pip install usd-core pillow
+setx VISTAIRE_USDZ_PYTHON python
+setx VISTAIRE_USDZ_BLENDER "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+```
+
+Pour ouvrir aussi la console sur un téléphone du même Wi-Fi :
+
+```powershell
+npm run owner:usdz-console
+```
+
 Les chemins de `config.json` sont relatifs au dossier de la console, quel que soit
 le dossier de lancement. `python` et `blender` acceptent un nom dans le PATH ou un chemin.
 `VISTAIRE_USDZ_PYTHON`, `BLENDER_BIN` (ou `VISTAIRE_USDZ_BLENDER`), `CONSOLE_HOST`
@@ -37,6 +51,8 @@ et `CONSOLE_PORT` permettent de remplacer ces paramètres. Redémarre après mod
   Les quatre résultats doivent être valides pour déclarer le lot réussi.
 - **Profil unique** : utilise les profils balanced, light, premium ou emergency
   existants et leur sélection automatique.
+- **Tester sur mon téléphone** : ouvre le fichier déposé en AR, sans l’optimiser.
+  Python et Blender ne servent pas dans ce mode.
 - `vistaireRepo: ""` active explicitement le script autonome `usdz_variants.py`
   (Blender + Pillow) et désactive le profil unique. Un échec de validation de
   l’optimiseur configuré ne déclenche pas ce second moteur.
@@ -52,8 +68,11 @@ ni publiés dans le menu ni envoyés au stockage de production.
 
 ## Accès iPhone et données
 
-Ouvre sur iPhone l’URL HTTPS complète affichée, puis touche « Voir en AR ».
-Le même Wi-Fi n’est pas nécessaire avec le tunnel. La validation visuelle et
+Avec `npm run owner:usdz-console`, scanne le code QR affiché sous les résultats, puis
+touche « Voir en AR ». Le téléphone et l’ordinateur doivent être sur le même Wi-Fi, et
+le pare-feu de Windows peut demander d’autoriser Node.js. Le lien « Voir l’original en AR »
+permet de comparer. Avec `start.sh`, ouvre plutôt l’URL HTTPS complète affichée :
+le même Wi-Fi n’est pas nécessaire avec le tunnel. La validation visuelle et
 Quick Look sur un véritable iPhone reste nécessaire avant de publier un modèle.
 
 Le tunnel rend la console accessible sur Internet : toute personne possédant

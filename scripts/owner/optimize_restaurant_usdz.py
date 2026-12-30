@@ -49,7 +49,10 @@ except Exception as exc:  # pragma: no cover - environment guard
     sys.exit(3)
 
 try:
-    from PIL import Image  # type: ignore
+    from PIL import Image, ImageFile  # type: ignore
+
+    # The default JPEG buffer is too small for very detailed 2K textures.
+    ImageFile.MAXBLOCK = 2**25
 except Exception as exc:  # pragma: no cover - environment guard
     print(
         json.dumps(
@@ -546,7 +549,7 @@ def lighten_runtime(output: Path, workspace: Path, report: Report) -> None:
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=env_int("VISTAIRE_USDZ_BLENDER_TIMEOUT_SECONDS", 240),
+            timeout=env_int("VISTAIRE_USDZ_BLENDER_TIMEOUT_SECONDS", 900),
         )
         if completed.returncode != 0:
             raise RuntimeError(" / ".join((completed.stderr or completed.stdout).strip().splitlines()[-3:]))

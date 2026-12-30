@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { unzipSync, zipSync, strToU8 } from "fflate";
 import sharp from "sharp";
 
@@ -1029,6 +1029,46 @@ test("USDZ lightening keeps the look and never returns a heavier or broken file"
   }
 });
 
+test("USDZ lightening keeps the lightest clean candidate and repairs the cracked ones", { skip: BLENDER_SKIP }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "vistaire-search-"));
+  try {
+    const script = join(dir, "search.py");
+    // Every candidate from step 10 looks the same, but steps 10, 15 and 20 have cracks.
+    writeFileSync(script, `
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, sys.argv[-1])
+import blender_usdz_lighten as lighten
+import numpy as np
+
+folder = Path(${JSON.stringify(dir)})
+source = folder / "source.usdz"
+source.write_bytes(b"0" * 9999)
+
+def build(mesh, candidate, ratio, spots):
+    global protected
+    protected = bool(spots)
+    candidate.write_bytes(b"0")
+    return 100, 50
+
+lighten.prepare = lambda *_: None
+lighten.build = build
+lighten.render = lambda candidate, *_: ([int(candidate.stem.split("-")[1])] * len(lighten.VIEWS), None)
+lighten.similarity = lambda _, step: 1.0 if step >= 10 else 0.5
+lighten.read_surface = lambda: None
+lighten.new_colors = lambda _, step: np.full(99, step in (10, 15, 20) and not protected)
+for spots, step in (([], 11), ([(0, 0, 0)], 10)):
+    lighten.broken_spots = lambda *_: spots
+    result = lighten.lighten_geometry(source, [0] * len(lighten.VIEWS), None, folder)
+    assert result[1]["ratio"] == lighten.RATIOS[step], result[1]
+`);
+    runBlenderScript(script, [resolve("scripts/owner")]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("USDZ lightening rejects textures that lose color detail of equal brightness", { skip: BLENDER_SKIP }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "vistaire-chroma-"));
   try {
@@ -1081,6 +1121,24 @@ with tempfile.TemporaryDirectory() as folder:
 `;
   const lines = execFileSync(PYTHON, ["-B", "-c", script], { encoding: "utf8" }).trim().split(/\r?\n/);
   assert.deepEqual(lines, ["skipped True 12", "done True 6"]);
+});
+
+test("USDZ runtime optimizer encodes a very detailed data texture", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, () => {
+  // Pillow fails when an optimized JPEG is larger than its buffer (one byte per pixel).
+  const script = `
+import os, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, "scripts/owner")
+import optimize_restaurant_usdz as worker
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "roughness.png"
+    worker.Image.frombytes("RGB", (512, 512), os.urandom(512 * 512 * 3)).save(path)
+    info = worker.TextureInfo(path, "roughness", path.stat().st_size)
+    worker.resize_texture(info, {"baseColorMax": 768, "normalMax": 768, "ormMax": 768, "jpegQuality": 80}, Path(folder))
+    print(info.final_path.name)
+`;
+  assert.equal(execFileSync(PYTHON, ["-B", "-c", script], { encoding: "utf8" }).trim(), "roughness.jpg");
 });
 
 test("USDZ runtime optimizer accepts a source that it produced before", { skip: !TOOLCHAIN_AVAILABLE ? TOOLCHAIN_SKIP_REASON : false }, async () => {

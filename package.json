@@ -79,6 +79,7 @@
     "demo:build-ios-ultra": "node scripts/build-ios-quicklook-ultra-assets.mjs",
     "owner:build-meshy-dish": "node scripts/owner/build-restaurant-meshy-dish.mjs",
     "owner:sync-meshy-dish": "node scripts/owner/sync-restaurant-meshy-dish.mjs",
+    "owner:usdz-console": "node scripts/owner/pipeline-console/server.mjs --phone",
     "owner:usdz-worker": "node scripts/owner/usdz-local-worker.mjs",
     "owner:usdz-optimize": "node scripts/owner/optimize-restaurant-usdz.mjs",
     "owner:glb-optimize": "node scripts/owner/optimize-glb.mjs",

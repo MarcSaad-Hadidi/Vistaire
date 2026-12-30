@@ -102,12 +102,14 @@ Do not replace a production USDZ unless the candidate is visually lossless:
 hairline seams, simplifies the meshes, rounds vertex values and re-encodes the
 textures. It renders the runtime before and after from seven views, three of them
 close-ups. It keeps the lightest candidate that stays above its similarity limits
-and shows no open crack (`newColorPixels`). If none does, the full runtime is kept
+and shows no open crack (`newColorPixels`). Where a candidate cracks, the next one keeps
+the mesh unchanged around that spot. If none passes, the full runtime is kept
 and the report has a warning. The report field `lightening` holds the measured
-values. A real iPhone review is still required.
+values. A heavy dish takes several minutes. A real iPhone review is still required.
 
 `npm run owner:glb-optimize -- <source.glb> <output.glb>` does the same for a viewer
-GLB, with Draco compression and the textures unchanged. It needs Blender
+GLB, with Draco compression. Raw textures become WebP 1024, like in the current menus.
+Textures that already are WebP 1024 or smaller stay unchanged. It needs Blender
 (`VISTAIRE_USDZ_BLENDER`) and only writes the local output file. Start from the
 original GLB, not from one that is already lightened. When the metrics say
 `skipped`, no output is written: keep the source.

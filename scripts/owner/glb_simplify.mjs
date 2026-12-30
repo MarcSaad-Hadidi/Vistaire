@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 /**
  * Simplifies the meshes of a GLB for blender_usdz_lighten.py and compresses them with Draco.
- *   node glb_simplify.mjs <source.glb> <output.glb> <ratio>   prints [triangles before, after]
+ *   node glb_simplify.mjs <source.glb> <output.glb> <ratio> [spots.json]   prints [triangles before, after]
  *   node glb_simplify.mjs <source.glb> <output.glb>           writes an uncompressed copy to render
- * Textures are kept as they are: encoding them again saved under 1 % on real dishes.
+ * The spots, [reach, [x, y, z], ...] in the coordinates of Blender, are places to keep unchanged.
+ * Both turn raw textures into the WebP 1024 of the menus. Textures that already are stay untouched.
  */
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Logger, NodeIO, Primitive } from "@gltf-transform/core";
-import { ALL_EXTENSIONS, KHRDracoMeshCompression } from "@gltf-transform/extensions";
+import { ALL_EXTENSIONS, EXTTextureWebP, KHRDracoMeshCompression } from "@gltf-transform/extensions";
 import { dequantize, prune, reorder, weld } from "@gltf-transform/functions";
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
+import sharp from "sharp";
 
 // The Draco codec comes with the glTF-Transform command line.
 const draco = createRequire(import.meta.resolve("@gltf-transform/cli"))("draco3dgltf");
 // Border vertices closer than this share of the largest side are one seam (0.26 mm on a plate).
 const SEAM_GAP = 1e-3;
+const TEXTURE_SIDE = 1024;
 const COMPRESSIONS = ["KHR_draco_mesh_compression", "EXT_meshopt_compression"];
 
 /** Joins border vertices that almost touch. The simplifier would pull such borders apart. */
@@ -73,8 +77,28 @@ function closeSeams(positions, indices) {
   return joined;
 }
 
+/** Marks the vertices close to a spot with 1. "reach" is a share of the largest side. */
+function nearSpots(positions, [reach, ...spots]) {
+  const sides = [0, 1, 2].map((axis) => {
+    let [low, high] = [Infinity, -Infinity];
+    for (let index = axis; index < positions.length; index += 3) {
+      low = Math.min(low, positions[index]);
+      high = Math.max(high, positions[index]);
+    }
+    return high - low;
+  });
+  const limit = (reach * Math.max(...sides)) ** 2;
+  const near = new Uint8Array(positions.length / 3);
+  for (let vertex = 0; vertex < near.length; vertex += 1) {
+    const [x, y, z] = positions.subarray(vertex * 3, vertex * 3 + 3);
+    // Blender turns Y up into Z up.
+    if (spots.some((spot) => (x - spot[0]) ** 2 + (y - spot[2]) ** 2 + (z + spot[1]) ** 2 < limit)) near[vertex] = 1;
+  }
+  return near;
+}
+
 /** Simplifies one primitive and returns its triangle counts. */
-function simplifyPrimitive(primitive, ratio) {
+function simplifyPrimitive(primitive, ratio, spots) {
   const triangles = primitive.getIndices()?.getCount() / 3;
   if (!triangles || primitive.getMode() !== Primitive.Mode.TRIANGLES || primitive.listTargets().length) return [0, 0];
   // The simplifier does not update tangents. Viewers derive them from the normal map without the attribute.
@@ -103,7 +127,7 @@ function simplifyPrimitive(primitive, ratio) {
       attributes,
       5,
       [1, 1, 0.5, 0.5, 0.5],
-      null,
+      nearSpots(positions, spots),
       Math.floor(triangles * ratio) * 3,
       1
     );
@@ -120,7 +144,8 @@ function simplifyPrimitive(primitive, ratio) {
   return [triangles, indices.length / 3];
 }
 
-const [source, output, ratio] = process.argv.slice(2);
+const [source, output, ratio, spotsPath] = process.argv.slice(2);
+const spots = spotsPath ? JSON.parse(readFileSync(spotsPath, "utf8")) : [0];
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   "draco3d.decoder": await draco.createDecoderModule(),
@@ -132,12 +157,21 @@ for (const extension of document.getRoot().listExtensionsUsed()) {
   if (COMPRESSIONS.includes(extension.extensionName)) extension.dispose();
 }
 await document.transform(dequantize());
+for (const texture of document.getRoot().listTextures()) {
+  if (texture.getMimeType() === "image/webp" && Math.max(...texture.getSize()) <= TEXTURE_SIDE) continue;
+  const image = await sharp(texture.getImage())
+    .resize({ width: TEXTURE_SIDE, height: TEXTURE_SIDE, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 80, effort: 6, smartSubsample: true })
+    .toBuffer();
+  texture.setImage(image).setMimeType("image/webp");
+  document.createExtension(EXTTextureWebP).setRequired(true);
+}
 if (ratio) {
   await document.transform(weld());
   let before = 0;
   let after = 0;
   for (const primitive of document.getRoot().listMeshes().flatMap((mesh) => mesh.listPrimitives())) {
-    const counts = simplifyPrimitive(primitive, Number(ratio));
+    const counts = simplifyPrimitive(primitive, Number(ratio), spots);
     before += counts[0];
     after += counts[1];
   }
@@ -146,7 +180,7 @@ if (ratio) {
     method: KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER,
     encodeSpeed: 0,
     decodeSpeed: 5,
-    quantizationBits: { POSITION: 12, NORMAL: 8, TEX_COORD: 12, COLOR: 8, GENERIC: 12 }
+    quantizationBits: { POSITION: 11, NORMAL: 7, TEX_COORD: 11, COLOR: 8, GENERIC: 12 }
   });
   process.stdout.write(JSON.stringify([before, after]));
 }

@@ -3,8 +3,8 @@
 
 Runs inside Blender (`blender --background --python ... -- ...`). It stores each
 vertex once instead of once per face corner, closes hairline seams, simplifies the
-meshes, rounds values far below what the eye sees, and re-encodes the textures
-(a GLB keeps its textures).
+meshes except where they break, rounds values far below what the eye sees, and
+re-encodes the textures (glb_simplify.mjs handles those of a GLB).
 Each candidate is rendered from seven views and compared with the input. The lightest one that
 passes the similarity limits is written to --output. If none does, nothing is.
 """
@@ -19,11 +19,14 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from bisect import bisect_left
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import bpy  # type: ignore
 import numpy as np  # type: ignore
 from mathutils import Vector  # type: ignore
+from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree  # type: ignore
 from pxr import Sdf, Usd, UsdGeom, UsdShade, UsdUtils, Vt  # type: ignore
 
@@ -35,14 +38,19 @@ VIEWS = (
     (40, 40, 1.15), (200, 30, 1.15), (90, 75, 1.2),
 )
 FAR_VIEWS = 4
+VIEW_ANGLE = 50
 # Limits checked by eye on 64 dishes.
 MIN_VIEW_SIMILARITY = 0.99
 MIN_CLOSE_UP_SIMILARITY = 0.965
 # Pixels of a color the source does not have nearby: cracks and slivers, which similarity averages away.
-# A clean USDZ dish reached 31. On GLB dishes, faint slivers were still visible at 20.
-MAX_NEW_COLOR_PIXELS = {".usdz": 35, ".glb": 15}
+# Faint slivers were still visible at 20.
+MAX_NEW_COLOR_PIXELS = 15
+# Candidates to build for one share of the triangles, each protecting what broke in the previous ones.
+REPAIRS = 4
 # Border vertices closer than this share of the largest side are one seam (0.26 mm on a plate).
 SEAM_GAP = 1e-3
+# Share of the largest side to keep unchanged around a spot that broke.
+SPOT_REACH = 0.01
 # JPEG qualities to try for each role, lightest first. "data": roughness, metallic, occlusion.
 TEXTURE_QUALITIES = {"data": (75, 80, 85, 92), "normal": (80, 85, 90, 96), "color": (80, 85, 90, 96)}
 MIN_TEXTURE_SIMILARITY = 0.999
@@ -106,14 +114,23 @@ def read_mesh(prim: Usd.Prim):
     return primvars[0].GetPrimvarName(), positions[indices], uvs, normals
 
 
+def unique_rows(rows):
+    """Same as np.unique(axis=0) with the first index and the inverse, in another order and far faster."""
+    rows = np.ascontiguousarray(rows)
+    keys = rows.view(np.dtype((np.void, rows.itemsize * rows.shape[1]))).ravel()
+    _, first, inverse = np.unique(keys, return_index=True, return_inverse=True)
+    return first, inverse.ravel()
+
+
 def close_seams(positions):
     """Joins border vertices that almost touch. The simplifier would pull such borders apart."""
-    points, corners = np.unique(positions, axis=0, return_inverse=True)
-    corners = corners.ravel()
+    positions = positions + 0.0  # -0.0 and 0.0 are the same place.
+    first, corners = unique_rows(positions)
+    points = positions[first]
     triangles = corners.reshape(-1, 3)
     edges = np.sort(np.concatenate([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]]), axis=1)
-    edges, uses = np.unique(edges, axis=0, return_counts=True)
-    border = np.unique(edges[uses == 1])
+    edges, uses = np.unique(edges @ [len(points), 1], return_counts=True)
+    border = np.unique(np.divmod(edges[uses == 1], len(points)))
     tree = KDTree(len(border))
     for index, vertex in enumerate(border):
         tree.insert(points[vertex], index)
@@ -129,14 +146,26 @@ def close_seams(positions):
     return points[corners]
 
 
-def write_mesh(prim: Usd.Prim, uv_name: str, positions, uvs, normals, ratio: float, prefix: str) -> None:
+def weld(positions, uvs, normals):
+    """Returns the positions, the other values and the indices with each vertex stored once."""
     positions = close_seams(positions)
     key = np.c_[positions.view(np.int32), np.round(uvs * 65535), np.round(normals * 127)].astype(np.int64)
-    _, first, indices = np.unique(key, axis=0, return_index=True, return_inverse=True)
-    indices = indices.ravel().astype(np.uint32)
-    positions[first].tofile(prefix + ".p")
-    np.c_[uvs[first], normals[first]].astype(np.float32).tofile(prefix + ".a")
-    indices.tofile(prefix + ".i")
+    first, indices = unique_rows(key)
+    return positions[first], np.c_[uvs[first], normals[first]].astype(np.float32), indices.astype(np.uint32)
+
+
+def near_spots(positions, spots):
+    """Returns 1 for each vertex close to a spot where a previous candidate broke, else 0."""
+    near = np.zeros(len(positions), np.uint8)
+    reach = SPOT_REACH * float(np.ptp(positions, axis=0).max())
+    for spot in spots:
+        near |= (((positions - np.float32(spot)) ** 2).sum(1) < reach**2).astype(np.uint8)
+    return near
+
+
+def write_mesh(prim: Usd.Prim, uv_name: str, welded, ratio: float, spots, prefix: str) -> None:
+    for values, suffix in zip((*welded, near_spots(welded[0], spots)), (".p", ".a", ".i", ".l")):
+        values.tofile(prefix + suffix)
     run_node("usdz_simplify.mjs", prefix, str(ratio))
     # Number the vertices by first use: consecutive indices compress best.
     kept, first_use, indices = np.unique(
@@ -181,20 +210,34 @@ def package(stage: Usd.Stage, root: Path, output: Path) -> None:
         raise RuntimeError("USDZ packaging failed.")
 
 
-def build(source: Path, output: Path, ratio: float, workspace: Path) -> tuple[int, int]:
-    """Writes the candidate and returns its triangle counts, or (0, 0) if no mesh can change."""
+def prepare(source: Path, workspace: Path):
+    """Returns what every candidate shares: the source GLB, or the USD stage with its welded meshes."""
     if source.suffix == ".glb":
-        before, after = json.loads(run_node("glb_simplify.mjs", str(source), str(output), str(ratio)))
-        return before, after
+        return source
     root = extract(source, workspace)
     stage = Usd.Stage.Open(str(root))
-    before = after = 0
+    meshes = []
     for prim in [item for item in stage.Traverse() if item.IsA(UsdGeom.Mesh)]:
         data = read_mesh(prim)
-        if data is None:
-            continue
-        before += len(data[1]) // 3
-        write_mesh(prim, *data, ratio, str(root.with_name("mesh")))
+        if data is not None:
+            meshes.append((prim, data[0], weld(*data[1:])))
+    return stage, root, meshes
+
+
+def build(prepared, output: Path, ratio: float, spots) -> tuple[int, int]:
+    """Writes the candidate and returns its triangle counts, or (0, 0) if no mesh can change."""
+    if isinstance(prepared, Path):
+        spots_path = output.with_suffix(".json")
+        spots_path.write_text(json.dumps([SPOT_REACH, *spots]), encoding="utf-8")
+        before, after = json.loads(
+            run_node("glb_simplify.mjs", str(prepared), str(output), str(ratio), str(spots_path))
+        )
+        return before, after
+    stage, root, meshes = prepared
+    before = after = 0
+    for prim, uv_name, welded in meshes:
+        before += len(welded[2]) // 3
+        write_mesh(prim, uv_name, welded, ratio, spots, str(root.with_name("mesh")))
         after += len(UsdGeom.Mesh(prim).GetFaceVertexCountsAttr().Get())
     if before:
         package(stage, root, output)
@@ -245,6 +288,11 @@ def retexture(source: Path, output: Path, quality: dict[str, int], workspace: Pa
     return bool(written)
 
 
+def view_direction(azimuth: float, elevation: float):
+    a, e = math.radians(azimuth), math.radians(elevation)
+    return Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+
+
 def render(path: Path, workspace: Path, frame=None):
     """Returns the RGB image of each view and the framing, which a candidate must reuse."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -280,7 +328,7 @@ def render(path: Path, workspace: Path, frame=None):
         lamp.rotation_euler = rotation
         scene.collection.objects.link(lamp)
     camera_data = bpy.data.cameras.new("review")
-    camera_data.angle = math.radians(50)
+    camera_data.angle = math.radians(VIEW_ANGLE)
     camera_data.clip_start = radius / 100
     camera_data.clip_end = radius * 100
     camera = bpy.data.objects.new("review", camera_data)
@@ -293,8 +341,7 @@ def render(path: Path, workspace: Path, frame=None):
 
     images = []
     for azimuth, elevation, distance in VIEWS:
-        a, e = math.radians(azimuth), math.radians(elevation)
-        direction = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+        direction = view_direction(azimuth, elevation)
         camera.location = center + direction * radius * distance
         camera.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
         scene.render.filepath = str(workspace / "view.png")
@@ -324,45 +371,102 @@ def similarity(a, b) -> float:
     return float(score[visible].mean()) if visible.any() else float("nan")
 
 
-def new_color_pixels(source, candidate) -> int:
-    """Counts pixels much darker or lighter than every source pixel within 3 px."""
+def new_colors(source, candidate):
+    """Marks pixels much darker or lighter than every source pixel within 3 px."""
     low, high = source, source
     for axis in (0, 1):
         low = np.min([np.roll(low, shift, axis) for shift in range(-3, 4)], axis=0)
         high = np.max([np.roll(high, shift, axis) for shift in range(-3, 4)], axis=0)
-    return int(((candidate < low - 0.2) | (candidate > high + 0.2)).any(-1).sum())
+    return ((candidate < low - 0.2) | (candidate > high + 0.2)).any(-1)
+
+
+def read_surface():
+    """Returns the triangles of the scene for ray casts, their corners, and the vertices in mesh coordinates."""
+    vertices, places, triangles = [], [], []
+    for obj in [item for item in bpy.context.scene.objects if item.type == "MESH"]:
+        obj.data.calc_loop_triangles()
+        triangles += [[len(vertices) + index for index in item.vertices] for item in obj.data.loop_triangles]
+        vertices += [vertex.co.to_tuple() for vertex in obj.data.vertices]
+        places += [obj.matrix_world @ vertex.co for vertex in obj.data.vertices]
+    return BVHTree.FromPolygons(places, triangles), triangles, vertices
+
+
+def broken_spots(marks, frame, surface) -> list:
+    """Returns the source vertices, in mesh coordinates, around what the marked pixels of the scene show."""
+    tree, triangles, vertices = surface
+    center, radius = frame
+    scene = bpy.context.scene
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    spread = math.tan(math.radians(VIEW_ANGLE / 2))
+    spots = set()
+    for (azimuth, elevation, distance), marked in zip(VIEWS, marks):
+        direction = view_direction(azimuth, elevation)
+        turn = (-direction).to_track_quat("-Z", "Y")
+        for row, column in np.argwhere(marked)[::2]:
+            x, y = ((2 * value + 1) / RENDER_SIZE - 1 for value in (column, row))
+            ray = turn @ Vector((x * spread, y * spread, -1)).normalized()
+            eye = center + direction * radius * distance
+            # Behind a crack lies another surface: also look at what the source has there.
+            found = [tree.ray_cast(eye, ray)[2]]
+            hit, place, *_ = scene.ray_cast(depsgraph, eye, ray)
+            if hit:
+                found.append(tree.find_nearest(place)[2])
+            spots.update(vertices[corner] for index in found if index is not None for corner in triangles[index])
+    return list(spots)
+
+
+def compare(measure, reference, images) -> list:
+    """Measures the views at the same time: numpy leaves the other threads free."""
+    with ThreadPoolExecutor(4) as pool:
+        return list(pool.map(measure, reference, images))
 
 
 def lighten_geometry(source: Path, reference, frame, workspace: Path):
-    """Returns the lightest candidate that looks like the source: (path, images, metrics), or None."""
-    best = None
-    low, high = 0, len(RATIOS) - 1
-    while low <= high:
-        middle = (low + high) // 2
-        candidate = workspace / f"candidate-{middle}{source.suffix}"
-        before, after = build(source, candidate, RATIOS[middle], workspace)
+    """Returns the lightest candidate that looks like the source, the current scene: (path, metrics), or None."""
+    surface = read_surface()
+    prepared = prepare(source, workspace)
+
+    def attempt(step: int, spots):
+        """Returns (looks similar, is clean, broken spots, result) for one share of the triangles."""
+        candidate = workspace / f"candidate-{step}{source.suffix}"
+        before, after = build(prepared, candidate, RATIOS[step], spots)
         if before == 0:
-            return None
+            return False, False, [], None
         images, _ = render(candidate, workspace, frame)
-        scores = [similarity(a, b) for a, b in zip(reference, images)]
-        new_colors = [new_color_pixels(a, b) for a, b in zip(reference, images)]
-        if (
-            all(score >= MIN_VIEW_SIMILARITY for score in scores[:FAR_VIEWS])
-            and all(score >= MIN_CLOSE_UP_SIMILARITY for score in scores[FAR_VIEWS:])
-            and max(new_colors) <= MAX_NEW_COLOR_PIXELS[source.suffix]
-        ):
-            metrics = {
-                "ratio": RATIOS[middle],
-                "trianglesBefore": before,
-                "trianglesAfter": after,
-                "similarity": [round(score, 4) for score in scores],
-                "newColorPixels": new_colors,
-            }
-            best = (candidate, images, metrics)
-            high = middle - 1
-        else:
-            low = middle + 1
-    return best if best and best[0].stat().st_size < source.stat().st_size else None
+        scores = compare(similarity, reference, images)
+        similar = all(score >= MIN_VIEW_SIMILARITY for score in scores[:FAR_VIEWS]) and all(
+            score >= MIN_CLOSE_UP_SIMILARITY for score in scores[FAR_VIEWS:]
+        )
+        marks = compare(new_colors, reference, images)
+        counts = [int(marked.sum()) for marked in marks]
+        clean = max(counts) <= MAX_NEW_COLOR_PIXELS
+        metrics = {
+            "ratio": RATIOS[step],
+            "trianglesBefore": before,
+            "trianglesAfter": after,
+            "similarity": [round(score, 4) for score in scores],
+            "newColorPixels": counts,
+        }
+        return similar, clean, broken_spots(marks, frame, surface) if similar and not clean else [], (candidate, metrics)
+
+    # Similarity grows with the triangles, so halving finds its limit. What breaks there is then protected.
+    tried = {}
+
+    def is_similar(step: int) -> bool:
+        tried[step] = attempt(step, [])
+        return tried[step][0]
+
+    first = bisect_left(range(len(RATIOS)), True, key=is_similar)
+    spots = []
+    for step in range(first, len(RATIOS)):
+        for _ in range(REPAIRS):
+            similar, clean, broken, result = (step == first and tried.pop(step, None)) or attempt(step, spots)
+            if similar and clean:
+                return result if result[0].stat().st_size < source.stat().st_size else None
+            if not broken:
+                break
+            spots += broken
+    return None
 
 
 def lighten_textures(source: Path, reference, frame, workspace: Path):
@@ -377,7 +481,7 @@ def lighten_textures(source: Path, reference, frame, workspace: Path):
             if not retexture(source, candidate, attempt, workspace) or candidate.stat().st_size >= size:
                 break  # A higher quality is only heavier.
             images, _ = render(candidate, workspace, frame)
-            scores = [similarity(a, b) for a, b in zip(reference, images)]
+            scores = compare(similarity, reference, images)
             if all(score >= MIN_TEXTURE_SIMILARITY for score in scores[:FAR_VIEWS]) and all(
                 score >= MIN_CLOSE_UP_TEXTURE_SIMILARITY for score in scores[FAR_VIEWS:]
             ):
@@ -399,8 +503,9 @@ def lighten(source: Path, output: Path) -> dict:
         metrics = {"trianglesBefore": 0, "trianglesAfter": 0}
         geometry = lighten_geometry(source, images, frame, workspace)
         if geometry:
-            result, images, geometry_metrics = geometry
+            result, geometry_metrics = geometry
             metrics.update(geometry_metrics)
+            images, _ = render(result, workspace, frame)
         textures = None if source.suffix == ".glb" else lighten_textures(result, images, frame, workspace)
         if textures:
             result = textures[0]

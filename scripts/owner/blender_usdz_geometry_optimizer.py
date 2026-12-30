@@ -283,7 +283,8 @@ def optimize_meshes(
             if current <= target_triangles:
                 break
 
-    for obj in [item for item in bpy.context.scene.objects if item.type == "MESH"]:
+    # Only a decimated mesh needs new shading. The others keep the normals of the source.
+    for obj in [item for item in bpy.context.scene.objects if item.type == "MESH" and decimate_passes_applied]:
         bpy.context.view_layer.objects.active = obj
         obj.select_set(True)
         try:
