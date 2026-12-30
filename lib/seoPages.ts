@@ -340,7 +340,7 @@ export const SEO_PAGES: SeoPageData[] = [
     },
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
-      alt: "Plat signature presente avec une experience immersive Vistaire"
+      alt: "Plat signature à découvrir en 3D dans un menu Vistaire"
     },
     sections: [
       {
@@ -419,7 +419,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     service: {
       name: "Menu 3D/AR Vistaire",
-      serviceType: "Présentation 3D/AR sélective pour menus de restaurants",
+      serviceType: "Plats en 3D et en réalité augmentée pour menus de restaurants",
       description:
         "Plats en 3D et en réalité augmentée pour menus de restaurants, avec une fiche complète sur tous les téléphones."
     },
@@ -457,7 +457,7 @@ export const SEO_PAGES: SeoPageData[] = [
     },
     visualImage: {
       src: "/images/demo/dishes/tarte-citron-basilic-pourpre.png",
-      alt: "Dessert presente dans une carte digitale plutot qu'un menu PDF"
+      alt: "Dessert présenté dans un menu digital plutôt que dans un PDF"
     },
     sections: [
       {
@@ -829,7 +829,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     },
     visualImage: {
       src: "/images/demo/dishes/maison-elyse-n1.png",
-      alt: "Signature dish presented with an immersive Vistaire experience"
+      alt: "Signature dish to explore in 3D in a Vistaire menu"
     },
     sections: [
       {

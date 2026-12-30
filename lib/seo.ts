@@ -167,8 +167,8 @@ const SERVICE_OFFER_CATALOG: JsonLdObject = {
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        name: "3D/AR sélective pour plats signatures",
-        serviceType: "Présentation immersive sélective"
+        name: "Plats en 3D et en réalité augmentée",
+        serviceType: "Présentation de plats en 3D pour restaurants"
       }
     },
     {

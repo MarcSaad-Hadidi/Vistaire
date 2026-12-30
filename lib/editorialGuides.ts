@@ -96,7 +96,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       "Un menu digital de restaurant contient des catégories lisibles, une fiche par plat avec nom, description et prix, des photos fidèles, les allergènes déclarés et un accès par QR code. Il s’ouvre sans application et se met à jour sans réimpression.",
     cardTitle: "L’anatomie d’un menu digital de restaurant",
     cardDescription:
-      "Une méthode concrète pour hiérarchiser catégories, fiches plats, prix, visuels, allergènes et 3D sélective.",
+      "Une méthode concrète pour hiérarchiser catégories, fiches plats, prix, photos, allergènes et plats en 3D.",
     sections: [
       {
         id: "hierarchie",
@@ -220,7 +220,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       "A digital restaurant menu includes clear categories, a page for each dish with its name, description and price, faithful photos, declared allergens and QR code access. It opens without an app and changes without reprinting.",
     cardTitle: "The anatomy of a digital restaurant menu",
     cardDescription:
-      "A practical structure for categories, dish pages, prices, photography, allergen notes and selective 3D.",
+      "A practical structure for categories, dish pages, prices, photography, allergens and dishes in 3D.",
     sections: [
       {
         id: "hierarchy",
@@ -310,7 +310,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         "Allergen notes and badges use shared language and rules.",
         "The menu is readable one-handed without forced zooming.",
         "Essential content appears before heavier media.",
-        "3D is selective and every model has a matching photo.",
+        "Every dish in 3D also keeps its photo.",
         "Menu changes can be reviewed before they are published."
       ]
     },

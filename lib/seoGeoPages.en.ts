@@ -67,7 +67,7 @@ function faqEn(
     {
       question: "Does Vistaire load 3D or AR immediately?",
       answer:
-        "No. 3D and AR stay selective and open only after the guest actively opens a compatible dish page."
+        "No. They load only when a guest asks for them on a dish page."
     },
     {
       question: "Can the restaurant keep a printed menu?",
@@ -201,7 +201,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Digital menu without app download | Vistaire",
     metadataDescription:
-      "Vistaire creates a browser-based restaurant digital menu with no app install: QR access, dish pages, allergens and selective 3D/AR.",
+      "A restaurant digital menu without an app: one scan, and it opens in the browser with photos, prices, allergens and dishes in 3D.",
     h1: "Digital menu without an app. Scan, and it is open.",
     eyebrow: "No app download",
     directAnswer:
@@ -524,7 +524,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Digital dish pages for restaurants | Vistaire",
     metadataDescription:
-      "Create digital dish pages for restaurants with photos, short descriptions, prices, allergens, options and selective 3D/AR.",
+      "A digital dish page brings a dish's photo, description, price, allergens and 3D view together. Vistaire prepares it and photographs your dishes.",
     h1: "The digital dish page. One dish, one page, one craving.",
     eyebrow: "Dish pages",
     directAnswer:
@@ -1253,7 +1253,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Fine dining restaurant digital menu | Vistaire",
     metadataDescription:
-      "Vistaire creates fine dining digital menus with calm mobile design, dish pages, photos, prices, allergens and selective 3D/AR.",
+      "Digital menu for fine dining restaurants: each creation in few words, with a photo, allergens, languages and a few dishes in 3D.",
     h1: "Digital menu for fine dining. The right word, the right dish.",
     eyebrow: "Fine dining",
     directAnswer:
