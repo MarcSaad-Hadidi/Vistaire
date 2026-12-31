@@ -74,10 +74,10 @@
   {
     "path": "public/immersive-assets/dashboard/macbook.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "Original user-reviewed Vistaire immersive runtime; exact source bytes, no texture or mesh degradation.",
-    "maxBytes": 312960,
+    "reason": "Removed the embedded stock screen texture replaced by the dashboard at runtime. Original hinge animation, UVs and geometry retained.",
+    "maxBytes": 205144,
     "sha256": [
-      "173c283b3e225eb3d657a4ef597a9886c873fb6b3b64583196e19add7d0b6cf6"
+      "1f4212b3e7b206919a6306f5626a9c96618045be4a986c75c77f8f2739d30a9e"
     ]
   },
   {
@@ -209,10 +209,10 @@
   {
     "path": "public/immersive-assets/supports/Meshy_AI_Sauge_Noire_QR_Displa_1008220727_texture.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-reviewed Vistaire immersive runtime support; embedded 2048px textures resized to 1024px (webp q82) at the user's request for opening load; geometry bytes unchanged.",
-    "maxBytes": 235144,
+    "reason": "Re-encoded geometry with Draco. Original QR graphics, UVs, materials and triangle count retained.",
+    "maxBytes": 213460,
     "sha256": [
-      "888c7d5ffea0b75828f4f2279392dc565167191299f458faa77b01cfc3733f30"
+      "2bc1b7f5904d852c6820246d8f314782b099c37d44c4346d3fcec8a7ad8c0df0"
     ]
   },
   {
@@ -281,10 +281,10 @@
   {
     "path": "public/immersive-assets/restaurant/restaurant-visible-textures-512.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested opening optimization. Re-encoded 25 background textures from restaurant-visible-59412334.glb as WebP at the same dimensions (quality 74). Preserved the original Draco buffers and table materials.",
-    "maxBytes": 1148004,
+    "reason": "Re-encoded six background WebP textures at the original resolution. All 81821 triangles, table indices and foreground materials retained.",
+    "maxBytes": 1344608,
     "sha256": [
-      "77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae"
+      "87034914dde5e68c41707ae3dccd6eab31b9d4e38708cc7df773ac41783a3adb"
     ]
   },
   {
@@ -299,100 +299,100 @@
   {
     "path": "public/immersive-assets/dishes/lod/huitres-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 1306604,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 871204,
     "sha256": [
-      "629ffe291a928526ac7db26a6d9abcc893b34f3f6feb4da4a34ee906a1855ffd"
+      "89cef2659a88802b68c835e13146802a9929d34ebbaf1406f47ee48a81bda2e1"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/lod/burger-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 1378256,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 911524,
     "sha256": [
-      "08b2fbaae5dd9bbbb2ff3586670367457664417e18a9a71327d1029285eac2ee"
+      "d00364692da75d80001eb1682708bf8b079715477b86d74ff59ef67c916f83ec"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/lod/chocolat-fume-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 726020,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 574640,
     "sha256": [
-      "1d9e362d2a8403fb349214ecf0442f34937b5c908a977cb7f8cf7acd09695a0b"
+      "e4b3fc5da7ce6708cd9f8c42203029d5ff450300449f393d3e443e3ce6599ad4"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/lod/homard-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested mobile opening optimization. Scene-only lobster, 44610 triangles with Draco, checked against the previous 52058-triangle version from seven Blender views. AR sources unchanged.",
-    "maxBytes": 735732,
+    "reason": "Scene-only Meshopt model with 16-bit UV precision. Every original triangle, normal and embedded texture retained. AR unchanged.",
+    "maxBytes": 1024788,
     "sha256": [
-      "e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e"
+      "4dd827af238f2c91ce96b64515278860eda6b8ac711cccdd239c41a6d9aea845"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/lod/poutine-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 694172,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 457256,
     "sha256": [
-      "5a30d7a2b42b7cb453303d0038766ea113264b9ff0ff64042332b4ac1f7a76fd"
+      "221963de0b3115266022b2d817bf025fcc105d3c3ef910d2ef1e0eaaf4637af0"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/lod/sushi-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 930124,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 655112,
     "sha256": [
-      "34416f541614d4ac502e8eb7fdb0f38e09a466f24814e4273f38824a963869c9"
+      "7f60160dbf95d0f2c647367882cce619e84cc93ac58c150649dd28a981d26d0e"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/homard-scene-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested desktop opening optimization. Scene-only lobster, 93545 triangles with Draco, checked against the previous 202071-triangle version from seven Blender views. AR sources unchanged.",
-    "maxBytes": 805288,
+    "reason": "Scene-only Meshopt model with 16-bit UV precision. Every original triangle, normal and embedded texture retained. AR unchanged.",
+    "maxBytes": 2183112,
     "sha256": [
-      "77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16"
+      "b6fbba099c00f8a56d222bd6a8c5e3d195c0c5c669da2f95341aac3cfe4dafbc"
     ]
   },
   {
     "path": "public/immersive-assets/dishes/souffle-scene-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 1103392,
+    "reason": "Scene-only Draco encoding. Kept all triangles and original embedded WebP textures. AR unchanged.",
+    "maxBytes": 705536,
     "sha256": [
-      "277c0266479402d22156fe4bb8fd91c633143eb49e88433e5266bb6ca66b6fb6"
+      "0bd74f6f41b17a4359c6f2a1601b37d9c8aa47ce646aaa93a6d24d50dfbcca21"
     ]
   },
   {
     "path": "public/immersive-assets/supports/Meshy_AI_Wooden_QR_Menu_Stand_1008220658_texture-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested site-wide load optimization: scene copy of the stand by gltf-transform optimize (vertex quantization, meshopt, webp textures capped at 1024px, no simplification). The original stays as the source and rollback.",
-    "maxBytes": 367084,
+    "reason": "Re-encoded geometry with Draco. Original QR graphics, UVs, materials and triangle count retained.",
+    "maxBytes": 298424,
     "sha256": [
-      "c31d2287ff71065d9fa952094efd9be0e915590f6efb38a8a507302d3c703cd4"
+      "db7ce82e6b42755f1ef2dfc3336acedbe1e28ac7a8e7552aee4cf6a6b2dbdb8c"
     ]
   },
   {
     "path": "public/immersive-assets/supports/sauge-noire-carre-vistaire-corrige-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested site-wide load optimization: scene copy of the stand by gltf-transform optimize (vertex quantization, meshopt, webp textures capped at 1024px, no simplification). The original stays as the source and rollback.",
-    "maxBytes": 318312,
+    "reason": "Re-encoded geometry with Draco. Original QR graphics, UVs, materials and triangle count retained.",
+    "maxBytes": 312708,
     "sha256": [
-      "db2f5abaf655271a28212f5f13d1688717d644c38a1557d765e122e52f10900e"
+      "f6ff6c51c4ca33fc5a70e3ee7dcd87afba0b99ed411151912f766f29c7fdca59"
     ]
   },
   {
     "path": "public/immersive-assets/supports/sauge-noire-vistaire-corrige-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested site-wide load optimization: scene copy of the stand by gltf-transform optimize (vertex quantization, meshopt, webp textures capped at 1024px, no simplification). The original stays as the source and rollback.",
-    "maxBytes": 135776,
+    "reason": "Re-encoded geometry with Draco. Original QR graphics, UVs, materials and triangle count retained.",
+    "maxBytes": 124076,
     "sha256": [
-      "143165b2951a9d6894bdd8f4f9ee64acc93fbe63d63a6015a0b1f573b1a3265b"
+      "73e63c4d4dcaf3653271702b853a79a19d8451c526b01db9a5f38e1e9cb50c4a"
     ]
   }
 ]

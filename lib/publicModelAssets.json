@@ -84,11 +84,12 @@
       "kind": "dashboard",
       "visibility": "public",
       "format": "glb",
-      "bytes": 312960,
-      "sha256": "173c283b3e225eb3d657a4ef597a9886c873fb6b3b64583196e19add7d0b6cf6",
-      "version": "sha256-173c283b3e225eb3d657a4ef597a9886c873fb6b3b64583196e19add7d0b6cf6",
+      "bytes": 205144,
+      "sha256": "1f4212b3e7b206919a6306f5626a9c96618045be4a986c75c77f8f2739d30a9e",
+      "version": "sha256-1f4212b3e7b206919a6306f5626a9c96618045be4a986c75c77f8f2739d30a9e",
       "legacyUrl": "/immersive-assets/dashboard/macbook.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.burger.web",
@@ -173,42 +174,45 @@
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1306604,
-      "sha256": "629ffe291a928526ac7db26a6d9abcc893b34f3f6feb4da4a34ee906a1855ffd",
-      "version": "sha256-629ffe291a928526ac7db26a6d9abcc893b34f3f6feb4da4a34ee906a1855ffd",
+      "bytes": 871204,
+      "sha256": "89cef2659a88802b68c835e13146802a9929d34ebbaf1406f47ee48a81bda2e1",
+      "version": "sha256-89cef2659a88802b68c835e13146802a9929d34ebbaf1406f47ee48a81bda2e1",
       "legacyUrl": "/immersive-assets/dishes/lod/huitres-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.burger.scene-mobile",
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1378256,
-      "sha256": "08b2fbaae5dd9bbbb2ff3586670367457664417e18a9a71327d1029285eac2ee",
-      "version": "sha256-08b2fbaae5dd9bbbb2ff3586670367457664417e18a9a71327d1029285eac2ee",
+      "bytes": 911524,
+      "sha256": "d00364692da75d80001eb1682708bf8b079715477b86d74ff59ef67c916f83ec",
+      "version": "sha256-d00364692da75d80001eb1682708bf8b079715477b86d74ff59ef67c916f83ec",
       "legacyUrl": "/immersive-assets/dishes/lod/burger-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.chocolat-fume.scene-mobile",
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 726020,
-      "sha256": "1d9e362d2a8403fb349214ecf0442f34937b5c908a977cb7f8cf7acd09695a0b",
-      "version": "sha256-1d9e362d2a8403fb349214ecf0442f34937b5c908a977cb7f8cf7acd09695a0b",
+      "bytes": 574640,
+      "sha256": "e4b3fc5da7ce6708cd9f8c42203029d5ff450300449f393d3e443e3ce6599ad4",
+      "version": "sha256-e4b3fc5da7ce6708cd9f8c42203029d5ff450300449f393d3e443e3ce6599ad4",
       "legacyUrl": "/immersive-assets/dishes/lod/chocolat-fume-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.homard.scene-mobile",
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 735732,
-      "sha256": "e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e",
-      "version": "sha256-e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e",
+      "bytes": 1024788,
+      "sha256": "4dd827af238f2c91ce96b64515278860eda6b8ac711cccdd239c41a6d9aea845",
+      "version": "sha256-4dd827af238f2c91ce96b64515278860eda6b8ac711cccdd239c41a6d9aea845",
       "legacyUrl": "/immersive-assets/dishes/lod/homard-mobile-q.glb",
       "publicUrl": null,
       "versionLocalUrl": true
@@ -218,31 +222,33 @@
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 694172,
-      "sha256": "5a30d7a2b42b7cb453303d0038766ea113264b9ff0ff64042332b4ac1f7a76fd",
-      "version": "sha256-5a30d7a2b42b7cb453303d0038766ea113264b9ff0ff64042332b4ac1f7a76fd",
+      "bytes": 457256,
+      "sha256": "221963de0b3115266022b2d817bf025fcc105d3c3ef910d2ef1e0eaaf4637af0",
+      "version": "sha256-221963de0b3115266022b2d817bf025fcc105d3c3ef910d2ef1e0eaaf4637af0",
       "legacyUrl": "/immersive-assets/dishes/lod/poutine-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.sushi.scene-mobile",
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 930124,
-      "sha256": "34416f541614d4ac502e8eb7fdb0f38e09a466f24814e4273f38824a963869c9",
-      "version": "sha256-34416f541614d4ac502e8eb7fdb0f38e09a466f24814e4273f38824a963869c9",
+      "bytes": 655112,
+      "sha256": "7f60160dbf95d0f2c647367882cce619e84cc93ac58c150649dd28a981d26d0e",
+      "version": "sha256-7f60160dbf95d0f2c647367882cce619e84cc93ac58c150649dd28a981d26d0e",
       "legacyUrl": "/immersive-assets/dishes/lod/sushi-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.homard.scene",
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 805288,
-      "sha256": "77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16",
-      "version": "sha256-77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16",
+      "bytes": 2183112,
+      "sha256": "b6fbba099c00f8a56d222bd6a8c5e3d195c0c5c669da2f95341aac3cfe4dafbc",
+      "version": "sha256-b6fbba099c00f8a56d222bd6a8c5e3d195c0c5c669da2f95341aac3cfe4dafbc",
       "legacyUrl": "/immersive-assets/dishes/homard-scene-q.glb",
       "publicUrl": null,
       "versionLocalUrl": true
@@ -252,11 +258,12 @@
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1103392,
-      "sha256": "277c0266479402d22156fe4bb8fd91c633143eb49e88433e5266bb6ca66b6fb6",
-      "version": "sha256-277c0266479402d22156fe4bb8fd91c633143eb49e88433e5266bb6ca66b6fb6",
+      "bytes": 705536,
+      "sha256": "0bd74f6f41b17a4359c6f2a1601b37d9c8aa47ce646aaa93a6d24d50dfbcca21",
+      "version": "sha256-0bd74f6f41b17a4359c6f2a1601b37d9c8aa47ce646aaa93a6d24d50dfbcca21",
       "legacyUrl": "/immersive-assets/dishes/souffle-scene-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.homard.mobile",
@@ -360,9 +367,9 @@
       "kind": "restaurant",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1148004,
-      "sha256": "77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae",
-      "version": "sha256-77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae",
+      "bytes": 1344608,
+      "sha256": "87034914dde5e68c41707ae3dccd6eab31b9d4e38708cc7df773ac41783a3adb",
+      "version": "sha256-87034914dde5e68c41707ae3dccd6eab31b9d4e38708cc7df773ac41783a3adb",
       "legacyUrl": "/immersive-assets/restaurant/restaurant-visible-textures-512.glb",
       "publicUrl": null,
       "versionLocalUrl": true
@@ -372,11 +379,12 @@
       "kind": "supports",
       "visibility": "public",
       "format": "glb",
-      "bytes": 235144,
-      "sha256": "888c7d5ffea0b75828f4f2279392dc565167191299f458faa77b01cfc3733f30",
-      "version": "sha256-888c7d5ffea0b75828f4f2279392dc565167191299f458faa77b01cfc3733f30",
+      "bytes": 213460,
+      "sha256": "2bc1b7f5904d852c6820246d8f314782b099c37d44c4346d3fcec8a7ad8c0df0",
+      "version": "sha256-2bc1b7f5904d852c6820246d8f314782b099c37d44c4346d3fcec8a7ad8c0df0",
       "legacyUrl": "/immersive-assets/supports/Meshy_AI_Sauge_Noire_QR_Displa_1008220727_texture.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.support.sculpte",
@@ -394,11 +402,12 @@
       "kind": "supports",
       "visibility": "public",
       "format": "glb",
-      "bytes": 367084,
-      "sha256": "c31d2287ff71065d9fa952094efd9be0e915590f6efb38a8a507302d3c703cd4",
-      "version": "sha256-c31d2287ff71065d9fa952094efd9be0e915590f6efb38a8a507302d3c703cd4",
+      "bytes": 298424,
+      "sha256": "db7ce82e6b42755f1ef2dfc3336acedbe1e28ac7a8e7552aee4cf6a6b2dbdb8c",
+      "version": "sha256-db7ce82e6b42755f1ef2dfc3336acedbe1e28ac7a8e7552aee4cf6a6b2dbdb8c",
       "legacyUrl": "/immersive-assets/supports/Meshy_AI_Wooden_QR_Menu_Stand_1008220658_texture-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.support.carre",
@@ -416,11 +425,12 @@
       "kind": "supports",
       "visibility": "public",
       "format": "glb",
-      "bytes": 318312,
-      "sha256": "db2f5abaf655271a28212f5f13d1688717d644c38a1557d765e122e52f10900e",
-      "version": "sha256-db2f5abaf655271a28212f5f13d1688717d644c38a1557d765e122e52f10900e",
+      "bytes": 312708,
+      "sha256": "f6ff6c51c4ca33fc5a70e3ee7dcd87afba0b99ed411151912f766f29c7fdca59",
+      "version": "sha256-f6ff6c51c4ca33fc5a70e3ee7dcd87afba0b99ed411151912f766f29c7fdca59",
       "legacyUrl": "/immersive-assets/supports/sauge-noire-carre-vistaire-corrige-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.support.signature",
@@ -438,11 +448,12 @@
       "kind": "supports",
       "visibility": "public",
       "format": "glb",
-      "bytes": 135776,
-      "sha256": "143165b2951a9d6894bdd8f4f9ee64acc93fbe63d63a6015a0b1f573b1a3265b",
-      "version": "sha256-143165b2951a9d6894bdd8f4f9ee64acc93fbe63d63a6015a0b1f573b1a3265b",
+      "bytes": 124076,
+      "sha256": "73e63c4d4dcaf3653271702b853a79a19d8451c526b01db9a5f38e1e9cb50c4a",
+      "version": "sha256-73e63c4d4dcaf3653271702b853a79a19d8451c526b01db9a5f38e1e9cb50c4a",
       "legacyUrl": "/immersive-assets/supports/sauge-noire-vistaire-corrige-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "demo.bar-de-ligne.mobile",

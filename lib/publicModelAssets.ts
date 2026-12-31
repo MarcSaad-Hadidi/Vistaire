@@ -9,7 +9,7 @@ export type PublicModelAsset = {
   sha256: string;
   version: string;
   legacyUrl?: string;
-  /** Revalidate a revised GLB served at an immutable local path. */
+  /** Version a revised GLB served at an immutable local path. */
   versionLocalUrl?: boolean;
   /** Set only after full-byte, HTTP and required-origin browser CORS verification. */
   publicUrl: string | null;

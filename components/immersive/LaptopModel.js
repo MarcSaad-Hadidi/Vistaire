@@ -41,7 +41,7 @@ function disposeResources(object) {
 
 /**
  * User-provided MacBook Pro, with its original authored hinge animation.
- * The original GLB, all geometries, UVs and other materials remain unchanged.
+ * Only the stock screen image is omitted. Geometry, UVs and other materials are unchanged.
  * The screen shows a captured public Vistaire demonstration, not live data.
  * Root width: 3.12; closed base at y=0. framingBounds is local and stable.
  * load() starts the original model and dashboard once, when the scene needs them.

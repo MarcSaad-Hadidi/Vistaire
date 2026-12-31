@@ -51,12 +51,17 @@ test("public model manifest pins all authorized candidates to their exact source
 });
 
 test("resolver and legacy redirects use only exact reviewed public references", () => {
-  const openingRevisions = new Set([
+  const sceneRevisions = new Set([
     "immersive.phone", "immersive.restaurant.visible.textures-512",
     "immersive.dish.homard.scene", "immersive.dish.homard.scene-mobile",
+    "immersive.dish.souffle.scene", "immersive.dish.huitres.scene-mobile",
+    "immersive.dish.sushi.scene-mobile", "immersive.dish.chocolat-fume.scene-mobile",
+    "immersive.dish.poutine.scene-mobile", "immersive.dish.burger.scene-mobile",
+    "immersive.support.acrylique", "immersive.support.sculpte.scene",
+    "immersive.support.carre.scene", "immersive.support.signature.scene", "immersive.laptop",
   ]);
   for (const asset of PUBLIC_MODEL_ASSETS) {
-    const expected = asset.publicUrl || (openingRevisions.has(asset.id)
+    const expected = asset.publicUrl || (sceneRevisions.has(asset.id)
       ? `${asset.legacyUrl}?v=${asset.sha256.slice(0, 12)}`
       : asset.legacyUrl);
     assert.equal(resolvePublicModelUrl(asset.id), expected);
