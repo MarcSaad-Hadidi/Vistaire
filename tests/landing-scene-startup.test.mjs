@@ -72,6 +72,11 @@ test("limited connections can read the poster without fetching models or waiting
     assert.equal(s.fetched, 0);
     const hold = holdScope();
     hold.scope.navigator = { connection };
+    hold.scope.window = hold.scope;
+    vm.runInContext(vm.runInContext("EARLY_SCROLL_HOLD", hold.scope), hold.scope);
+    assert.equal(hold.listeners.has("touchmove"), false, "native panning also works before hydration");
+    hold.listeners.get("touchstart").callback();
+    assert.equal(hold.scope.__vistaireIntent, true);
     hold.render(true);
     assert.equal(hold.listeners.has("wheel"), false);
     s.listeners.get("wheel").callback({ type: "wheel" });

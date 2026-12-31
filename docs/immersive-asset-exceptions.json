@@ -191,10 +191,10 @@
   {
     "path": "public/immersive-assets/phone/iphone_16_-_free.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-reviewed Vistaire immersive runtime phone; meshopt-compressed (gltf-transform meshopt, quantized) from the original 2456120-byte source for opening load time.",
-    "maxBytes": 683776,
+    "reason": "User-requested opening optimization. Blender verified 41 untextured phone meshes. Removed unused UVs before meshopt encoding, preserving positions, normals, triangles and the runtime screen.",
+    "maxBytes": 359812,
     "sha256": [
-      "0e8bccab5fc5501a7e6fe15a54dfe2fdc03a65ff49ecca8f0a545d793a82d6ee"
+      "fc458de94214945fd0c23e34a42270b5420aecb5e46a16a4ee47aed935dabb8f"
     ]
   },
   {
@@ -281,10 +281,10 @@
   {
     "path": "public/immersive-assets/restaurant/restaurant-visible-textures-512.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested opening load reduction: restaurant-visible-59412334.glb with only embedded textures above 512px resized to 512px (webp q82); geometry and Draco bytes unchanged. The original stays for the pinned crop experiments.",
-    "maxBytes": 1472060,
+    "reason": "User-requested opening optimization. Re-encoded 25 background textures from restaurant-visible-59412334.glb as WebP at the same dimensions (quality 74). Preserved the original Draco buffers and table materials.",
+    "maxBytes": 1148004,
     "sha256": [
-      "0c055697524472dd1b0fcbbe44a8fd6b481cfaf390d9b355a1c26df6c1d5a765"
+      "77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae"
     ]
   },
   {
@@ -326,10 +326,10 @@
   {
     "path": "public/immersive-assets/dishes/lod/homard-mobile-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 1145892,
+    "reason": "User-requested mobile opening optimization. Scene-only lobster, 44610 triangles with Draco, checked against the previous 52058-triangle version from seven Blender views. AR sources unchanged.",
+    "maxBytes": 735732,
     "sha256": [
-      "f7911757778f9a4630e718e2eb346f7ba57d33cd46c1c97364581ca2b1079d7c"
+      "e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e"
     ]
   },
   {
@@ -353,10 +353,10 @@
   {
     "path": "public/immersive-assets/dishes/homard-scene-q.glb",
     "owner": "MarcSaad-Hadidi",
-    "reason": "User-requested scene load optimization: scene-only copy of the previous runtime by gltf-transform optimize (weld, simplify ratio 0.5 error 0.0008, vertex quantization, meshopt, webp textures capped at 1024px). The previous file stays for AR, framing hulls and rollback.",
-    "maxBytes": 2478220,
+    "reason": "User-requested desktop opening optimization. Scene-only lobster, 93545 triangles with Draco, checked against the previous 202071-triangle version from seven Blender views. AR sources unchanged.",
+    "maxBytes": 805288,
     "sha256": [
-      "a7af0058752095a403c0caf856ab4aa2024e62733de0bee24f6669fe255118dc"
+      "77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16"
     ]
   },
   {

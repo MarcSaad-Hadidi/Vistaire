@@ -554,7 +554,7 @@ renderedTest.describe('optional scene framing diagnostics (Chromium software Web
       };
       window.cancelAnimationFrame = id => { pending.delete(id); nativeCancel(id); };
     });
-    const phonePattern = '**/immersive-assets/phone/iphone_16_-_free.glb';
+    const phonePattern = /\/immersive-assets\/phone\/iphone_16_-_free\.glb(?:\?v=[a-f0-9]{12})?$/;
     let releasePhone!: () => void;
     const phoneReleased = new Promise<void>(resolve => { releasePhone = resolve; });
     let phoneRequestHeld = false;

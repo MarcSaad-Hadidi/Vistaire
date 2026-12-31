@@ -168,7 +168,7 @@ export const dishes = [
 /** The model a dish shows in the restaurant scene (Scene and page preloads share it). */
 export function dishSceneModelUrl(name, mobile) {
   if (name === "homard")
-    // Scene-only quantized meshopt copies; the AR files stay unchanged.
+    // Scene-only Draco copies. AR uses the original models.
     return resolvePublicModelUrl(mobile ? "immersive.dish.homard.scene-mobile" : "immersive.dish.homard.scene");
   if (["huitres", "sushi", "chocolat-fume", "poutine", "burger"].includes(name))
     return resolvePublicModelUrl(`immersive.dish.${name}.scene-mobile`);

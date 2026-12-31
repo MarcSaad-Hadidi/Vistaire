@@ -34,10 +34,10 @@ const HELD_INPUTS = ["wheel", "touchmove", "keydown", "pointerdown", "pointerup"
 // One listener from the HTML parse to the ready scene: hydration adopts the
 // inline one, so releasing it removes both.
 const heldListener = () => (globalThis.__vistaireHoldInput ??= holdInput);
-// Rendered inline by pages with a scene: scrolling waits before hydration too.
-export const EARLY_SCROLL_HOLD = `window.__vistaireHoldInput=${holdInput};` +
+// Use the same connection policy while the browser is still loading React.
+export const EARLY_SCROLL_HOLD = `if (!(${hasLimitedConnection})()) {window.__vistaireHoldInput=${holdInput};` +
   `${JSON.stringify(HELD_INPUTS)}.forEach(t=>addEventListener(t,__vistaireHoldInput,{passive:false}));` +
-  `window.__vistaireHoldTimer=setTimeout(()=>${JSON.stringify(HELD_INPUTS)}.forEach(t=>removeEventListener(t,__vistaireHoldInput)),20000);` +
+  `window.__vistaireHoldTimer=setTimeout(()=>${JSON.stringify(HELD_INPUTS)}.forEach(t=>removeEventListener(t,__vistaireHoldInput)),20000);}` +
   // A tap before hydration is an intent too; the scene then starts at mount.
   `["pointerdown","touchstart"].forEach(t=>addEventListener(t,()=>{window.__vistaireIntent=true},{passive:true,once:true}))`;
 
@@ -82,20 +82,18 @@ export function prepareEnvironmentShaders(renderer, pmrem, environment, camera, 
   return programsReady(renderer, stopped);
 }
 
-// The poster is presented first; the models then download (network only) and
-// the scene's main-thread setup waits for a visitor input or a quiet spell, so
-// it never lands in the page's first seconds. Scrolling waits at the opening
-// meanwhile (useScrollHold).
+// The poster paints first. On ordinary links the models download and the
+// scene starts on input or at an idle opportunity after the page's delay.
 // A frame callback is not enough: WebGL work can delay presenting that frame.
 const INPUTS = ["pointerdown", "touchstart", "wheel", "keydown", "scroll"];
-// Lab traces end ~2.5 s after the first paint on a quiet page; 4 s keeps a margin.
+// Give content pages time for reading before setting up WebGL.
 const QUIET_SPELL_MS = 4000;
 function hasLimitedConnection() {
   const connection = globalThis.navigator?.connection;
   return connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
 }
 
-export function useDeferredScene(prefetch) {
+export function useDeferredScene(prefetch, delayMs = QUIET_SPELL_MS) {
   const [started, setStarted] = useState(false);
   useEffect(() => {
     let idle;
@@ -124,7 +122,7 @@ export function useDeferredScene(prefetch) {
       timer = setTimeout(() => {
         if (typeof requestIdleCallback === "function") idle = requestIdleCallback(start, { timeout: 2000 });
         else start();
-      }, QUIET_SPELL_MS);
+      }, delayMs);
     };
     const schedule = () => {
       if (!globalThis.PerformanceObserver?.supportedEntryTypes?.includes("paint")) return afterPaint();

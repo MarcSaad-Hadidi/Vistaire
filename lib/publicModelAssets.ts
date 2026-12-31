@@ -9,6 +9,8 @@ export type PublicModelAsset = {
   sha256: string;
   version: string;
   legacyUrl?: string;
+  /** Revalidate a revised GLB served at an immutable local path. */
+  versionLocalUrl?: boolean;
   /** Set only after full-byte, HTTP and required-origin browser CORS verification. */
   publicUrl: string | null;
   variants?: { mobile?: string; ios?: string };
@@ -16,11 +18,18 @@ export type PublicModelAsset = {
 
 export const PUBLIC_MODEL_ASSETS = manifest.assets as readonly PublicModelAsset[];
 
+function modelUrl(asset: PublicModelAsset) {
+  if (asset.publicUrl) return asset.publicUrl;
+  if (asset.versionLocalUrl && asset.legacyUrl) return `${asset.legacyUrl}?v=${asset.sha256.slice(0, 12)}`;
+  return asset.legacyUrl;
+}
+
 const assetsByReference = new Map<string, PublicModelAsset>();
 for (const asset of PUBLIC_MODEL_ASSETS) {
   assetsByReference.set(asset.id, asset);
   if (asset.legacyUrl) assetsByReference.set(asset.legacyUrl, asset);
-  if (asset.publicUrl) assetsByReference.set(asset.publicUrl, asset);
+  const url = modelUrl(asset);
+  if (url) assetsByReference.set(url, asset);
 }
 
 export function getPublicModelAsset(reference: string): PublicModelAsset | undefined {
@@ -30,7 +39,7 @@ export function getPublicModelAsset(reference: string): PublicModelAsset | undef
 /** Only inventoried public files are resolved; private and signed routes pass through. */
 export function resolvePublicModelUrl(reference: string): string {
   const asset = getPublicModelAsset(reference);
-  return asset ? asset.publicUrl || asset.legacyUrl || reference : reference;
+  return asset ? modelUrl(asset) ?? reference : reference;
 }
 
 export function isPublicModelCdnUrl(url: string): boolean {

@@ -1337,6 +1337,47 @@ renderedTouchTest('Chromium trusted touch: pricing edges own one trip and offer 
   }
 });
 
+const limitedTouch = test.extend({ hasTouch: true, isMobile: true });
+limitedTouch("Chromium trusted touch: limited connections can swipe before the 3D is ready @critical", async ({ page, context }) => {
+  limitedTouch.setTimeout(180_000);
+  const session = await context.newCDPSession(page);
+  await page.addInitScript(() => {
+    const value = location.pathname === "/"
+      ? { effectiveType: "3g", saveData: false }
+      : { effectiveType: "4g", saveData: true };
+    Object.defineProperty(navigator, "connection", { value });
+  });
+  for (const [path, width] of [["/", 390], ["/guides/anatomie-menu-digital-restaurant", 430]] as const) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 932 });
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    let requests = 0;
+    await page.route(/\.glb(?:\?|$)/, async route => {
+      requests++;
+      await pending;
+      await route.continue();
+    });
+    try {
+      await page.goto(path, { waitUntil: "load" });
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue("--vistaire-journey-vh") !== "");
+      expect(requests).toBe(0);
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 175, y: 460 }] });
+      for (const y of [400, 340, 280, 220, 160]) {
+        await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 175, y }] });
+      }
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await expect.poll(() => requests).toBeGreaterThan(0);
+      await expect.poll(() => page.evaluate(() => scrollY), { message: path }).toBeGreaterThan(0);
+    } finally {
+      release();
+      await page.unrouteAll({ behavior: "wait" });
+    }
+    await waitForScene(page);
+    await expect(page.locator("main")).toHaveClass(/cinematic-touch-lock/);
+  }
+  await session.detach();
+});
+
 test("an early scroll waits at the opening until the 3D is ready @critical", async ({ page }) => {
   test.setTimeout(240_000);
   for (const [route, width] of [["/", 390], ["/menu-digital-restaurant", 430]] as const) {

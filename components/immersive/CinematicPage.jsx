@@ -64,6 +64,7 @@ export function CinematicPage({ chapters, scene = {}, children, footer, mainProp
   const sectionRefs = useRef([]);
   const naturalRef = useRef(null);
   const mainRef = useRef(null);
+  const assistRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [presentationErrors, setPresentationErrors] = useState({});
@@ -259,6 +260,7 @@ export function CinematicPage({ chapters, scene = {}, children, footer, mainProp
       // Content pages join short scenes: every trip uses the fast landing pace.
       fastTrips: true,
     });
+    assistRef.current = assist;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const motion = () => { state.reducedMotion = reduced.matches; };
     motion();
@@ -271,12 +273,18 @@ export function CinematicPage({ chapters, scene = {}, children, footer, mainProp
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);
+      assistRef.current = null;
       assist.dispose();
       observer.disconnect();
       removeEventListener("scroll", queue);
       reduced.removeEventListener("change", motion);
     };
   }, [chapters, objects.collection]);
+
+  useEffect(() => {
+    // Without the loading hold, native panning owns touch until the scene can.
+    assistRef.current?.setTouchSuppressed(!ready && !sceneLoading);
+  }, [chapters, objects.collection, ready, sceneLoading]);
 
   return (
     <div data-immersive-vistaire className={`cinematic-page${ready ? " is-ready" : ""}`}>

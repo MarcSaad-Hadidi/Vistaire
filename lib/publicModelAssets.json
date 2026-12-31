@@ -206,11 +206,12 @@
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1145892,
-      "sha256": "f7911757778f9a4630e718e2eb346f7ba57d33cd46c1c97364581ca2b1079d7c",
-      "version": "sha256-f7911757778f9a4630e718e2eb346f7ba57d33cd46c1c97364581ca2b1079d7c",
+      "bytes": 735732,
+      "sha256": "e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e",
+      "version": "sha256-e811253b00c9637f9ee6c173e4b69c6251b8819bcfb30aa8e9babeafbacb034e",
       "legacyUrl": "/immersive-assets/dishes/lod/homard-mobile-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.poutine.scene-mobile",
@@ -239,11 +240,12 @@
       "kind": "dishes",
       "visibility": "public",
       "format": "glb",
-      "bytes": 2478220,
-      "sha256": "a7af0058752095a403c0caf856ab4aa2024e62733de0bee24f6669fe255118dc",
-      "version": "sha256-a7af0058752095a403c0caf856ab4aa2024e62733de0bee24f6669fe255118dc",
+      "bytes": 805288,
+      "sha256": "77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16",
+      "version": "sha256-77bc98c4dd70296b4d8cc38bcd4d8ce4a483c5a490005798f4681be75b8d1f16",
       "legacyUrl": "/immersive-assets/dishes/homard-scene-q.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.dish.souffle.scene",
@@ -324,11 +326,12 @@
       "kind": "phone",
       "visibility": "public",
       "format": "glb",
-      "bytes": 683776,
-      "sha256": "0e8bccab5fc5501a7e6fe15a54dfe2fdc03a65ff49ecca8f0a545d793a82d6ee",
-      "version": "sha256-0e8bccab5fc5501a7e6fe15a54dfe2fdc03a65ff49ecca8f0a545d793a82d6ee",
+      "bytes": 359812,
+      "sha256": "fc458de94214945fd0c23e34a42270b5420aecb5e46a16a4ee47aed935dabb8f",
+      "version": "sha256-fc458de94214945fd0c23e34a42270b5420aecb5e46a16a4ee47aed935dabb8f",
       "legacyUrl": "/immersive-assets/phone/iphone_16_-_free.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.restaurant",
@@ -357,11 +360,12 @@
       "kind": "restaurant",
       "visibility": "public",
       "format": "glb",
-      "bytes": 1472060,
-      "sha256": "0c055697524472dd1b0fcbbe44a8fd6b481cfaf390d9b355a1c26df6c1d5a765",
-      "version": "sha256-0c055697524472dd1b0fcbbe44a8fd6b481cfaf390d9b355a1c26df6c1d5a765",
+      "bytes": 1148004,
+      "sha256": "77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae",
+      "version": "sha256-77482df373b0cae1337a4cbe3f7c88fb0dd07381af7d9d5a0a882e52a8adccae",
       "legacyUrl": "/immersive-assets/restaurant/restaurant-visible-textures-512.glb",
-      "publicUrl": null
+      "publicUrl": null,
+      "versionLocalUrl": true
     },
     {
       "id": "immersive.support.acrylique",

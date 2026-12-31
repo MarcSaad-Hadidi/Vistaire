@@ -324,7 +324,8 @@ export function App({ locale = "fr" }) {
   preload("/immersive-assets/fonts/biolinum.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // The opening is first painted as a still of its own 3D frame (the poster in
   // .world); the scene crossfades over it once ready (useDeferredScene).
-  const sceneStarted = useDeferredScene(prefetchOpening);
+  // The opening is the main attraction here. Use the first idle slot after paint.
+  const sceneStarted = useDeferredScene(prefetchOpening, 0);
   return (
     <LandingLocaleProvider locale={locale}>
       <LandingContent sceneStarted={sceneStarted} />
@@ -952,8 +953,8 @@ function LandingContent({ sceneStarted }) {
       retryModel,
     });
     if (menu || modal || arStatus !== "idle" || !ready || gpuError) stateRef.current.cancelEntryAssist?.("blocked-ui-state");
-    stateRef.current.setEntryTouchSuppressed?.(Boolean(menu || modal || arStatus !== "idle"));
-    stateRef.current.syncEntryTouchLock?.();
+    // Native swipes must remain possible whenever the hold releases before WebGL.
+    stateRef.current.setEntryTouchSuppressed?.(Boolean(menu || modal || arStatus !== "idle" || (!ready && !holdingScroll)));
     stateRef.current.invalidateScene?.();
   }, [
     collection,
@@ -968,6 +969,7 @@ function LandingContent({ sceneStarted }) {
     menu,
     arStatus,
     ready,
+    holdingScroll,
     gpuError,
     retryModel,
   ]);
