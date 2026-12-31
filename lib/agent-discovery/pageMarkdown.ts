@@ -1,6 +1,7 @@
-// Markdown twins of the structured public pages, served to agents that ask for
-// text/markdown and concatenated in /llms-full.txt. Built from the same content
-// modules as the HTML pages, so the two can never drift apart.
+// Public page summaries and structured content for text/markdown and /llms-full.txt.
+import { buildHomepageMarkdown } from "./index.ts";
+import { ABOUT_PAGE, CONTACT_PAGE } from "../studioPages.ts";
+import { SUPPORTED_LOCALES, type Locale } from "../i18n.ts";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_LOCATION_LABEL, SITE_NAME, absoluteUrl } from "../seo.ts";
 import { SEO_PAGES, SEO_PAGES_EN, type SeoPageData } from "../seoPages.ts";
 import { SEO_GEO_PAGES, SEO_GEO_PAGES_EN, type SeoGeoPageData } from "../seoGeoPages.ts";
@@ -178,7 +179,50 @@ function developersMarkdown(page: DevelopersPageContent) {
   ];
 }
 
+function studioEntries(locale: Locale): Entry[] {
+  const en = locale === "en";
+  const about = ABOUT_PAGE[locale];
+  const contact = CONTACT_PAGE[locale];
+  const booking = en ? "/en/book-a-call" : "/prendre-rendez-vous";
+  const demo = en ? "/en/vistaire-menu" : "/demo";
+  const entry = (path: string, lines: string[]): Entry => ({ path, build: () => [...lines, ...footer(path)] });
+  const faq = (items: readonly { question: string; answer: string }[]) =>
+    ["## FAQ", ...items.flatMap(({ question, answer }) => ["", `### ${question}`, "", answer])];
+
+  return [
+    entry(en ? "/en" : "/", [buildHomepageMarkdown(locale)]),
+    entry(en ? "/en/about" : "/a-propos", [
+      `# ${about.badge}`, "", about.proposition, "", about.intro, "", about.visionB, "",
+      ...list(about.values.map(({ title, body }) => `**${title}** ${body}`)), "",
+      ...faq(about.faq), "", link(demo, about.explore),
+    ]),
+    entry(en ? "/en/contact" : "/contact", [
+      `# ${contact.contactTitle}`, "", contact.contactBody, "", contact.bodyB, "", contact.bodyC, "",
+      ...faq(contact.faq), "", link(booking, contact.appointment),
+    ]),
+    entry(demo, [
+      en ? "# Three Vistaire restaurant menus" : "# Trois menus de démonstration Vistaire", "",
+      en ? "Explore Maison Élyse, Trouvable and Sauge Noire. Open a dish to see its photo, price and details. Selected dishes also offer 3D and AR on compatible devices."
+        : "Découvrez Maison Élyse, Trouvable et Sauge Noire. Ouvrez une fiche pour voir la photo, le prix et les détails du plat. Certains plats se découvrent aussi en 3D et en réalité augmentée sur appareil compatible.",
+      "", link(demo, about.explore),
+    ]),
+    entry(booking, [
+      en ? "# Book a call with Vistaire" : "# Prendre rendez-vous avec Vistaire", "",
+      en ? "Bring your current menu. We’ll review dishes to photograph or show in 3D, languages, allergens and table stands, then discuss pricing and timing."
+        : "Apportez votre carte actuelle. Nous regarderons ensemble les plats à photographier ou à montrer en 3D, les langues, les allergènes et les supports de table, puis le tarif et le calendrier.",
+      "", link(booking, contact.appointment),
+    ]),
+    entry(en ? "/en/restaurant-preview" : "/apercu-restaurateur", [
+      en ? "# Vistaire Studio for restaurants" : "# Le Studio Vistaire pour les restaurateurs", "",
+      en ? "The video walkthrough shows charts, dishes, planning and exports using fictional data."
+        : "La vidéo présente les statistiques, les plats, le planning et les exports du Studio à partir de données fictives.",
+      "", link(booking, contact.appointment),
+    ]),
+  ];
+}
+
 const ENTRIES: Entry[] = [
+  ...SUPPORTED_LOCALES.flatMap(studioEntries),
   ...Object.values(DEVELOPERS_PAGE).map((page) => ({ path: page.path, build: () => developersMarkdown(page) })),
   ...[PRICING_PAGE, PRICING_PAGE_EN].map((page) => ({ path: page.path, build: () => pricingMarkdown(page) })),
   ...[...SEO_PAGES, ...SEO_PAGES_EN].map((page) => ({ path: page.path, build: () => pillarMarkdown(page) })),
@@ -222,9 +266,9 @@ export function buildNotFoundMarkdown(pathname: string): string {
 /** Every structured page, once, for agents that read the whole site in one request. */
 export function buildLlmsFullText(): string {
   return [
-    `# ${SITE_NAME} : contenu complet`,
+    `# ${SITE_NAME} · Pages publiques FR / EN`,
     "",
-    `> Version texte intégrale des pages publiques de ${SITE_NAME}, menu digital et QR code pour restaurants (${CONTACT_LOCATION_LABEL}).`,
+    `> Résumés, tarifs, guides et FAQ de ${SITE_NAME}, menu digital et QR code pour restaurants (${CONTACT_LOCATION_LABEL}).`,
     "",
     ...[...BY_PATH.keys()].flatMap((path) => [buildPageMarkdown(path) ?? "", ""]),
   ].join("\n");

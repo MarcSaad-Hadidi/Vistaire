@@ -14,6 +14,7 @@ import {
   type EditorialGuideSection,
 } from "@/lib/editorialGuides";
 import { buildPageAlternates, LOCALE_OPEN_GRAPH } from "@/lib/i18n";
+import { getSeoMarketingImage } from "@/lib/seoMarketingImages";
 import {
   absoluteUrl,
   buildArticleJsonLd,
@@ -217,7 +218,13 @@ export function VistaireEditorialGuide({ guide }: { guide: EditorialGuide }) {
       <PreviewNav currentPath={guide.path} locale={guide.locale} routeMode="production" />
       <JsonLd data={[
         buildWebPageJsonLd({ path: guide.path, name: guide.h1, description: guide.metadataDescription, locale: guide.locale }),
-        buildArticleJsonLd({ path: guide.path, headline: guide.h1, description: guide.metadataDescription, locale: guide.locale, image: guideSocial(guide).twitter[0] }),
+        buildArticleJsonLd({
+          path: guide.path,
+          headline: guide.h1,
+          description: guide.metadataDescription,
+          locale: guide.locale,
+          image: getSeoMarketingImage(presentation.heroImageSlot, guide.locale).src,
+        }),
         buildBreadcrumbJsonLd([{ name: isEnglish ? "Home" : "Accueil", path: homePath }, { name: guide.h1, path: guide.path }]),
       ]} />
       <CinematicPage chapters={chapters} scene={scene} footer={<CinematicFooter locale={guide.locale} id={`guide-${variant}`} />} mainProps={{ "data-seo-experience": `guide-${variant}`, "data-guide-variant": variant }}>

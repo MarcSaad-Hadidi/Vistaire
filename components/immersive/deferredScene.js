@@ -90,6 +90,11 @@ export function prepareEnvironmentShaders(renderer, pmrem, environment, camera, 
 const INPUTS = ["pointerdown", "touchstart", "wheel", "keydown", "scroll"];
 // Lab traces end ~2.5 s after the first paint on a quiet page; 4 s keeps a margin.
 const QUIET_SPELL_MS = 4000;
+function hasLimitedConnection() {
+  const connection = globalThis.navigator?.connection;
+  return connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
+}
+
 export function useDeferredScene(prefetch) {
   const [started, setStarted] = useState(false);
   useEffect(() => {
@@ -133,6 +138,8 @@ export function useDeferredScene(prefetch) {
     if (scrollY > 0 || globalThis.__vistaireIntent) start();
     else {
       INPUTS.forEach(name => addEventListener(name, start, { passive: true }));
+      // On metered or slow links keep the poster until the visitor interacts.
+      if (hasLimitedConnection()) return stop;
       if (document.readyState === "complete") schedule();
       else addEventListener("load", schedule, { once: true });
     }
@@ -150,7 +157,7 @@ export function useDeferredScene(prefetch) {
 // the loading cue).
 export function useScrollHold(active) {
   const [timedOut, setTimedOut] = useState(false);
-  const holding = active && !timedOut;
+  const holding = active && !timedOut && !hasLimitedConnection();
   useEffect(() => {
     // The page's own timer replaces the inline one, which could otherwise
     // release a later page's hold after a client-side navigation.

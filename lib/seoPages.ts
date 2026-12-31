@@ -71,7 +71,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/menu-digital-restaurant",
     metadataTitle: "Menu digital et numérique pour restaurant | Vistaire",
     metadataDescription:
-      "Menu digital pour restaurant : une carte numérique et interactive avec photos prises sur place, prix, allergènes, langues et plats en 3D. Conçu à Montréal.",
+      "Découvrez un menu digital de restaurant sur votre téléphone. Le QR code ouvre les photos, les prix et les allergènes de chaque plat, sans application.",
     cardDescription:
       "Une carte numérique avec photos, prix, allergènes et plats en 3D, à ouvrir sur le téléphone.",
     relatedDescription:
@@ -320,7 +320,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/menu-3d-ar-restaurant",
     metadataTitle: "Menu 3D pour restaurant et réalité augmentée | Vistaire",
     metadataDescription:
-      "Menu 3D pour restaurant : le client tourne autour du plat et le voit en réalité augmentée sur téléphone compatible. Jusqu'à 5 plats en 3D compris.",
+      "Menu 3D pour restaurant avec jusqu’à 5 plats inclus. Dès 1 500 $ CAD de mise en place, puis 200 $ CAD par mois avant taxes. Réalité augmentée sur mobile compatible.",
     cardDescription:
       "Quand la 3D aide à choisir un plat, quand une photo suffit, et comment elle s'ouvre à table.",
     relatedDescription:
@@ -330,8 +330,8 @@ export const SEO_PAGES: SeoPageData[] = [
     linkTitle: "3D utile vs gadget : quand l'activer",
     h1: "Menu 3D pour restaurant. Le plat, sous tous les angles.",
     answer: [
-      "Un menu 3D pour restaurant permet au client de tourner autour d'un plat sur son téléphone avant de le commander. Sur un appareil compatible, la réalité augmentée pose ce plat devant lui, sur sa propre table. Avec Vistaire, tout s'ouvre dans le navigateur, sans application, à partir du QR code.",
-      "Jusqu'à cinq plats en 3D sont compris dans chaque collection. Les autres gardent leur photo, leur prix et leurs informations. Les modèles peuvent se télécharger en arrière-plan pendant la lecture de la carte. Le client choisit quand ouvrir la vue 3D."
+      "Le client scanne le QR code et fait tourner le plat en 3D. Sur un téléphone compatible, il le voit aussi sur sa table en réalité augmentée. La photo reste accessible. Vistaire inclut jusqu’à cinq plats en 3D par collection, dès 1 500 $ CAD de mise en place puis 200 $ CAD par mois avant taxes.",
+      "La carte s’ouvre dans le navigateur, sans application. Les modèles peuvent se télécharger en arrière-plan pendant la lecture. Le client choisit quand ouvrir la vue 3D."
     ],
     takeaway: {
       heading: "À retenir",
@@ -437,7 +437,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/menu-pdf-vs-menu-digital",
     metadataTitle: "Menu PDF vs menu digital restaurant | Vistaire",
     metadataDescription:
-      "Menu PDF ou menu digital pour restaurant ? Comparez la lecture sur téléphone, les photos, les allergènes, les mises à jour et le coût réel.",
+      "Un QR code peut ouvrir un PDF ou un menu digital. Comparez la lecture à table, les changements de prix et le coût des deux options pour votre restaurant.",
     cardDescription:
       "Zoom, page fixe, fichier à refaire : ce qui change quand la carte est faite pour le téléphone.",
     relatedDescription:
@@ -558,7 +558,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     path: "/en/digital-restaurant-menu",
     metadataTitle: "Digital Menu for Restaurants | Vistaire",
     metadataDescription:
-      "A digital menu for restaurants with photos taken on site, prices, allergens, several languages and dishes in 3D. Opens on any phone. Made in Montreal.",
+      "Try a digital restaurant menu on your phone. Scan the QR code to see dish photos, prices and allergens in your language, with no app to install.",
     cardDescription:
       "An online menu with photos, prices, allergens and 3D dishes, opened on the guest's phone.",
     relatedDescription:
@@ -809,7 +809,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     path: "/en/3d-ar-restaurant-menu",
     metadataTitle: "3D and AR Menu for Restaurants | Vistaire",
     metadataDescription:
-      "A 3D menu for restaurants: guests turn the dish around and see it in augmented reality on compatible phones. Up to 5 dishes in 3D included.",
+      "Explore a 3D restaurant menu with up to 5 dishes and AR on compatible phones. Setup from CAD 1,500, then CAD 200 per month before taxes.",
     cardDescription:
       "When 3D helps a guest choose, when a photo is enough, and how it opens at the table.",
     relatedDescription:
@@ -819,8 +819,8 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     linkTitle: "Useful 3D vs gimmick: when to activate it",
     h1: "3D menu for restaurants. The dish, from every angle.",
     answer: [
-      "A 3D restaurant menu lets guests turn a dish around on their phone before they order it. On a compatible device, augmented reality places that dish in front of them, on their own table. With Vistaire, everything opens in the browser, without an app, from the QR code.",
-      "Up to five dishes in 3D are included in every collection. The others keep their photo, price and information. Models may download in the background as guests browse the menu. Guests choose when to open the 3D view."
+      "Guests scan a QR code to rotate a dish in 3D. On compatible phones, they can also see it on their table in augmented reality. The photo stays available. Each Vistaire collection includes up to five 3D dishes. Setup starts at CAD 1,500, then CAD 200 a month before taxes.",
+      "The menu opens in the browser without an app. Models may download in the background as guests browse the menu. Guests choose when to open the 3D view."
     ],
     takeaway: {
       heading: "Key point",
@@ -927,7 +927,7 @@ export const SEO_PAGES_EN: SeoPageData[] = [
     path: "/en/pdf-vs-digital-menu",
     metadataTitle: "PDF menu vs digital restaurant menu | Vistaire",
     metadataDescription:
-      "PDF menu or digital menu for your restaurant? Compare reading on a phone, photos, allergens, updates and the real cost.",
+      "A QR code can open a PDF or a digital menu. Compare how guests read each one at the table, how you update prices and what each option costs.",
     cardDescription:
       "Zooming, fixed pages, files to rebuild: what changes when a menu is made for the phone.",
     relatedDescription:

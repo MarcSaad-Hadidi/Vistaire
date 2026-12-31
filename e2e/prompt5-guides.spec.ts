@@ -131,22 +131,31 @@ for (const route of routes) for (const viewport of [
       expect(pathOf(alternates["en-CA"])).toBe(route.en);
       expect(pathOf(alternates["x-default"])).toBe(route.fr);
 
-      const types = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+      const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
         scripts.flatMap((script) => {
           const value = JSON.parse(script.textContent || "null");
           const queue = Array.isArray(value) ? [...value] : [value];
-          const found: string[] = [];
+          const found: { type: string; image?: string }[] = [];
           while (queue.length) {
             const item = queue.shift();
             if (!item || typeof item !== "object") continue;
-            if (typeof item["@type"] === "string") found.push(item["@type"]);
+            if (typeof item["@type"] === "string") found.push({ type: item["@type"], image: item.image });
             queue.push(...Object.values(item).filter((child) => child && typeof child === "object"));
           }
           return found;
         })
       );
-      expect(types.filter((type) => type === "Article")).toHaveLength(1);
-      expect(types.filter((type) => type === "BreadcrumbList")).toHaveLength(1);
+      const articles = schemas.filter(({ type }) => type === "Article");
+      expect(articles).toHaveLength(1);
+      const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+      expect(image).toMatch(/^https:\/\/www\.vistaire\.ca\/images\//);
+      expect(articles[0].image).toBe(image);
+      if (viewport.width === 390) {
+        const asset = await page.request.get(pathOf(image));
+        expect(asset.status()).toBe(200);
+        expect(asset.headers()["content-type"]).toMatch(/^image\//);
+      }
+      expect(schemas.filter(({ type }) => type === "BreadcrumbList")).toHaveLength(1);
       await expectNoHorizontalOverflow(page);
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

@@ -9,8 +9,8 @@ Languages: fr-CA, en-CA
 Contact: contact@vistaire.ca
 Phone: 514-715-2421
 Location: Montréal, Québec, Canada
-Full text of every public page: https://www.vistaire.ca/llms-full.txt
-Content pages (pricing, guides, product and local pages, developers) also answer `Accept: text/markdown` with their markdown version; /llms-full.txt has all of them.
+French and English page summaries, pricing, guides and FAQs: https://www.vistaire.ca/llms-full.txt
+Every page listed in the sitemap also responds to `Accept: text/markdown` with a Markdown version and its canonical source.
 
 ## Summary
 

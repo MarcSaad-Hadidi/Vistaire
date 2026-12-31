@@ -16,7 +16,7 @@ const ROUTES = [
 
 const STACK_REGRESSION_ROUTE = {
   path: "/menu-qr-code-restaurant",
-  count: 6
+  count: 7
 } as const;
 
 type FaqEntity = {

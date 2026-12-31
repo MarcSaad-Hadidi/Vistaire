@@ -450,7 +450,7 @@ test.describe("Vistaire SEO smoke", () => {
     const assertNoUnexpectedBrowserIssues = attachPageGuards(page, [
       "THREE.WebGLRenderer: Error creating WebGL context."
     ]);
-    // Verify truthful failure and unchanged SSR metadata without loading models.
+    // Verify truthful failure and unchanged SSR metadata after scene startup.
     // Healthy menu/guide navigation uses the real renderer in landing-redesign.
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
@@ -474,14 +474,16 @@ test.describe("Vistaire SEO smoke", () => {
       await expectNoHorizontalOverflow(page);
       await expect(page.locator("[data-immersive-vistaire]")).toBeVisible();
       await expect(page.locator("h1")).toHaveText("Menu digital et QR code pour restaurant");
-      await expect(page.getByRole('alertdialog')).toContainText('L’expérience 3D est indisponible.');
+      await page.mouse.wheel(0, 120);
+      const notice = page.getByRole("status", { name: "L’expérience 3D est indisponible." });
+      await expect(notice).toBeVisible({ timeout: 15_000 });
       await expect(page.locator('.fallback-film, .world-fallback')).toHaveCount(0);
       await expect(page.locator(".preloader")).toHaveCount(0);
       // The HTML preloads the room and phone for WebGL visitors; AR models
       // (USDZ) still never load without intent.
       await expectNoEarlyModelAssets(page, { room: true });
 
-      const menu = page.getByRole('alertdialog').getByRole('link', { name: 'Explorer la carte' });
+      const menu = notice.getByRole('link', { name: 'Explorer la carte' });
       await expect(menu).toHaveAttribute('href', '/demo');
       await menu.click();
       await expect(page).toHaveURL(/\/demo$/);

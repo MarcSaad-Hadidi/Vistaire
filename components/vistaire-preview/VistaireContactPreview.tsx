@@ -10,57 +10,7 @@ import {
   PreviewNav,
   type VistaireRouteMode,
 } from "./VistairePreviewChrome";
-
-const COPY = {
-  en: {
-    badge: "Vistaire contact",
-    title: "Let’s talk about your",
-    titleAccent: "restaurant.",
-    contactBody: "Write, call or book a time. Tell us about your restaurant and we will tell you what your menu needs.",
-    restaurantBadge: "For restaurants",
-    bodyA: "Vistaire creates your restaurant's digital menu: photos taken on site, a QR code for the table, and no app for your guests.",
-    bodyB: "Send us your current menu, even as a PDF. We look at the dishes to photograph, the languages, the allergens, the 3D dishes and the stand for your tables.",
-    bodyC: "We travel to restaurants in Montreal, Laval, Brossard and the surrounding area.",
-    appointment: "Book a call",
-    contactTitle: "Contact Vistaire",
-    email: "Email",
-    company: "Company",
-    region: "Region",
-    regionValue: "Montreal, Quebec, Canada",
-    phone: "Phone",
-    closing: "A menu made for",
-    closingAccent: "your tables.",
-    explore: "Discover the Vistaire menus",
-    faq: [
-      { question: "How can I reach Vistaire?", answer: `By email at contact@vistaire.ca or by phone at ${CONTACT_PHONE_DISPLAY}. You can also book a call online.` },
-      { question: "What do we discuss in a first call?", answer: "Your current menu, the dishes to photograph, the languages, the 3D dishes, the stand and the price. You leave with a clear idea of the project." },
-    ],
-  },
-  fr: {
-    badge: "Contact Vistaire",
-    title: "Parlons de votre",
-    titleAccent: "restaurant.",
-    contactBody: "Écrivez, appelez ou réservez un moment. Parlez-nous de votre restaurant, nous vous dirons ce dont votre carte a besoin.",
-    restaurantBadge: "Pour les restaurants",
-    bodyA: "Vistaire crée le menu digital de votre restaurant : photos prises sur place, QR code pour la table, aucune application pour vos clients.",
-    bodyB: "Envoyez votre carte actuelle, même en PDF. Nous regardons les plats à photographier, les langues, les allergènes, les plats en 3D et le support de vos tables.",
-    bodyC: "Nous nous déplaçons à Montréal, à Laval, à Brossard et dans les environs.",
-    appointment: "Prendre rendez-vous",
-    contactTitle: "Contacter Vistaire",
-    email: "Courriel",
-    company: "Entreprise",
-    region: "Région",
-    regionValue: "Montréal, Québec, Canada",
-    phone: "Téléphone",
-    closing: "Une carte faite pour",
-    closingAccent: "vos tables.",
-    explore: "Découvrir les cartes Vistaire",
-    faq: [
-      { question: "Comment joindre Vistaire ?", answer: `Par courriel à contact@vistaire.ca ou par téléphone au ${CONTACT_PHONE_DISPLAY}. Vous pouvez aussi prendre rendez-vous en ligne.` },
-      { question: "De quoi parle-t-on lors d’un premier échange ?", answer: "De votre carte actuelle, des plats à photographier, des langues, des plats en 3D, du support et du prix. Vous repartez avec une idée claire du projet." },
-    ],
-  },
-} as const;
+import { CONTACT_PAGE as COPY } from "@/lib/studioPages";
 
 // Contact page, "let's talk": Trouvable's menu turns toward the guest, then
 // rests beside its burger while the restaurant's questions are answered.

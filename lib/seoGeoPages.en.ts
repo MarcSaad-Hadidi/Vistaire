@@ -416,7 +416,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Restaurant PDF menu alternative | Vistaire",
     metadataDescription:
-      "An alternative to the restaurant PDF menu: a menu that reads without zooming, with photos, dish pages, prices, allergens and the same QR code.",
+      "How do you replace a restaurant PDF menu? Turn your existing menu into mobile dish pages with photos, prices and allergen details guests can read without zooming.",
     h1: "The alternative to a PDF menu, made for the phone.",
     eyebrow: "PDF alternative",
     directAnswer:
@@ -898,7 +898,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
     },
     faq: faqEn(
       "Who creates QR code menus for restaurants in Montreal?",
-      "Vistaire creates digital menus with QR codes in Montreal: on-site photos, a mobile menu, 3D dishes and table stands. The service also covers Laval, Brossard and the rest of Quebec.",
+      "Vistaire photographs dishes on site in Montreal and creates your QR code menu. To see how it works on a phone, open the Maison Élyse demo menu and look for the goat cheese ravioli with Montérégie honey.",
       "How much does a digital menu cost in Montreal?",
       "With Vistaire, setup starts at $1,500 CAD and the subscription is $200 CAD a month, before taxes. Collections with table stands start at $2,000 CAD for setup."
     ),
@@ -997,7 +997,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
       {
         question: "Does the menu suit large groups?",
         answer:
-          "Yes. Each guest opens the menu on their own phone. Nobody waits for a printed copy."
+          "Yes. Everyone can browse on their own phone. In the Trouvable demo menu, one guest can read about the Pesto Burrata Verde while the rest of the table explores other dishes."
       },
       {
         question: "Can the menu be bilingual?",
@@ -1110,7 +1110,7 @@ const SEO_GEO_PAGE_DRAFTS_EN: SeoGeoPageDraft[] = [
       {
         question: "Will the menu keep our identity?",
         answer:
-          "Yes. Colours, photos and words are chosen for your restaurant and approved with you."
+          "Yes. You approve the colours, photos and text. In the Sauge Noire demo menu, the ash-roasted beetroot page uses the menu’s colours and describes what comes with the dish."
       },
       {
         question: "How long before the menu is live?",
