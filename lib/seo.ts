@@ -16,7 +16,7 @@ export const CONTACT_REGION_LABEL = "Montréal, Québec";
 export const DEFAULT_SITE_DESCRIPTION =
   "Vistaire crée le menu digital et QR code de votre restaurant : photos prises sur place, plats en 3D, supports en bois ou acrylique. Conçu à Montréal.";
 export const ENGLISH_SITE_DESCRIPTION =
-  "Vistaire creates your restaurant's digital and QR code menu: dishes photographed on site, 3D dishes, stands in wood or acrylic. Made in Montreal.";
+  "Montreal studio Vistaire creates digital QR code menus for restaurants. Explore three sample menus with on-site photography, dish details and 3D views.";
 
 export const PUBLIC_SITEMAP_UPDATED_AT = "2026-12-30T10:00:00.000Z";
 

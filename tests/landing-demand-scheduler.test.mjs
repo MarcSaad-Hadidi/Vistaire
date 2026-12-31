@@ -309,7 +309,7 @@ test('Scene requests the real laptop only on forward, direct or reverse chapter 
     }
     assert.equal(fetches.length, 1);
     assert.equal(images.length, 1);
-    assert.match(fetches[0].url, /dashboard\/macbook\.glb$/);
+    assert.match(fetches[0].url, /dashboard\/macbook\.glb\?v=[a-f0-9]{12}$/);
     assert.equal(images[0], '/immersive-assets/dashboard/dashboard-black-gold.webp');
     f.wake(); f.step();
     assert.equal(fetches.length, 1, 'repeated chapter updates reuse the pending resource');

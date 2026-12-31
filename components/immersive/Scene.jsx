@@ -15,7 +15,7 @@ import { createARExperience } from "./ARExperience.js";
 import { useEffect, useRef } from "react";
 import { prepareEnvironmentShaders, prepareSceneShaders, yieldToMainThread } from "./deferredScene.js";
 import * as THREE from "three";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { sharedDraco } from "./sharedDraco.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -1002,13 +1002,9 @@ export default function Scene({
         });
     }
     scene.add(dishRoot);
-    const foodDraco = new DRACOLoader()
-      .setDecoderPath("/immersive-assets/draco/")
-      .setDecoderConfig({ type: "wasm" })
-      .setWorkerLimit(1);
     const loader = new GLTFLoader()
       .setMeshoptDecoder(MeshoptDecoder)
-      .setDRACOLoader(foodDraco);
+      .setDRACOLoader(sharedDraco());
     const modelUrl = (name) => dishSceneModelUrl(name, mobileViewport());
     function loadDish(name) {
       currentDish = name;
@@ -2427,7 +2423,6 @@ export default function Scene({
         .dispose()
         .catch(() => {})
         .finally(() => {
-          decodeQueue.catch(() => {}).finally(() => foodDraco.dispose());
           supportAssets.dispose();
           phoneAsset.dispose();
           laptopAsset.dispose();

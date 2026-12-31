@@ -3,6 +3,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   DEFAULT_SITE_DESCRIPTION,
+  ENGLISH_SITE_DESCRIPTION,
   SITE_NAME,
   absoluteUrl
 } from "../seo.ts";
@@ -82,33 +83,36 @@ export function shouldServeMarkdownForAcceptHeader(acceptHeader: string | null):
   return markdown.index < html.index;
 }
 
-export function buildHomepageMarkdown() {
+export function buildHomepageMarkdown(locale: "fr" | "en" = "fr") {
+  const en = locale === "en";
   return [
     "# Vistaire",
     "",
-    DEFAULT_SITE_DESCRIPTION,
+    en ? ENGLISH_SITE_DESCRIPTION : DEFAULT_SITE_DESCRIPTION,
     "",
-    "## Expérience publique",
+    en ? "## At the table" : "## À table",
     "",
-    "- Menu digital et menu QR code pour restaurants, conçu à Montréal.",
-    "- Photos des plats prises au restaurant et supports de table en bois ou en acrylique.",
-    "- Une fiche par plat : photo, description, prix et allergènes.",
-    "- Jusqu'à cinq plats en 3D et en réalité augmentée. Les fichiers peuvent se télécharger en arrière-plan. Le client choisit quand ouvrir la vue 3D.",
-    "- Mise en place à partir de 1 500 $ CAD, puis 200 $ CAD par mois, avant taxes.",
+    en ? "- Guests scan a QR code on a wood or acrylic stand. The menu opens in their browser."
+      : "- Le client scanne le QR code sur un support en bois ou en acrylique. La carte s’ouvre dans son navigateur.",
+    en ? "- Each dish has a photo taken on site, a description, its price and allergens."
+      : "- Chaque fiche présente la photo du plat prise sur place, sa description, son prix et ses allergènes.",
+    en ? "- Up to five dishes in 3D, with AR on compatible devices. Models may download in the background. Guests choose when to open the 3D view."
+      : "- Jusqu’à cinq plats en 3D, avec réalité augmentée sur appareil compatible. Les fichiers peuvent se télécharger en arrière-plan. Le client choisit quand ouvrir la vue 3D.",
+    en ? "- Setup from CAD 1,500, then CAD 200 per month, before taxes."
+      : "- Mise en place à partir de 1 500 $ CAD, puis 200 $ CAD par mois, avant taxes.",
     "",
-    "## Liens principaux",
+    en ? "## Main links" : "## Liens principaux",
     "",
-    `- Accueil: ${absoluteUrl("/")}`,
-    `- Menu demo: ${absoluteUrl("/demo")}`,
-    `- Menu digital restaurant: ${absoluteUrl("/menu-digital-restaurant")}`,
-    `- Tarifs: ${absoluteUrl("/tarifs-menu-digital-restaurant")}`,
-    `- Contact: ${absoluteUrl("/prendre-rendez-vous")}`,
+    `- [${en ? "Menu examples" : "Exemples de menus"}](${absoluteUrl(en ? "/en/vistaire-menu" : "/demo")})`,
+    `- [${en ? "Digital restaurant menu" : "Menu digital restaurant"}](${absoluteUrl(en ? "/en/digital-restaurant-menu" : "/menu-digital-restaurant")})`,
+    `- [${en ? "Pricing" : "Tarifs"}](${absoluteUrl(en ? "/en/pricing-digital-restaurant-menu" : "/tarifs-menu-digital-restaurant")})`,
+    `- [Contact](${absoluteUrl(en ? "/en/contact" : "/contact")})`,
     `- OpenAPI: ${absoluteUrl("/openapi.json")}`,
     "",
     "## Contact",
     "",
-    `- Courriel: ${CONTACT_EMAIL}`,
-    `- Telephone: ${CONTACT_PHONE_DISPLAY}`,
+    `- ${CONTACT_EMAIL}`,
+    `- ${CONTACT_PHONE_DISPLAY}`,
     "",
     "## Agent discovery",
     "",
@@ -117,11 +121,14 @@ export function buildHomepageMarkdown() {
     `- MCP Server Card: ${absoluteUrl("/.well-known/mcp/server-card.json")}`,
     `- Agent skills index: ${absoluteUrl("/.well-known/agent-skills/index.json")}`,
     "",
-    "## Limites pour agents",
+    en ? "## Agent access limits" : "## Limites pour agents",
     "",
-    "- Vistaire ne publie pas de self-service OAuth registration pour agents.",
-    "- Les endpoints owner/admin restent proteges et ne doivent pas etre explores comme API publique.",
-    "- Les actions destructives, uploads, paiements et mutations owner ne sont pas exposes aux agents publics."
+    en ? "- Vistaire does not offer self-service OAuth registration for agents."
+      : "- Vistaire ne propose pas d’inscription OAuth en libre-service aux agents.",
+    en ? "- Owner and admin endpoints are private. Do not crawl them as public APIs."
+      : "- Les routes de gestion et d’administration sont privées et exclues de l’API publique.",
+    en ? "- Public agents cannot delete, upload, pay or modify owner data."
+      : "- Les agents publics ne peuvent ni supprimer ni envoyer de fichiers, payer ou modifier les données du propriétaire."
   ].join("\n");
 }
 

@@ -1,6 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { VistaireLegalPage } from "@/components/legal/VistaireLegalPage";
 import { DEVELOPERS_PAGE, DEVELOPERS_PATH, type DevelopersLocale } from "@/lib/developersPage";
+import { buildPageAlternates, LOCALE_OPEN_GRAPH } from "@/lib/i18n";
+import { absoluteUrl, socialImages } from "@/lib/seo";
+
+export function developersMetadata(locale: DevelopersLocale): Metadata {
+  const { path, metaTitle: title, metaDescription: description } = DEVELOPERS_PAGE[locale];
+  const images = socialImages("ABOUT:hero", locale);
+  return {
+    title,
+    description,
+    alternates: buildPageAlternates(path),
+    openGraph: {
+      type: "website", title, description, url: absoluteUrl(path),
+      locale: LOCALE_OPEN_GRAPH[locale], images: images.openGraph,
+    },
+    twitter: { card: "summary_large_image", title, description, images: images.twitter },
+  };
+}
 
 // Renders `code` spans from the shared content strings.
 function Inline({ text }: { text: string }) {

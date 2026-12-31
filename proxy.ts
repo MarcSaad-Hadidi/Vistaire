@@ -14,7 +14,6 @@ import {
 import {
   MARKDOWN_CONTENT_TYPE,
   buildHomeAgentLinkHeader,
-  buildHomepageMarkdown,
   markdownTokenEstimate,
   shouldServeMarkdownForAcceptHeader
 } from "@/lib/agent-discovery";
@@ -121,7 +120,7 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
   if (acceptsMarkdown(request) && (request.method === "GET" || request.method === "HEAD")) {
     // Agents asking for text/markdown get each public page's markdown twin.
     const { pathname } = request.nextUrl;
-    const markdown = pathname === "/" ? buildHomepageMarkdown() : buildPageMarkdown(pathname);
+    const markdown = buildPageMarkdown(pathname);
     if (markdown) return markdownResponse(request.method, markdown);
     if (await isMissingRoute(request.nextUrl)) {
       return markdownResponse(request.method, buildNotFoundMarkdown(pathname), 404);

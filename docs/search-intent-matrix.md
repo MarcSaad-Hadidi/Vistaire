@@ -1,12 +1,24 @@
 # Vistaire Search Intent Matrix
 
-Last updated: 2026-06-22
+Last updated: 2026-12-30
 Source of truth for published routes: `lib/seoGeoPages.ts`
 Status: editorial hypothesis until validated by Search Console, Keyword Planner, Google Ads Search Terms/conversions, or qualified customer interviews/leads.
 
 ## Measurement Caveat
 
 No monthly search volume, conversion rate, or query-level demand is known from this repository alone. The natural queries below are editorial hypotheses written from product positioning and likely restaurant buyer language. They must not be presented as validated volume or proven demand until an external validation source is attached with a validation date.
+
+### Checks after the December 2026 release
+
+The Search Console exports end on December 28, before the December 30 release. Use them as a baseline. Keep the raw exports private.
+
+1. Check the apex redirect in Vercel Domains. The `vistaire.ca` domain currently sends a 307 before Next.js runs. After release, set the redirect to permanent (308) for `www.vistaire.ca`. Verify that `curl -I "https://vistaire.ca/menu-digital-restaurant-montreal?utm_source=qa"` preserves the path and query in one hop. Check both legacy anatomy guide redirects separately.
+2. Inspect all six guide URLs in Search Console. Check the selected canonical and index status. Confirm each `Article.image` matches `og:image` and serves an image with HTTP 200. Check the sitemap and Markdown responses on the public domain.
+3. For crawler failures, group CDN requests by verified crawler, path and status. Separate sitemap pages, robots.txt and images from private routes. Check individual 403, 404, 429 and 5xx responses before changing any rules. Keep authentication and rate limits on private routes.
+4. Compare December 1–28 with January 1–28 once both periods are complete. If rollout is later, use the first 28 full days after rollout. Separate Web and AI feature reports, Canada and mobile, brand and other visible queries. Track the old and new anatomy URLs together and separately. Compare query overlap for PDF replacement and PDF comparison before changing either URL.
+5. For Montreal, Laval, Brossard, the English homepage and 3D pages, measure bookings from marketing entries separately from guest menu sessions. Keep AI referrals, citations and Google clicks separate. Compare mobile LCP, INP and CLS by template and connection where available.
+
+### Evidence fields
 
 Use these fields consistently:
 

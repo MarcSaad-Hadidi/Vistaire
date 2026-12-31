@@ -7,11 +7,11 @@ const source = readFileSync("components/immersive/deferredScene.js", "utf8")
   .replace(/import[^;]+from "react";/, "")
   .replaceAll("export ", "");
 
-function startupScope({ readyState = "complete", scrollY = 0, earlyInput } = {}) {
+function startupScope({ readyState = "complete", scrollY = 0, earlyInput, connection } = {}) {
   const state = { listeners: new Map(), idle: new Map(), observers: new Set(), timers: new Map(), fetched: 0, started: false };
   let nextId = 0;
   state.scope = vm.createContext({
-    document: { readyState }, scrollY, Element: class {}, __vistaireIntent: earlyInput,
+    document: { readyState }, scrollY, Element: class {}, __vistaireIntent: earlyInput, navigator: { connection },
     useState: () => [false, value => { state.started = value; }],
     useEffect: effect => { state.cleanup = effect(); },
     addEventListener: (name, callback, options) => state.listeners.set(name, { callback, options }),
@@ -61,6 +61,27 @@ test("models download after the first contentful paint; the scene sets up after 
     assert.equal(s.fetched, 1);
     assert.deepEqual([...s.listeners.keys()], [], "inputs and load listeners leave once started");
     s.cleanup();
+  }
+});
+
+test("limited connections can read the poster without fetching models or waiting for the scene", () => {
+  for (const connection of [{ saveData: true }, { effectiveType: "2g" }, { effectiveType: "3g" }]) {
+    const s = startupScope({ connection });
+    assert.equal(s.observers.size, 0);
+    assert.equal(s.timers.size, 0);
+    assert.equal(s.fetched, 0);
+    const hold = holdScope();
+    hold.scope.navigator = { connection };
+    hold.scope.window = hold.scope;
+    vm.runInContext(vm.runInContext("EARLY_SCROLL_HOLD", hold.scope), hold.scope);
+    assert.equal(hold.listeners.has("touchmove"), false, "native panning also works before hydration");
+    hold.listeners.get("touchstart").callback();
+    assert.equal(hold.scope.__vistaireIntent, true);
+    hold.render(true);
+    assert.equal(hold.listeners.has("wheel"), false);
+    s.listeners.get("wheel").callback({ type: "wheel" });
+    assert.equal(s.started, true);
+    assert.equal(s.fetched, 1);
   }
 });
 

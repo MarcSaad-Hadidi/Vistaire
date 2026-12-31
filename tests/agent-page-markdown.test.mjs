@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildPageMarkdown, buildLlmsFullText } from '../lib/agent-discovery/pageMarkdown.ts';
 import { getSeoPage } from '../lib/seoPages.ts';
+import { buildSitemapEntries } from '../lib/seo.ts';
 import { getEditorialGuides } from '../lib/editorialGuides.ts';
 import { getPricingPage } from '../lib/pricingPage.ts';
 import { SEO_GEO_PAGES_EN } from '../lib/seoGeoPages.ts';
@@ -25,6 +26,13 @@ test('every structured public page answers agents with its own complete markdown
 
 test('llms-full.txt carries every structured page once, with its canonical URL', () => {
   const full = buildLlmsFullText();
+  const urls = buildSitemapEntries().map(({ url }) => url).sort();
+  const sources = full.split('\n').filter(line => line.startsWith('Source: ')).map(line => line.slice(8));
+  assert.deepEqual(sources.sort(), urls);
+  for (const url of urls) {
+    const markdown = buildPageMarkdown(new URL(url).pathname);
+    assert.ok(markdown?.includes('Source: ' + url) && full.includes(markdown), url);
+  }
   const pillar = getSeoPage('menu-digital-restaurant', 'en');
   assert.ok(full.includes(pillar.h1) && full.includes('https://www.vistaire.ca' + pillar.path));
   assert.equal(full.split(`\n# ${pillar.h1}\n`).length, 2, 'no duplicated page');

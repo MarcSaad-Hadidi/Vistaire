@@ -43,7 +43,7 @@ export function createRestaurantModel(
       ) > 0.0001
     );
   });
-  // Same geometry; textures capped at 512px halve the opening download.
+  // Same geometry and foreground textures, with lighter background WebP maps.
   const url = resolvePublicModelUrl("immersive.restaurant.visible.textures-512");
   const loading = fetch(url, {
     signal: request.signal,

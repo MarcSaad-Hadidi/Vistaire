@@ -384,7 +384,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
     ],
     metadataTitle: "Alternative menu PDF restaurant | Vistaire",
     metadataDescription:
-      "Une alternative au menu PDF pour restaurant : une carte qui se lit sans zoomer, avec photos, fiches plats, prix, allergènes et le même QR code.",
+      "Comment remplacer le menu PDF de votre restaurant ? Partez de votre carte actuelle pour créer des fiches avec photos, prix et allergènes, lisibles sans zoom.",
     h1: "L'alternative au menu PDF, pensée pour le téléphone.",
     eyebrow: "Alternative au PDF",
     directAnswer:
@@ -882,7 +882,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       {
         question: "Qui crée des menus QR code pour restaurants à Montréal ?",
         answer:
-          "Vistaire crée à Montréal des menus digitaux avec QR code : photos sur place, carte mobile, plats en 3D et supports de table. Le service couvre aussi Laval, Brossard et le reste du Québec."
+          "Vistaire photographie vos plats sur place à Montréal et crée votre carte avec QR code. Pour voir le résultat sur téléphone, ouvrez le menu de démonstration de Maison Élyse et la fiche des ravioles de chèvre frais au miel de Montérégie."
       },
       {
         question: "Combien coûte un menu digital à Montréal ?",
@@ -1012,7 +1012,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       {
         question: "Le menu convient-il aux grands groupes ?",
         answer:
-          "Oui. Chaque client ouvre la carte sur son téléphone. Personne n'attend qu'un menu se libère."
+          "Oui. Chacun ouvre le menu sur son téléphone. Dans le menu de démonstration de Trouvable, une personne peut consulter la fiche du Pesto Burrata Verde pendant que les autres parcourent la carte."
       },
       {
         question: "Le menu peut-il être bilingue ?",
@@ -1128,7 +1128,7 @@ const SEO_GEO_PAGE_DRAFTS: SeoGeoPageDraft[] = [
       {
         question: "Le menu peut-il garder l'identité du restaurant ?",
         answer:
-          "Oui. Les couleurs, les photos et les textes sont choisis pour votre établissement et validés avec vous."
+          "Oui. Vous validez les couleurs, les photos et les textes. Dans le menu de démonstration de Sauge Noire, la fiche de la Betterave sous la cendre reprend les couleurs de la carte et présente les accompagnements du plat."
       },
       {
         question: "Combien de temps avant la mise en ligne ?",
